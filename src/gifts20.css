@@ -1,0 +1,87 @@
+.q-art .giftBadge20 {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(17px, 31%, 21px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #ff817e, #ec3455 92%);
+  box-shadow:
+    0 0 0 2px var(--bg),
+    inset 0 1px #ffffff42;
+  color: white;
+}
+
+.theater .spotActions button.giftButton20 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 24px;
+  color: #fff1ef;
+  background: linear-gradient(120deg, #943c49cd, #572935c7);
+  box-shadow:
+    inset 0 0 0 1px #ffb7b951,
+    inset 0 1px #ffc4c526;
+  backdrop-filter: blur(18px);
+}
+.theater .spotActions .giftButton20 svg {
+  color: #ffb4ac;
+  flex-shrink: 0;
+}
+.theater .spotActions .giftButton20[data-stage='ready'] {
+  background: #282927a3;
+  color: #fff1cc;
+  box-shadow: inset 0 0 0 1px #ffde992e;
+}
+.theater .spotActions .giftButton20[data-stage='used'] {
+  color: #d4d6de;
+  background: #242531a3;
+  box-shadow: inset 0 0 0 1px #ffffff21;
+}
+.theater .spotActions .giftButton20:not([data-stage='available']) svg {
+  color: inherit;
+}
+.theater .spotActions button.giftButton20:hover {
+  filter: brightness(1.2);
+}
+.gameDetails .detail .spotActions button.giftButton20 {
+  height: 44px;
+}
+.giftShort20 {
+  display: none;
+}
+@media (max-width: 600px) {
+  .theater .spotActions button.giftButton20,
+  .gameDetails .detail .spotActions button.giftButton20 {
+    min-height: 36px;
+    height: 38px;
+    padding-inline: 12px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .giftTitle20 {
+    display: none;
+  }
+  .giftShort20 {
+    display: inline;
+  }
+}
+@media (max-width: 440px) {
+  .gameDetails .detail .spotActions:has(.guideShortcut16) .giftShort20 {
+    display: none;
+  }
+  .gameDetails .detail .spotActions:has(.guideShortcut16) button.giftButton20 {
+    width: 38px;
+    padding: 0;
+  }
+}

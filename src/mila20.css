@@ -1,0 +1,1092 @@
+/* Character art uses four separate poses, no page video or microphone permissions. */
+.persona20 {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  pointer-events: none;
+}
+.persona20 > i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: url('/art/mila20/mila.webp') 0 0/200% 200% no-repeat;
+}
+.persona20.laugh > i {
+  background-position: 100% 0;
+}
+.persona20.gift > i {
+  background-position: 0 100%;
+}
+.persona20.win > i {
+  background-position: 100% 100%;
+}
+.fx20 {
+  display: none;
+}
+.shell .callMila20 {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: none;
+  height: clamp(124px, 21vh, 205px);
+  width: 100%;
+  isolation: isolate;
+  margin: 0 0 12px;
+  border-radius: 15px;
+  justify-content: center;
+}
+.callMila20:before {
+  content: '';
+  position: absolute;
+  inset: 32% 0 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 55% 75%, #b32e45 0, transparent 70%), linear-gradient(transparent, #412335 88%);
+  z-index: -1;
+}
+.callMila20 .persona20 {
+  width: min(97%, 19vh, 179px);
+  margin-bottom: 12px;
+  transition: translate 0.22s;
+}
+.callMila20:hover .persona20 {
+  translate: 0 -4px;
+}
+.callMila20:hover .persona20 > i {
+  background-position: 100% 0;
+}
+.callMila20:hover .persona20.gift > i {
+  background-position: 100% 100%;
+}
+.peekLabel20 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 6px 11px;
+  line-height: 1.25;
+  color: #291620;
+  background: #fff3f0;
+  z-index: 1;
+  rotate: -4deg;
+  border-radius: 12px 12px 3px 12px;
+  box-shadow: 0 4px 16px #20031433;
+}
+.milaFoot20,
+.milaFoot20 span,
+.milaBar20 strong,
+.milaBar20 label,
+.audioToggle20,
+.speak20,
+.milaReply20 > div:first-child,
+.reviewHint20 span,
+.milaCta20,
+.moreMila20,
+.moreMila20 button,
+.milaInputs20 > div,
+.milaInputs20 button,
+.milaInputs20 form,
+.roastBtn20,
+.recapMila20,
+.reviewList20 > div,
+.reviewList20 a,
+.reviewList20 span,
+.reviewList20 a small,
+.milaLoot20 span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.shell .milaFoot20 {
+  position: absolute;
+  inset: auto 0 0;
+  border-radius: 13px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  height: 38px;
+  padding: 0 14px;
+  justify-content: space-between;
+  background: linear-gradient(115deg, #452335eb, #281e29f5 72%);
+  border: 1px solid #ff8d9933;
+  backdrop-filter: blur(15px);
+}
+.milaFoot20 i {
+  height: 6px;
+  width: 6px;
+  border-radius: 100%;
+  background: #ff6d78;
+  box-shadow: 0 0 10px #ff5b66;
+}
+.milaFoot20 em,
+.milaBar20 strong i {
+  font-weight: 750;
+  font-style: italic;
+  line-height: 1;
+  font-size: 10px;
+  border-radius: 5px;
+  letter-spacing: 0.03em;
+  color: #ffadb6;
+  background: #fa576824;
+  padding: 3px 5px;
+}
+.shell .miniMila20 {
+  display: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid #ff909d55;
+  background: #48212c;
+}
+.miniMila20 .persona20 {
+  width: 124%;
+  margin-left: -12%;
+}
+@media (max-height: 805px) {
+  .shell .callMila20 {
+    height: 111px;
+  }
+  .callMila20 .persona20 {
+    width: 102px;
+  }
+  .peekLabel20 {
+    font-size: 10px;
+    left: 1px;
+    padding: 4px 8px;
+  }
+  .shell .milaFoot20 {
+    height: 30px;
+  }
+}
+@media (max-height: 725px) {
+  .shell .callMila20 {
+    height: 48px;
+    justify-content: flex-start;
+  }
+  .callMila20 .peekLabel20 {
+    display: none;
+  }
+  .callMila20 .persona20 {
+    width: 55px;
+    margin: 0 0 0 5px;
+    z-index: 1;
+  }
+  .shell .milaFoot20 {
+    height: 44px;
+    padding-left: 67px;
+  }
+  .milaFoot20 i {
+    display: none;
+  }
+}
+.shell.collapsed .miniMila20 {
+  display: block;
+}
+@media (max-width: 945px) {
+  .shell .miniMila20 {
+    display: block;
+  }
+}
+@media (max-width: 460px) {
+  .shell:not(.homeRoute) .top .miniMila20 {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .shell.homeRoute .top .miniMila20 {
+    display: none;
+  }
+}
+/* Absolutely positioned in the existing hero. No extra space above the game hub. */
+.gameDetails .reviewHint20 {
+  display: block;
+  position: absolute;
+  right: var(--gutter, 3.6%);
+  bottom: 67px;
+  max-width: min(37%, 315px);
+  z-index: 2;
+  text-align: left;
+  background: linear-gradient(116deg, #1e1926a1, #16131ca1);
+  padding: 11px 15px;
+  border: 1px solid #ffffff26;
+  backdrop-filter: blur(17px) saturate(145%);
+  text-shadow: 0 1px 7px #0006;
+  border-radius: 15px 15px 3px 15px;
+  transition:
+    background 0.15s,
+    translate 0.15s;
+}
+.gameDetails .reviewHint20:hover {
+  background: #30212eed;
+  translate: 0 -2px;
+}
+.reviewHint20 span {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 570;
+  letter-spacing: 0.025em;
+  color: #ffb2ac;
+}
+.reviewHint20 span svg:last-child {
+  margin-left: auto;
+}
+.reviewHint20 strong {
+  font-size: 14px;
+  font-weight: 530;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 5px;
+  color: white;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+@media (max-width: 1100px) {
+  .gameDetails .reviewHint20 {
+    bottom: 65px;
+    right: 3%;
+    max-width: 36%;
+    padding: 9px 12px;
+  }
+  .reviewHint20 strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .gameDetails .reviewHint20 {
+    right: 4%;
+    bottom: 80px;
+    border-radius: 20px;
+    padding: 7px 10px;
+  }
+  .reviewHint20 strong {
+    display: none;
+  }
+  .reviewHint20 span {
+    gap: 4px;
+  }
+}
+@media (max-width: 590px) {
+  .gameDetails .reviewHint20 {
+    bottom: auto;
+    top: 66px;
+    right: 103px;
+    padding: 6px 9px;
+  }
+  .gameDetails .reviewHint20 span {
+    font-size: 11px;
+  }
+  .gameDetails .detail:has(.reviewHint20) .spotInfo .english {
+    display: block;
+    max-width: calc(100vw - 230px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-height: 855px) and (min-width: 980px) {
+  .gameDetails .reviewHint20 {
+    bottom: 56px;
+    padding: 8px 12px;
+  }
+  .reviewHint20 strong {
+    line-height: 1.4;
+    font-size: 13px;
+  }
+}
+/* Small, local controls. */
+.st-actions19 button.roastBtn20 {
+  color: #ffb6b6;
+  background: #ff60701a;
+  border: 1px solid #ff8d932b;
+  border-radius: 16px;
+  line-height: 1;
+  font-size: 12.5px;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 1px 11px 0 2px;
+  min-height: 31px;
+  overflow: hidden;
+}
+.roastBtn20 .persona20 {
+  width: 29px;
+  align-self: flex-end;
+}
+.st-actions19 button.roastBtn20:hover {
+  background: #ff607037;
+}
+.recapMila20 {
+  margin-block: 13px;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(110deg, #562634, #291d29 58%, #241d27);
+  border-radius: 18px;
+  padding-right: 12px;
+  gap: 10px;
+}
+.recapMila20 > button:first-child {
+  flex: 1;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 12px 98px;
+  min-height: 80px;
+}
+.recapMila20 .persona20 {
+  position: absolute;
+  left: 2px;
+  bottom: -2px;
+  width: 93px;
+}
+.recapMila20 small {
+  color: #f5acaf;
+  font-weight: 480;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+.recapMila20 b {
+  font-weight: 590;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.recapMila20 > button > svg {
+  flex: none;
+}
+.recapMila20 .audioToggle20 span {
+  display: none;
+}
+@media (max-width: 640px) {
+  .recapMila20 {
+    gap: 3px;
+    flex-wrap: wrap;
+    padding: 10px 9px 8px 76px;
+  }
+  .recapMila20 > button:first-child {
+    flex-basis: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+  .recapMila20 .persona20 {
+    width: 73px;
+  }
+  .recapMila20 b {
+    font-size: 13px;
+  }
+}
+/* Mila's club. */
+dialog.modal.milaPanel20 {
+  width: min(748px, 95vw);
+  max-width: 95vw;
+  background: #18171e;
+  border: 1px solid #ffcfde24;
+  border-radius: 26px;
+  box-shadow: 0 26px 100px #04030790;
+  color: #faf9fc;
+  scrollbar-width: thin;
+  scrollbar-color: #565462 transparent;
+}
+.milaPanel20 .inside {
+  padding: 0;
+  isolation: isolate;
+}
+.milaPanel20 .inside > .x {
+  top: 19px;
+  right: 19px;
+  width: 32px;
+  height: 32px;
+  background: #ffffff13;
+  border: 1px solid #ffffff10;
+  z-index: 5;
+}
+.milaPanel20 .inside > .x svg {
+  width: 17px;
+}
+.milaStage20 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 354px;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 58% 94% at 82% 70%, #ea485a 0%, #93263e 41%, transparent 87%),
+    linear-gradient(105deg, #2a1a2b, #191622 53%, #301d34);
+}
+.milaStage20:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(
+      -58deg,
+      #ff526a40 0 3%,
+      transparent 3% 5%,
+      #ff396627 5% 14%,
+      transparent 14% 22%
+    ),
+    radial-gradient(#ffabb074 1px, transparent 1.5px) 0 0 / 6px 6px;
+  mask-image: linear-gradient(100deg, transparent 44%, #000 103%);
+}
+.milaStage20:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #14121ca6 0, transparent 25%, transparent 74%, #18171e 100%);
+}
+.milaBar20 {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 18px 64px 0 26px;
+  position: relative;
+  z-index: 2;
+}
+.milaBar20 strong {
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 860;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.milaBar20 label {
+  position: relative;
+  cursor: pointer;
+  background: #15121ebb;
+  color: #ebe5ed;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 510;
+  padding: 6px 10px 6px 7px;
+  max-width: 49%;
+  min-width: 0;
+}
+.milaBar20 label span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.milaBar20 label img,
+.milaBar20 label svg {
+  flex: none;
+}
+.milaBar20 label img {
+  border-radius: 6px;
+}
+.milaBar20 label select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.milaBar20 label:focus-within {
+  outline: 2px solid #ff8d91;
+}
+.audioToggle20,
+.speak20 {
+  font-size: 12px;
+  color: #ffe4e6;
+  font-weight: 520;
+  border-radius: 50px;
+  min-height: 32px;
+  flex: none;
+  padding: 0 10px;
+  background: #ffffff12;
+  justify-content: center;
+}
+.audioToggle20 {
+  margin-left: auto;
+}
+.audioToggle20[aria-pressed='true'],
+.speak20.on {
+  background: #ff6575;
+  color: #21151a;
+}
+.speak20 {
+  gap: 2px;
+  height: 27px;
+  min-height: 27px;
+  color: #ffa6af;
+  background: #fa516513;
+}
+.speak20 i {
+  display: block;
+  width: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.speak20 svg {
+  margin-right: 2px;
+}
+.milaPanel20 button:hover,
+.recapMila20 button:hover {
+  filter: brightness(1.16);
+}
+.milaStage20 .heroMila20 {
+  position: absolute;
+  right: -0.5%;
+  bottom: -1px;
+  width: 48%;
+  z-index: 0;
+}
+.milaStage20 .heroMila20 .fx20 {
+  display: block;
+  font-size: 29px;
+  position: absolute;
+  inset: 0;
+  color: #ffdc9d;
+  text-shadow: 0 2px 8px #ff6173;
+}
+.fx20 b {
+  position: absolute;
+  left: 5%;
+  top: 40%;
+}
+.fx20 b:nth-child(2) {
+  top: 28%;
+  left: 89%;
+  font-size: 19px;
+}
+.fx20 b:nth-child(3) {
+  top: 55%;
+  left: 96%;
+  font-size: 14px;
+}
+.milaReply20 {
+  position: relative;
+  z-index: 1;
+  width: 55%;
+  margin-block: auto;
+  padding: 30px 2px 34px 31px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.milaReply20 > div:first-child {
+  gap: 12px;
+}
+.milaReply20 em {
+  color: #ff9099;
+  font-size: 13px;
+  letter-spacing: 0.055em;
+  font-style: normal;
+  font-weight: 630;
+}
+.milaReply20 h2 {
+  margin: 11px 0 0;
+  letter-spacing: 0.015em;
+  line-height: 1.43;
+  font-size: clamp(20px, 3.4vw, 25px);
+  font-weight: 720;
+  text-wrap: pretty;
+}
+.fact20 {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 10px;
+  color: #cfc4d4;
+}
+.fact20 > b {
+  font-weight: 560;
+  color: #fff2f3;
+}
+.milaCta20 {
+  background: linear-gradient(105deg, #ff9a8b, #ff626c);
+  font-weight: 680;
+  color: #30151e;
+  border-radius: 22px;
+  margin-top: 17px;
+  font-size: 14px;
+  min-height: 39px;
+  padding: 0 16px;
+}
+.milaLoot20 {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.milaLoot20 span {
+  font-size: 13px;
+  border: 1px solid #f7d9a926;
+  color: #ffddac;
+  background: #ffbc6510;
+  border-radius: 9px;
+  padding: 5px 8px;
+}
+.milaLoot20 small {
+  width: 100%;
+  font-size: 11.5px;
+}
+.milaInputs20 {
+  padding: 12px 26px 16px;
+}
+.milaInputs20 > div {
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.milaInputs20 > div button,
+.moreMila20 button {
+  border-radius: 13px;
+  padding: 11px 0;
+  justify-content: center;
+  text-align: center;
+  background: #ffffff0a;
+  border: 1px solid #ffffff0c;
+  flex: 1;
+  font-size: 14px;
+  color: #eae6f1;
+}
+.milaInputs20 > div button:hover,
+.milaInputs20 > div button[aria-pressed='true'] {
+  color: #ffb6ba;
+  background: #ff758012;
+  border-color: #ff78812f;
+}
+.milaInputs20 form {
+  border-radius: 22px;
+  padding: 6px 7px 6px 15px;
+  background: #0c0b10;
+  gap: 11px;
+  color: #aaa1b6;
+  border: 1px solid #ffffff16;
+}
+.milaInputs20 form:focus-within {
+  border-color: #ff8086aa;
+}
+.milaInputs20 form input {
+  outline: none;
+  border: 0;
+  min-width: 0;
+  flex: 1;
+  color: #fff;
+  background: none;
+  font-size: 14px;
+}
+.milaInputs20 form button {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  background: #ff8c8d;
+  color: #1e0c13;
+}
+.milaInputs20 form button:disabled {
+  opacity: 0.5;
+}
+.milaInputs20 > small {
+  color: #9f96ab;
+  font-size: 11.5px;
+  display: block;
+  text-align: center;
+  margin: 12px auto 0;
+}
+.milaPanel20.long20 .milaStage20 {
+  min-height: 248px;
+}
+.milaPanel20.long20 .heroMila20 {
+  right: 4%;
+  width: 34%;
+}
+.long20 .milaReply20 {
+  width: 60%;
+  padding-block: 20px 23px;
+}
+.reviewList20 {
+  padding: 8px 26px 10px;
+}
+.reviewList20 > div {
+  font-size: 13px;
+  justify-content: space-between;
+  margin-block: 0 5px;
+}
+.reviewList20 > div b {
+  font-weight: 560;
+}
+.reviewList20 a {
+  font-size: 12.5px;
+  color: #cebfcf;
+  text-decoration: none;
+  gap: 4px;
+}
+.reviewList20 > a {
+  gap: 15px;
+  border-top: 1px solid #ffffff12;
+  padding: 13px 0;
+}
+.reviewList20 a:hover p,
+.reviewList20 a:hover small,
+.reviewList20 > div a:hover {
+  color: #ff999f;
+}
+.reviewList20 p {
+  flex: 1;
+  font-size: 14px;
+  color: #eeeaf1;
+  line-height: 1.55;
+  margin: 0;
+}
+.reviewList20 span {
+  color: #ffc2b8;
+  min-width: 83px;
+}
+.reviewList20 small {
+  color: #a499af;
+  font-size: 11.5px;
+}
+.moreMila20 {
+  margin: 0 26px 8px;
+  flex-wrap: wrap;
+}
+.moreMila20 button {
+  padding: 7px 10px;
+  flex: auto;
+  font-size: 13px;
+}
+.moreMila20 small {
+  color: #bdb4c7;
+  font-size: 12px;
+}
+.party20 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.party20 i {
+  opacity: 0;
+  position: absolute;
+  left: 75%;
+  bottom: 18%;
+  width: 6px;
+  height: 11px;
+  background: #ffdf6a;
+}
+.party20 i:nth-child(2n) {
+  background: #f95489;
+}
+.party20 i:nth-child(3n) {
+  background: #acf6ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peekLabel20 {
+    animation: milaPeek20 0.52s ease-out;
+  }
+  .milaReply20 {
+    animation: milaReply20 0.28s ease-out;
+  }
+  .heroMila20 .persona20 {
+    animation: milaPose20 0.38s cubic-bezier(0.2, 0.8, 0.38, 1.1);
+  }
+  .speak20.on i {
+    animation: milaWave20 0.5s ease-in-out infinite alternate;
+  }
+  .heroMila20 .fx20 b {
+    animation: milaSpark20 2.4s ease-in-out infinite;
+  }
+  .heroMila20 .fx20 b:nth-child(2) {
+    animation-delay: -1.2s;
+  }
+  .heroMila20 .fx20 b:nth-child(3) {
+    animation-delay: -0.65s;
+  }
+  .party20 i {
+    animation: milaLoot20 1.45s var(--d) ease-out;
+  }
+  .talking20 > i {
+    animation: milaVoice20 1.75s ease-in-out infinite;
+  }
+}
+@keyframes milaReply20 {
+  from {
+    opacity: 0.25;
+    translate: 0 6px;
+  }
+}
+@keyframes milaPeek20 {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    rotate: 0deg;
+  }
+}
+@keyframes milaPose20 {
+  0% {
+    opacity: 0.25;
+    translate: 8% 7%;
+  }
+  85% {
+    translate: 0 -1%;
+  }
+}
+@keyframes milaWave20 {
+  to {
+    scale: 1 0.3;
+  }
+}
+@keyframes milaSpark20 {
+  0%,
+  100% {
+    opacity: 0.2;
+    scale: 0.55;
+    rotate: -20deg;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.1;
+    rotate: 10deg;
+  }
+}
+@keyframes milaVoice20 {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  32% {
+    translate: 0 -1.75%;
+  }
+  60% {
+    translate: 0 -0.3%;
+  }
+  77% {
+    translate: 0 -1.3%;
+  }
+}
+@keyframes milaLoot20 {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  44% {
+    translate: calc(var(--x) * 0.54) -185px;
+    rotate: 267deg;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--x) 55px;
+    rotate: 612deg;
+  }
+}
+@media (max-width: 720px) {
+  .milaPanel20 .inside > .x {
+    top: 12px;
+    right: 12px;
+  }
+  .milaBar20 {
+    padding: 12px 50px 0 16px;
+    gap: 10px;
+  }
+  .milaBar20 strong {
+    font-size: 17px;
+  }
+  .milaBar20 label {
+    max-width: 53%;
+    gap: 4px;
+  }
+  .audioToggle20 span {
+    display: none;
+  }
+  .milaStage20 {
+    min-height: 308px;
+  }
+  .milaReply20 {
+    padding: 24px 0 24px 18px;
+    width: 57%;
+  }
+  .milaReply20 h2 {
+    font-size: 19px;
+  }
+  .milaInputs20,
+  .reviewList20 {
+    padding-inline: 14px;
+  }
+  .moreMila20 {
+    margin-inline: 14px;
+  }
+  .milaInputs20 > div button {
+    font-size: 13px;
+  }
+  .reviewList20 > a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .reviewList20 p {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  .milaStage20 {
+    min-height: 335px;
+  }
+  .milaStage20 .heroMila20 {
+    right: -8%;
+    width: 56%;
+  }
+  .milaReply20 {
+    width: 59%;
+    padding-left: 16px;
+  }
+  .milaReply20 > div:first-child {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .milaReply20 em {
+    font-size: 11.5px;
+  }
+  .milaReply20 h2 {
+    font-size: 17px;
+  }
+  .fact20 {
+    font-size: 12px;
+  }
+  .milaPanel20.long20 .heroMila20 {
+    right: -5%;
+    width: 47%;
+  }
+  .milaInputs20 > div {
+    gap: 4px;
+  }
+  .milaInputs20 > div button {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 1px;
+  }
+  .milaInputs20 form {
+    gap: 5px;
+    padding-left: 10px;
+  }
+  .milaInputs20 form input {
+    font-size: 13px;
+  }
+  .milaInputs20 form > svg {
+    display: none;
+  }
+  .reviewList20 p {
+    font-size: 13px;
+  }
+  .reviewList20 > div {
+    font-size: 12px;
+  }
+  .reviewList20 > a {
+    padding-block: 9px;
+  }
+  .heroMila20 .fx20 {
+    display: none;
+  }
+}
+.st-actions19 label select,
+.milaBar20 label select {
+  min-width: 0;
+}
+@container stboard (max-width:351px) {
+  .st-actions19 {
+    column-gap: 5px;
+  }
+  .st-actions19 .st-scope19 button {
+    padding-inline: 7px;
+  }
+  .st-actions19 button.roastBtn20 {
+    font-size: 11.5px;
+    gap: 2px;
+    padding-right: 6px;
+  }
+  .roastBtn20 .persona20 {
+    width: 25px;
+  }
+}
+@media (max-width: 590px) {
+  .gameDetails .reviewHint20 {
+    top: 60px;
+    right: calc(4% + 84px);
+    padding: 4px 8px;
+  }
+  .reviewHint20 span {
+    line-height: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .gameDetails .detail:has(.reviewHint20) .spotInfo .english {
+    visibility: hidden;
+  }
+  .gameDetails .reviewHint20 {
+    left: 4%;
+    right: auto;
+  }
+}
+.rc-page .rc-routing {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.libraryMila20 {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: 7px;
+  color: #ffc1bf;
+  background: #ff607015;
+  font-size: 13px;
+  border-radius: 18px;
+  padding-right: 11px;
+}
+.libraryMila20 span:not(.persona20) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.libraryMila20 .persona20 {
+  width: 34px;
+  margin-top: -3px;
+}
+.libraryMila20:hover {
+  background: #ff60702f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heroMila20 .persona20.talking20:not(.gift) > i,
+  .recapMila20 .persona20.talking20:not(.gift) > i {
+    animation:
+      milaReact20 2s steps(1, end) 1,
+      milaVoice20 1.8s ease-in-out infinite;
+  }
+}
+@keyframes milaReact20 {
+  0%,
+  36% {
+    background-position: 0 0;
+  }
+  38%,
+  60% {
+    background-position: 100% 0;
+  }
+  62%,
+  100% {
+    background-position: var(--reaction20, 0 0);
+  }
+}
+.persona20.laugh {
+  --reaction20: 100% 0;
+}
+.persona20.win {
+  --reaction20: 100% 100%;
+}

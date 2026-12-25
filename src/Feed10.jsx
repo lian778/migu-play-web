@@ -2,7 +2,6 @@ import { EventTeaser17 } from './Events17'
 import React, { useEffect, useState, useLayoutEffect, useRef } from 'react'
 import {
   ArrowUp,
-  Check,
   ChevronRight,
   Crown,
   Gift,
@@ -13,7 +12,7 @@ import {
   Zap,
   RotateCcw,
 } from 'lucide-react'
-import { useApp, Modal, Icon } from './base'
+import { useApp, Icon } from './base'
 import { games, catalog } from './data'
 import { films } from './Movies'
 import { FeedVideo11 } from './FeedVideo11'
@@ -22,7 +21,8 @@ import { offers, coveredByStore, stages } from './offers'
 import { trackFeed10 } from './FeedStats10'
 import { progress15 } from './Pilot15'
 import './feed10.css'
-import { Contents19, GiftPreview19, SkinPreview19, gifts19 } from './FeedOffers19'
+import { GiftPreview19, SkinPreview19 } from './FeedOffers19'
+import { Reward10, giftItems20, useRewards20 } from './Gifts20'
 
 const contest = '游戏活动',
   gift = '服务礼包',
@@ -75,7 +75,7 @@ const samples = [
     ad,
     category: contest,
   })),
-  ...gifts19.map((item) => ({ ...item, category: gift, art: poster(item.game, item.shot), ratio: 0.63 })),
+  ...giftItems20,
 ]
 const selected = [
   'steam2358720',
@@ -215,6 +215,8 @@ function specials(c, pref) {
     5,
   ]
   const first = order.map((k) => (typeof k === 'number' ? editorial[k] : promos[k])).filter(Boolean)
+  // A new partner gift should always appear in 服务礼包 and 我的礼包, even without a featured slot.
+  first.push(...giftItems20.filter((item) => !order.includes(item.id)))
   const priority = { 游戏特权: 'pass', 游戏活动: 'event', 包月加速: 'boost' }[c.highlight]
   const hero = first.find((x) => priority && x.shop === priority)
   return [...(hero ? [hero, ...first.filter((x) => x !== hero)] : first), ...editorial.slice(6)]
@@ -331,87 +333,6 @@ function FeedCard({ item, stage, onShow, dismiss, personal, claim, height }) {
   )
 }
 
-function Reward10({ item, stage, advance, onClose, viewWallet }) {
-  const { nav, open } = useApp()
-  const isEvent = item.category === contest
-  const cta =
-    stage === 'used'
-      ? '查看游戏'
-      : stage === 'ready'
-        ? '模拟兑换'
-        : stage === 'joined'
-          ? '模拟完成挑战'
-          : isEvent
-            ? '立即报名'
-            : '领取礼包'
-  return (
-    <Modal title={item.title} wide="reward10" onClose={onClose}>
-      <div className="preview10" data-preview={item.game}>
-        <Art10 item={item} />
-      </div>
-      <div className="voucher10">
-        <TicketCheck size={25} />
-        <span>
-          <small>{item.partner} · 本店专享</small>
-          {item.items ? <Contents19 item={item} /> : <strong>{item.prize}</strong>}
-        </span>
-        <b>
-          {stage === 'used'
-            ? '已兑换'
-            : stage === 'ready'
-              ? '待兑换'
-              : stage === 'joined'
-                ? '已报名'
-                : isEvent
-                  ? '报名中'
-                  : '可领取'}
-        </b>
-      </div>
-      <p>{item.rule}</p>
-      <p className="note10">本机演示 · 每次上机限领一次。进度保存在「我的礼包」，不发放真实奖励。</p>
-      {isEvent && (
-        <div className="steps10">
-          {['报名', '完成挑战', '兑换奖励'].map((s, i) => (
-            <span key={s} className={['joined', 'ready', 'used'].indexOf(stage) >= i ? 'checked' : ''}>
-              <Check size={14} />
-              {s}
-            </span>
-          ))}
-        </div>
-      )}
-      <footer>
-        {item.items && stage && viewWallet ? (
-          <button className="secondary" onClick={viewWallet}>
-            <Gift size={15} />
-            我的礼包
-          </button>
-        ) : stage !== 'used' ? (
-          <button
-            className="secondary"
-            onClick={() => {
-              onClose()
-              if (stage === 'joined') open('run', item.game)
-              else nav('game/' + item.game)
-            }}
-          >
-            {stage === 'joined' ? '启动游戏' : '游戏详情'}
-          </button>
-        ) : null}
-        <button
-          className="primary"
-          onClick={() => {
-            if (stage !== 'used') return advance(item)
-            onClose()
-            nav('game/' + item.game)
-          }}
-        >
-          {cta}
-        </button>
-      </footer>
-    </Modal>
-  )
-}
-
 // Each item goes to the shortest column. Its media area is reserved before lazy image loading.
 function Masonry10({ items, ...props }) {
   const ref = useRef()
@@ -449,18 +370,9 @@ function Masonry10({ items, ...props }) {
     </div>
   )
 }
-const readLocal = (key) => {
-  try {
-    return JSON.parse(sessionStorage.getItem(key) || '{}')
-  } catch {
-    return {}
-  }
-}
 export function Feed10() {
-  const { token, commerce: c, pref, open, nav, toast, slide, events17 } = useApp()
-  const key = 'migu.rewards.' + token
-  const [local, write] = useState(() => readLocal(key))
-  const { states = {}, hidden = [] } = local
+  const { commerce: c, pref, open, nav, toast, slide, events17 } = useApp()
+  const { states, hidden, save, advance: updateReward } = useRewards20()
   const [tab, setTab] = useState(() => history.state?.feedFilter || '推荐')
   const [count, setCount] = useState(() => history.state?.feedLength || 16)
   const [current, choose] = useState(null)
@@ -470,15 +382,6 @@ export function Feed10() {
     if (location.hash === '#discover' && !history.state?.scroll)
       feed.current?.scrollIntoView({ block: 'start' })
   }, [])
-  function save(change) {
-    const next = { ...local, ...change }
-    write(next)
-    try {
-      sessionStorage.setItem(key, JSON.stringify(next))
-    } catch {
-      toast('本次记录无法保存在当前浏览器')
-    }
-  }
   const filter = (t, scroll = false) => {
     setTab(t)
     setCount(16)
@@ -499,18 +402,8 @@ export function Feed10() {
     return () => window.removeEventListener('migu-feed', handler)
   }, [])
   function advance(item) {
-    const old = states[item.id]
-    const state =
-      old === 'ready' ? 'used' : old === 'joined' ? 'ready' : item.category === contest ? 'joined' : 'ready'
-    if (!old) trackFeed10('claim', item)
-    save({ states: { ...states, [item.id]: state } })
-    toast(
-      {
-        used: '已模拟兑换，记录保存在我的礼包',
-        joined: '报名成功，可在我的礼包查看进度',
-        ready: '已收进我的礼包',
-      }[state],
-    )
+    // Keep the Discover conversion report scoped to claims made from this feed.
+    if (updateReward(item) && !states[item.id]) trackFeed10('claim', item)
   }
   const list = specials(c, pref)
   const wallet = list.filter(

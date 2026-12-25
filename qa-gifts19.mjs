@@ -69,9 +69,9 @@ try {
     await click(sheet, '关闭')
     await tab('服务礼包')
     await p.locator('.package19').first().waitFor()
-    assert.equal(await p.locator('.package19').count(), 5)
-    assert.equal(await p.locator('.redeem19').count(), 5)
-    assert.equal(await p.locator('.claimRow19 .inventory19 span').count(), 7)
+    assert.equal(await p.locator('.package19').count(), 8)
+    assert.equal(await p.locator('.redeem19').count(), 8)
+    assert.equal(await p.locator('.claimRow19 .inventory19 span').count(), 11)
     assert.match(await supply.innerText(), /7 天外观体验卡/)
     await shot('items-' + width)
     await fps.locator('.giftArt19').click()
@@ -116,7 +116,7 @@ try {
   await supply.waitFor()
   assert.deepEqual(errors, [])
   console.log(
-    'PASS 7 种屏宽，四款枪皮预览与门店权益、五种礼包及明细、直领/弹窗领取、兑换防重、刷新与隐藏恢复',
+    'PASS 7 种屏宽，四款枪皮预览与门店权益、八种礼包及明细、直领/弹窗领取、兑换防重、刷新与隐藏恢复',
   )
 } catch (e) {
   if (out) await p.screenshot({ path: join(out, 'error.jpg') })

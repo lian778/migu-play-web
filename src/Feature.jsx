@@ -9,6 +9,7 @@ import { perksFor, passGames } from './Perks'
 import { isExtra } from './Pool'
 import { ready, quickSrc } from './Quick'
 import { steamMarks14, steamMarkBounds14 } from './steamMarks14'
+import { GiftButton20 } from './Gifts20'
 import './hero19.css'
 
 const marks = {
@@ -375,6 +376,7 @@ export function Feature({ id, select, featured }) {
                 {pending ? '查看安装' : id === 'gta6' ? '模拟启动' : '立即开玩'}
               </button>
             )}
+            <GiftButton20 id={id} />
             {id === 'lol' ? (
               <span className="we15">
                 <i />

@@ -1,3 +1,4 @@
+import { RoastButton20 } from './Mila20'
 import React, { useEffect, useState, useRef, useId } from 'react'
 import {
   ChartNoAxesCombined,
@@ -18,6 +19,7 @@ import { tools19 } from './statsTools19'
 import {
   games19,
   records19,
+  previousMatches19,
   summary19,
   supported19,
   comparison19,
@@ -451,6 +453,7 @@ export function StatsBoard19({ id, compact = false, service = false }) {
           </button>
         ) : (
           <div className="st-actions19">
+            {!compact && active && <RoastButton20 {...{ id, active, rows, title }} live={!!live} />}
             {otherPlayer && <button onClick={() => changePlayer(0)}>返回我的</button>}
             {id === 'dota' && !compact && !live && (
               <button className="st-api19" onClick={() => setPicker(true)}>
@@ -574,8 +577,7 @@ export function PostStats19({ r }) {
   const id = r.game,
     def = games19[id],
     row = r.match19
-  const older = journal.plays.filter((x) => x.uid !== r.uid && x.endedAt < r.endedAt)
-  const before = records19(id, older).slice(0, 5)
+  const before = previousMatches19(r, journal.plays)
   const comp = comparison19(row, before)
   return (
     <div className="st-post19">

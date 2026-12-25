@@ -1,3 +1,4 @@
+import { MilaProvider20, MilaEntry20 } from './Mila20'
 import { ended17, BillingGate17, BillingDialog17, useBilling17 } from './Billing17'
 import { usePass17, PassInfo17 } from './Pass17'
 import { useEvents17 } from './Events17'
@@ -589,6 +590,7 @@ function App({ account }) {
         setWatch: watchFor,
       }}
     >
+      <MilaProvider20 reveal={reveal}>
       <div
         className={
           'shell theme-' +
@@ -696,6 +698,7 @@ function App({ account }) {
               </button>
             )}
           </div>
+          <MilaEntry20 />
           <div className={'navbottom mine18' + (parent17(page) === 'space' ? ' selected18' : '')}>
             <button
               className="user"
@@ -749,6 +752,7 @@ function App({ account }) {
                 )}
               </div>
               <div className="row controls">
+                <MilaEntry20 small />
                 <TimerChip />
                 <PerkMenu11 />
                 {page !== 'ops' && (
@@ -811,6 +815,7 @@ function App({ account }) {
             </div>
           ) : null)}
       </div>
+      </MilaProvider20>
     </State.Provider>
   )
 }

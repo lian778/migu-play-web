@@ -1,6 +1,9 @@
 import React, { useState } from 'react'
 import {
   Check,
+  Cookie,
+  CupSoda,
+  Wrench,
   ChevronRight,
   Crosshair,
   Crown,
@@ -114,6 +117,33 @@ export const gifts19 = [
     partner: '录屏服务商',
     ad: true,
     shot: 1,
+  },
+  {
+    id: 'duo-snack',
+    game: 'lol',
+    title: '英雄联盟 · 双排小食包',
+    items: [
+      [CupSoda, '冰饮券', 2],
+      [Cookie, '小食券', 1],
+    ],
+    rule: '与搭档分享两杯冰饮和一份小食。本次上机期间到店内吧台出示礼包，整包一次兑换。',
+    partner: '本店水吧',
+  },
+  {
+    id: 'warmup',
+    game: 'val',
+    title: '无畏契约 · 热身训练包',
+    items: [[Crosshair, '急停训练券', 1]],
+    rule: '开局前用 10 分钟练习急停和首发命中。每张券可体验一次热身训练，限当次上机使用。',
+    partner: '训练服务商',
+  },
+  {
+    id: 'loadout',
+    game: 'delta',
+    title: '三角洲行动 · 改枪指导包',
+    items: [[Wrench, '配装指导券', 1]],
+    rule: '兑换后可根据哈夫币预算，体验一次 15 分钟的配装指导。不读取账号，也不会修改游戏设置。',
+    partner: '战术指导服务',
   },
 ]
 

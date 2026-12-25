@@ -1,3 +1,4 @@
+import { MilaRecap20 } from './Mila20'
 import { Leave19 } from './Leave19'
 import React, { useId, useRef, useEffect, useState, useMemo } from 'react'
 import {
@@ -559,6 +560,7 @@ export function Recap13({ session: r }) {
       </header>
       <div className="recapBody13">
         {g.id === 'lol' && <RewardRow15 recap />}
+        <MilaRecap20 r={r} autoplay />
         <PostStats19 r={r} />
         <PlayRecap18 r={r} />
         <Review16 r={r} g={g} />
@@ -905,6 +907,7 @@ function Full13({ r }) {
       </div>
       {tab === 0 && (
         <>
+          <MilaRecap20 r={r} />
           <PostStats19 r={r} />
           {r.inPlay && <PlayRecap18 r={r} />}
           <Stats13 r={r} g={g} />

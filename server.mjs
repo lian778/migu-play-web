@@ -25,8 +25,8 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url))
 import { homedir } from 'node:os'
 export const localDataDir17 =
   process.env.MIGU_DATA_DIR ||
-  (process.platform === 'darwin' && Number(process.env.PORT || 4194) === 4194
-    ? join(homedir(), 'Library', 'Application Support', 'migu-play-web', 'v19', '.data')
+  (process.platform === 'darwin' && Number(process.env.PORT || 4196) === 4196
+    ? join(homedir(), 'Library', 'Application Support', 'migu-play-web', 'v20', '.data')
     : join(ROOT, '.data'))
 import { catalog, games, allowedCaps } from './src/data.js'
 const CAPS = new Map(catalog.filter((g) => g.cap > 1).map((g) => [g.id, g.cap]))
@@ -761,7 +761,7 @@ export function createMiguServer({
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.PORT || 4194)
+  const port = Number(process.env.PORT || 4196)
   const server = createMiguServer()
   server.on('error', (e) => {
     console.error(

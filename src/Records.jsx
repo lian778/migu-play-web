@@ -1,3 +1,4 @@
+import { LibraryMila20 } from './Mila20'
 import { QuickStats19 } from './Stats19'
 import { hasStats19 } from './records19.js'
 import { Identity16 } from './Identity16'
@@ -518,7 +519,7 @@ export function Records({ id }) {
             set={select}
             items={['全部', 'Steam', 'WeGame', '概念演示']}
           />
-          <small>按平台查看游戏、时长和成就</small>
+          <LibraryMila20 {...{ rows, days, platform }} />
         </div>
       )}
       <div className="rc-columns">

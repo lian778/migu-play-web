@@ -1,9 +1,11 @@
+import { ReviewHint20 } from './Mila20'
 import { hasStats19 } from './records19.js'
 import { shortcutName18, template18 } from './round18'
 import { GuideShortcut16 } from './Guides16'
 import { PlanNotice16 } from './Flow16'
 import { GameHub12, Privilege13 } from './GameHub12'
 import { Dock, GameAction, Profile, ClubStatus } from './Cafe'
+import { GiftButton20 } from './Gifts20'
 import { Feed10 } from './Feed10'
 import { twoPlayer } from './shelf9'
 import { QuickDeck, GlyphGrid, useHomeDeck } from './Quick'
@@ -81,7 +83,7 @@ export function Home() {
         preview={pref.quickOnly ? null : setSlide}
       />
       <Desk15 />
-      {!pref.quickOnly && <Feed10 />}
+      {(!pref.quickOnly || location.hash === '#discover') && <Feed10 />}
     </div>
   )
 }
@@ -393,10 +395,12 @@ export function GameDetail({ id }) {
           )}
           <div className="spotActions">
             <GameAction id={id} />
+            <GiftButton20 id={id} />
             {id === 'val' || id === 'delta' ? <GuideShortcut16 game={id} /> : null}
             <StarBtn id={id} />
           </div>
         </div>
+        <ReviewHint20 id={id} />
       </section>
       {isExtra(id) && (
         <div id="cafe-install">

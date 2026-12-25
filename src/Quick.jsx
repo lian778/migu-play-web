@@ -31,6 +31,7 @@ import { mallGames } from './providerData'
 import { columnsFor, genres, sceneFilter, discover, batchOrder, nextBatch } from './shelf9'
 import { Special14 } from './Special14'
 import { quickArt } from './quickArt'
+import { GiftBadge20, hasGift20 } from './Gifts20'
 
 const first = [
   'lol',
@@ -332,6 +333,7 @@ function GameGlyph({ id, preview, selected, menu, editable, move, edit, position
               if (e.currentTarget.getAttribute('src') !== g.icon) e.currentTarget.src = g.icon
             }}
           />
+          {!edit && hasGift20(id) && <GiftBadge20 id={id} />}
           {badge && (
             <span className={'q-status q-' + badge[2]} title={badge[1]}>
               <ImageBadge size={13} fill={badge[2] === 'crown' ? 'currentColor' : 'none'} />
