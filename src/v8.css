@@ -1,0 +1,150 @@
+.genres,
+.desk8,
+.desk8 section,
+.desk8 section > div,
+.dock8,
+.dock8 > div,
+.meters8 header,
+.prefs8,
+.prefs8 label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.genres {
+  padding: 10px 0 5px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff0f;
+  margin-top: 10px;
+}
+.genres button,
+.desk8 button,
+.dock8 > div button,
+.prefs8 button,
+.meters8 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #bbc0cc;
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: transparent;
+}
+.genres button {
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+.genres small {
+  opacity: 0.75;
+}
+.genres button[aria-pressed='true'],
+.prefs8 button {
+  background: #eef2f8;
+  color: #12151c;
+  font-weight: 600;
+}
+.genres button:hover,
+.desk8 button:hover,
+.dock8 > div button:hover,
+.meters8 button:hover {
+  background: #ffffff17;
+  color: white;
+}
+.desk8,
+.meters8 article,
+.prefs8,
+.dock8 {
+  background: #1a1c22;
+  border: 1px solid #ffffff10;
+  border-radius: 18px;
+}
+.desk8 {
+  margin: 16px 0;
+  gap: 16px;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+}
+.desk8 section {
+  flex: 1 1 auto;
+  gap: 14px;
+  justify-content: space-between;
+}
+.desk8 strong,
+.prefs8 strong {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.desk8 section > div,
+.dock8 > div {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.desk8 button {
+  background: #ffffff08;
+  color: #e1e3ea;
+}
+.desk8 svg,
+.meters8 svg {
+  color: #78d8c4;
+}
+.desk8 section + section svg {
+  color: #91baff;
+}
+.chart8 {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 20px;
+}
+.chart8 i {
+  width: 3%;
+  border-radius: 3px;
+  background: #78d8c4;
+}
+.prefs8 {
+  margin-top: 12px;
+  padding: 15px 18px;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: #ccd1db;
+}
+.prefs8 select {
+  background: #292c34;
+  color: white;
+  padding: 8px;
+  border: 0;
+  border-radius: 9px;
+}
+@media (max-width: 700px) {
+  .genres {
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .desk8 section {
+    min-width: 0;
+    max-width: 100%;
+    display: block;
+  }
+  .desk8 section > div {
+    margin-top: 8px;
+  }
+  .prefs8 strong {
+    width: 100%;
+  }
+  .prefs8 label {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .desk8 {
+    padding: 14px;
+  }
+}
+.desk8 button,
+.genres button {
+  flex: none;
+}

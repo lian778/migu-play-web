@@ -1,0 +1,201 @@
+.vi-scene {
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  border-radius: 18px;
+  padding: 24px;
+  color: white;
+}
+.vi-row,
+.vi-info,
+.vi-info a,
+.vi-working,
+.vi-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.vi-row,
+.vi-info {
+  justify-content: space-between;
+}
+.vi-info {
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0 0 18px;
+  padding: 0 0 14px;
+}
+.vi-info a {
+  color: var(--lime);
+}
+.vi-tag {
+  font-weight: 550;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(30, 22, 48, 0.7);
+  border: 1px solid #ffffff47;
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+.vi-scene {
+  margin-top: 12px;
+  min-height: 186px;
+  padding: 16px 18px;
+  border-radius: 14px;
+}
+.vi-scene h3 {
+  font-size: 23px;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.vi-scene span {
+  font-size: 13px;
+}
+.vi-modal .inside {
+  padding: 24px;
+}
+.vi-warning {
+  font-size: 13px;
+  color: #cccbd3;
+  line-height: 1.6;
+  margin: 16px 0;
+}
+.vi-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.vi-list button {
+  display: flex;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff09;
+  border: 1px solid transparent;
+  text-align: left;
+  gap: 10px;
+}
+.vi-list button span {
+  flex: 1;
+}
+.vi-list button small {
+  margin-left: 10px;
+  color: var(--mute);
+  font-size: 11px;
+}
+.vi-list button em {
+  font-style: normal;
+  font-weight: 600;
+}
+.vi-list button[aria-pressed='true'] {
+  background: #0080ff15;
+  border-color: #2885dc;
+  color: #91c9ff;
+}
+.vi-check,
+.vi-working {
+  margin: 18px 0;
+  color: #76dcaa;
+}
+.vi-working svg {
+  animation: vispin 0.95s linear infinite;
+}
+@keyframes vispin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vi-partners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 16px 0;
+}
+.vi-partners > button {
+  padding: 16px 20px;
+  text-align: left;
+  display: flex;
+  gap: 14px;
+  border-radius: 16px;
+  background: var(--side);
+  border: 1px solid #ffffff0c;
+}
+.vi-partners > button:hover {
+  background: #29292d;
+}
+.vi-partners > button > span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 13px;
+  background: #363055;
+  color: #c9b8ff;
+}
+.vi-partners > button:nth-child(2) > span {
+  color: #8dd2ff;
+  background: #123349;
+}
+.vi-partners > button > div {
+  flex: 1;
+}
+.vi-partners > button > svg {
+  color: var(--mute);
+}
+.vi-partners small {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.pc-top + .rc-brief {
+  margin-top: var(--gap);
+}
+.focus-gta6 .spotInfo h1.vi-title {
+  letter-spacing: -0.05em;
+  font-size: clamp(26px, 4vw, 72px);
+  line-height: 1.07;
+  margin-top: 14px;
+}
+.bg-gta6 img {
+  object-position: center 4%;
+}
+.vi-modal .actions {
+  flex-wrap: wrap;
+}
+img.gicon[src$='gta6/icon.png'] {
+  object-fit: contain;
+}
+@media (max-height: 810px) and (min-width: 946px) {
+  .shell aside nav .navitem {
+    height: 37px;
+    min-height: 0;
+  }
+}
+@media (max-width: 760px) {
+  .vi-partners {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .vi-partners > button {
+    padding: 13px 15px;
+  }
+  .vi-scene {
+    min-height: 141px;
+  }
+  .vi-modal .inside {
+    padding: 18px;
+  }
+  .vi-modal .actions button {
+    padding: 9px 14px;
+  }
+  .focus-gta6 .spotInfo h1.vi-title {
+    max-width: 290px;
+  }
+}

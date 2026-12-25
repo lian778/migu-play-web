@@ -1,0 +1,137 @@
+.steam17 {
+  container-type: inline-size;
+  margin: 16px 0;
+}
+.steam17 > button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 15px 18px;
+  gap: clamp(14px, 3cqi, 35px);
+  background: #ffffff07;
+  border: 1px solid #ffffff0d;
+  border-radius: 16px;
+  color: #bcbfc9;
+  justify-content: flex-start;
+  font-size: 13px;
+  transition: background 0.2s;
+  font-variant-numeric: tabular-nums;
+}
+.steam17 > button:hover {
+  background: #ffffff0f;
+}
+.steam17 > button span,
+.steam17-fact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.steam17 > button svg {
+  color: #9bc8ff;
+}
+.steam17 > button span:nth-child(2) svg {
+  color: #84dfbb;
+}
+.steam17 > button strong,
+.steam17-name {
+  color: #f2f3f7;
+  font-size: 16px;
+  font-weight: 600;
+}
+.steam17 > button small,
+.steam17-modal small {
+  font-size: 12px;
+  color: #a9adb8;
+  line-height: 1.65;
+}
+.steam17-more,
+.steam17-fact a {
+  margin-left: auto;
+  color: #9bc8ff;
+}
+.steam17 .steam17-more,
+.steam17-fact a {
+  gap: 3px;
+}
+.steam17-fact {
+  padding: 14px 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #ffffff12;
+}
+.steam17-fact strong {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.steam17-fact b {
+  font-size: 14px;
+  margin-left: 8px;
+}
+.steam17-fact p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #ced0d7;
+  margin: 6px 0;
+}
+.steam17-fact > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.steam17-modal .actions {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+@container (max-width:730px) {
+  .steam17 > button {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px 15px;
+    padding: 12px 14px;
+  }
+  .steam17 > button small {
+    grid-column: 1/3;
+    justify-self: start;
+  }
+  .steam17-name {
+    justify-self: start;
+  }
+  .steam17 > button strong,
+  .steam17-name {
+    font-size: 15px;
+  }
+}
+@container (max-width:470px) {
+  .steam17 > button {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 6px;
+  }
+  .steam17 > button span {
+    justify-self: start;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .steam17 > button .steam17-more {
+    grid-area: 1/2;
+    justify-self: end;
+  }
+  .steam17 > button small {
+    font-size: 11px;
+  }
+  .steam17 > button span:nth-child(3) {
+    justify-self: end;
+  }
+}
+@media (max-width: 520px) {
+  .steam17-modal .actions > button,
+  .steam17-modal .actions > a {
+    flex: 1;
+    white-space: nowrap;
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+}

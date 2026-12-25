@@ -1,0 +1,274 @@
+dialog.dialog15 {
+  width: min(468px, calc(100vw - 24px));
+}
+.dialog15 .inside {
+  padding: 26px;
+}
+.dialog15 .desc,
+.channel15 p,
+.gate15 p {
+  font-size: 14px;
+  line-height: 1.68;
+  color: #c1c2cd;
+  margin: 17px 0;
+}
+.passArt15,
+.coupon15 {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  gap: 7px;
+  padding: 22px 23px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #ffe5ae;
+  background: #241f18;
+  box-shadow: inset 0 0 0 1px #fbdb912b;
+}
+.passArt15::before,
+.coupon15::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #1a1717 1%, #1a1717ba 46%, #16121909),
+    url(/art/lol.jpg) center 38% / cover;
+}
+.coupon15::before {
+  background:
+    linear-gradient(95deg, #2d2216 0%, #25201cde 50%, #32281833),
+    url(/art/perks/4.jpg) 100% 30%/60% auto no-repeat;
+}
+.coupon15 small,
+.passArt15 small,
+.who15 span,
+.link15,
+.rewardRow15,
+.go15,
+.select15,
+.access15 label,
+.agree15,
+.staff15 .bar15 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.coupon15 h3,
+.passArt15 h3 {
+  font-size: 29px;
+  color: #fff6e5;
+  letter-spacing: -1px;
+  line-height: 1.18;
+  margin: 4px 0;
+}
+.coupon15 h3 {
+  font-size: 43px;
+  font-variant-numeric: tabular-nums;
+}
+.coupon15 h3 span {
+  font-size: 19px;
+}
+.coupon15 b,
+.passArt15 span {
+  font-size: 14px;
+}
+.who15,
+.history15 p,
+.go15,
+.select15,
+.access15 label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin: 18px 0;
+}
+.select15 select,
+.access15 select {
+  color: #f8f8f9;
+  background: #303138;
+  border-radius: 9px;
+  border: 1px solid #ffffff12;
+  padding: 10px;
+  max-width: 100%;
+  font: inherit;
+}
+.agree15 {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ced1d7;
+  margin: 17px 0;
+  cursor: pointer;
+}
+.agree15 input {
+  width: 16px;
+  height: 16px;
+  accent-color: #65baff;
+}
+.who15 span {
+  font-size: 13px;
+  color: #c7c8d0;
+}
+.who15 svg {
+  color: #75d5af;
+}
+.who15 button,
+.link15 {
+  color: #73bfff;
+  font-size: 13px;
+}
+.link15 {
+  margin: 18px auto 0;
+}
+.go15 {
+  width: 100%;
+  background: #ffffff0d;
+  border-radius: 11px;
+  padding: 14px;
+  margin-bottom: 0;
+}
+.note15 {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #a2a5b0;
+  text-align: center;
+  margin-top: 18px;
+}
+.dialog15 .actions {
+  margin-top: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dialog15 .actions button {
+  flex: auto;
+  justify-content: center;
+  min-height: 42px;
+}
+.history15 {
+  max-height: 149px;
+  overflow: auto;
+  border-top: 1px solid #ffffff14;
+  margin: 20px 0 7px;
+}
+.history15 p {
+  font-size: 13px;
+  color: #dedee5;
+  margin: 12px 0;
+  line-height: 1.5;
+  gap: 3px;
+}
+.history15 time,
+.receipt15 {
+  color: #aab0bc;
+  font-size: 12px;
+}
+.sim15 {
+  margin-top: 15px;
+}
+.sim15 .secondary {
+  font-size: 13px;
+  min-height: 34px;
+}
+.alert15 {
+  color: #f3c074;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.rewardRow15,
+.channel15 {
+  background: linear-gradient(115deg, #282225, #211f23);
+  padding: 15px 19px;
+  border: 1px solid #ffcc9215;
+  margin: 12px 0;
+  width: 100%;
+  color: #f8d9ac;
+  border-radius: 15px;
+  text-align: left;
+}
+.rewardRow15 {
+  gap: 14px;
+}
+.rewardRow15:hover {
+  background: #342d29;
+}
+.rewardRow15 span {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  margin-right: auto;
+}
+.rewardRow15 small {
+  font-size: 13px;
+  color: #c9c2c0;
+  line-height: 1.5;
+}
+.rewardRow15 em {
+  font-style: normal;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.rewardRow15 svg {
+  flex-shrink: 0;
+}
+.channel15 {
+  background: #1b2029;
+  color: #d4e6fd;
+}
+.channel15 p {
+  margin: 8px 0 12px;
+}
+.channel15 a {
+  font-size: 14px;
+}
+.gate15 {
+  max-width: 460px;
+  margin: 18vh auto;
+  text-align: center;
+}
+.gate15 svg {
+  margin-bottom: 17px;
+  color: #d1d4dd;
+}
+.staff15 .bar15 {
+  margin: 16px 0 26px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ffffff15;
+  flex-wrap: wrap;
+}
+.bar15 button {
+  padding: 9px 13px;
+  border-radius: 12px;
+  color: #b4b5c2;
+  font-size: 14px;
+}
+.bar15 button[aria-pressed='true'],
+.bar15 button:hover {
+  background: #ffffff12;
+  color: white;
+}
+.bar15 button:last-child {
+  margin-left: auto;
+}
+@media (max-width: 560px) {
+  .dialog15 .inside {
+    padding: 18px;
+  }
+  .rewardRow15 {
+    padding: 14px;
+    gap: 10px;
+  }
+  .rewardRow15 em {
+    display: none;
+  }
+  .access15 label,
+  .select15 {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .bar15 button {
+    padding: 8px;
+    font-size: 13px;
+  }
+}

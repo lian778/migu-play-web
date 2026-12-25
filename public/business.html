@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>菜单商业化测算 · 咪咕开玩</title>
+<style>
+:root{--bg:#101011;--surface:#1c1c1e;--fill:#29292c;--rule:#ffffff18;--sub:#adadb4;--text:#f9f9fc;--blue:#70b8ff;--positive:#6cdb9a;--negative:#ff8783;--amber:#ffbe63}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:1280px;margin:auto;padding:0 4% 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.045em;font-weight:670}
+h2{font-size:19px;letter-spacing:-.025em;font-weight:620}
+h3{font-size:15px;font-weight:560}
+p,small{color:var(--sub);font-size:13px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:none;display:inline-flex;justify-content:center;align-items:center;gap:7px;background:var(--fill);font-size:13px;font-weight:530;border-radius:100px;min-height:37px;padding:0 15px;white-space:nowrap}
+button:not(:disabled):hover{filter:brightness(1.16)}
+button:disabled{opacity:.46;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+summary::-webkit-details-marker{display:none}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;font-weight:560}
+summary:after{content:"";border:solid var(--sub);border-width:0 1.7px 1.7px 0;transform:rotate(45deg);width:6px;height:6px;margin-right:4px}
+details[open]>summary:after{transform:rotate(225deg)}
+summary small{margin-left:auto;font-weight:410}
+header,.row,.logo,.actions,.scope,.hero,.surfaceTop,.brand,.flow,.choice,.series,.field,.input,.conclusion,.toggle,.wrap,.foot{display:flex;align-items:center;gap:10px}
+header,.row,.scope,.hero,.surfaceTop,.field,.toggle,.foot{justify-content:space-between}
+header{height:72px;border-bottom:1px solid var(--rule)}
+.brand{font-size:18px;font-weight:620;letter-spacing:-.04em;white-space:nowrap}
+.brand span{border-left:1px solid var(--rule);padding-left:15px;margin-left:5px;color:var(--sub);font-weight:450;font-size:14px;letter-spacing:0}
+.brand svg{width:32px;height:32px}
+.actions .export{background:#0a70e1;color:white}
+.actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.8}
+.hero{margin:26px 0 20px;flex-wrap:wrap;align-items:flex-end;gap:15px}
+.hero p{margin-top:5px}
+.choice{background:#272729;border-radius:13px;padding:4px;gap:4px}
+.choice button{min-height:33px;background:transparent;border-radius:10px;padding:0 20px;color:#c0c0c6}
+.choice button[aria-pressed=true]{background:#515155;color:white;box-shadow:0 1px 6px #0003}
+.grid{display:grid;grid-template-columns:minmax(310px,34fr) minmax(540px,66fr);gap:20px;align-items:start}
+section,aside{border-radius:21px;background:var(--surface);padding:22px 24px;min-width:0}
+aside{padding:19px 22px 15px}
+aside .surfaceTop{margin-bottom:13px}
+.surfaceTop small{font-size:12px;font-weight:440}
+aside details{border-top:1px solid var(--rule);padding:7px 0}
+aside details:last-child{padding-bottom:0}
+aside p{font-size:12px;line-height:1.65;margin:6px 0 7px}
+aside summary{font-size:15px}
+aside summary small{color:var(--blue)}
+.field{margin-bottom:8px;min-height:32px;gap:6px}
+.field>span:first-child{font-size:13.5px;line-height:1.3}
+.input{background:var(--fill);width:45%;padding-right:10px;border-radius:9px;border:1px solid #ffffff0d;min-width:112px;gap:6px}
+.input small{font-size:12px;flex:none;min-width:17px;text-align:right}
+.input input{width:100%;min-width:0;height:32px;padding:3px 0 3px 7px;border:none;background:transparent;font-weight:520;outline:none;text-align:right}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.input:focus-within{border-color:var(--blue)}
+.input:has([aria-invalid=true]){border-color:var(--negative)}
+.toggle{gap:6px;min-height:40px}
+.toggle label{gap:7px;display:flex;align-items:center;cursor:pointer}
+.toggle .switch{appearance:none;display:inline-block;width:38px;height:23px;background:#464649;border-radius:18px;cursor:pointer;margin:0;position:relative}
+.switch:after{content:"";position:absolute;width:19px;height:19px;left:2px;top:2px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}
+.switch:checked{background:#2fc867}
+.switch:checked:after{left:17px}
+.asideNote{border-top:1px solid var(--rule);padding-top:11px;margin-top:9px}
+.inline{color:var(--blue);background:none;padding:0 3px;border-radius:5px}
+#result{display:grid;gap:16px;min-width:0;scroll-margin-top:12px}
+#profitCard{background:linear-gradient(126deg,#1d3047 0%,#1c222c 55%,#1c1c1e 95%);border:1px solid #ffffff0a;padding-top:20px}
+#profitCard .surfaceTop{color:#e1ecfa}
+#profitCard small{color:#becbdd}
+#profitCard .surfaceTop h2{font-size:15px;font-weight:530;letter-spacing:0}
+#profit{font-size:clamp(32px,3.35vw,52px);font-weight:600;letter-spacing:-.045em;line-height:1.3;margin:4px 0 11px;overflow-wrap:anywhere}
+#profit.neg,.neg{color:var(--negative)}
+.pos{color:var(--positive)}
+#breakdown{display:flex;flex-wrap:wrap;gap:4px 7px;color:#ccd9e9;font-size:13px}
+#breakdown b{color:white;font-weight:530}
+#breakdown i{font-style:normal;color:#8895a8}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid #ffffff20;padding-top:15px;margin-top:18px}
+.stats b{display:block;font-size:clamp(18px,1.5vw,24px);font-weight:570;letter-spacing:-.035em;margin-top:3px;overflow-wrap:anywhere}
+.stats div:not(:first-child){border-left:1px solid #ffffff20;padding-left:17px}
+#verdict{font-size:13px;color:#c6d8ed;margin-top:14px}
+section h2{font-size:17px}
+section .surfaceTop{margin-bottom:9px}
+#profitCard .surfaceTop{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:10px 5px;overflow-wrap:anywhere;line-height:1.4}
+th:first-child,td:first-child{text-align:left;padding-left:0;white-space:nowrap}
+th:last-child,td:last-child{padding-right:0}
+th{color:var(--sub);font-size:12px;font-weight:460}
+tbody tr, tfoot tr{border-top:1px solid var(--rule)}
+tfoot td{font-weight:630}
+td:first-child i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--swatch);margin-right:8px;vertical-align:1px}
+caption{text-align:left;color:var(--sub)}
+.hint{font-size:12.5px;color:var(--sub);margin-top:9px}
+#budgetText{margin-top:8px;color:#d9d9df}
+#budgetText.hit{color:var(--amber)}
+#budgetBar{height:6px;width:100%;border-radius:5px;background:var(--fill);overflow:hidden;margin-top:11px}
+#budgetBar i{display:block;background:var(--blue);height:100%;border-radius:5px}
+#budgetBar i.hit{background:var(--amber)}
+@supports(grid-template-columns:subgrid){#bars{display:grid;grid-template-columns:clamp(53px,8vw,72px) minmax(20px,1fr) auto;column-gap:8px}#bars .series{grid-column:1/-1;grid-template-columns:subgrid}}
+#composition details{margin-top:11px;border-top:1px solid var(--rule);padding-top:4px}
+#composition{padding-bottom:12px}
+#composition summary{color:var(--blue);font-weight:500}
+.series{height:38px;display:grid;grid-template-columns:72px 1fr minmax(100px,auto);gap:8px;text-align:left;background:none;padding:0;width:100%;font-weight:460;color:var(--sub)}
+.series.active,.series:hover{color:#fff;font-weight:590}
+.series .label{display:flex;align-items:center;gap:6px}
+.series .label:before{content:"";border:1px solid var(--sub);border-radius:50%;width:12px;height:12px}
+.series.active .label:before{border:4px solid #3697ff;background:#fff;width:6px;height:6px}
+.series .track{height:22px;position:relative}
+.series .track:after{position:absolute;content:"";height:34px;background:#ffffff42;width:1px;left:var(--axis);top:-6px}
+.series .track i{position:absolute;top:4px;height:14px;border-radius:4px;background:currentColor;opacity:.75}
+.series.active .track i{opacity:1}
+.series .value{font-size:14px;text-align:right;overflow-wrap:anywhere;white-space:normal}
+#formula{margin-top:20px;border-top:1px solid var(--rule);padding:7px 0}
+#formula p{margin:8px 0}
+#formula b{font-weight:560;color:var(--text)}
+#message{padding:17px 21px;color:#ffc2be;border:1px solid #ff85854d;background:#472425;border-radius:18px;position:sticky;top:8px}
+[hidden]{display:none!important}
+#mobileJump,.printNote{display:none}
+.foot{justify-content:flex-start;color:var(--sub);font-size:12.5px;flex-wrap:wrap;gap:4px 10px}
+@media(min-width:1350px){main{padding-inline:38px}}
+@media(max-width:1050px){main{padding:0 18px 28px}.grid{gap:14px;grid-template-columns:minmax(284px,35fr) minmax(475px,65fr)}section,aside{padding-inline:18px}.input{padding-right:7px;gap:3px}.field>span:first-child{font-size:13px}.stats div:not(:first-child){padding-left:12px}.hero{margin:20px 0}.hero p{max-width:34em}}
+@media(max-width:830px){.grid{grid-template-columns:1fr;gap:18px}main{max-width:740px;padding:0 14px 24px}header{height:62px}.brand span{display:none}.actions{gap:7px}.hero{margin:19px 0 14px}.hero p{max-width:none}.choice{width:100%}.choice button{flex:1}.hero h1{font-size:28px}#result{gap:12px;order:-1}.field>span:first-child{font-size:14px}.field{min-height:39px}.input input{height:37px;font-size:16px}.input{width:46%;max-width:215px}#mobileJump{display:flex;padding:0 15px;background:#ffffff18;min-height:35px;color:white;font-size:13px;margin-top:14px}.stats{margin-top:14px;gap:9px}section{padding:17px 18px}.actions button{padding-inline:11px}.series{min-height:40px}aside{scroll-margin-top:10px}#profit{font-size:35px}#backResults{display:inline-flex}}
+@media(min-width:831px){#backResults{display:none}}
+@media(max-width:490px){body{font-size:13px}.brand{font-size:16px;gap:7px}.brand svg{height:27px;width:27px}.actions button{font-size:12px;min-height:35px;padding:0 10px}.actions button svg{display:none}.actions .print{display:none}.choice button{padding-inline:10px}.stats b{font-size:16px}.stats small{font-size:11.5px}.stats div:not(:first-child){padding-left:8px}.surfaceTop small{font-size:11.5px}.surfaceTop h2{font-size:16px}section,aside{padding-inline:15px;border-radius:17px}.hero h1{font-size:26px}.hero p{font-size:12px}#profit{font-size:32px}.series{grid-template-columns:59px 1fr minmax(88px,auto)}.series .value{font-size:13px}.series .label{font-size:12.5px;gap:4px}.summaryTable th,.summaryTable td{padding:10px 3px;font-size:12px}.summaryTable td:first-child,.summaryTable th:first-child{padding-left:0;white-space:normal}.summaryTable td:first-child i{display:none}.summaryTable th{color:var(--sub)}#budgetText{font-size:12px}.summaryTable{letter-spacing:-.022em}.summaryTable td:first-child{white-space:nowrap}#detailTable{font-size:12px}.hint{font-size:12px}}
+@media(max-width:389px){.summaryTable{letter-spacing:-.025em}.stats{grid-template-columns:1fr;gap:5px}.stats>div{display:flex;align-items:center;justify-content:space-between}.stats div:not(:first-child){padding-left:0;border-left:none}.stats b{font-size:15px}.stats small{font-size:13px}.summaryTable th,.summaryTable td{font-size:11px;padding:9px 2px}.surfaceTop{flex-wrap:wrap;gap:4px}.series{grid-template-columns:53px minmax(26px,1fr) auto}.series .value{font-size:12px}main{padding-inline:9px}}
+@media print{@page{size:A4;margin:10mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:11px}main{padding:0;max-width:100%}header,.actions,.choice,#message,#mobileJump,#backResults,.inline,aside,.foot,#formula{display:none!important}.hero{margin:0 0 16px;color:#151517}.grid{display:block}section{break-inside:avoid;padding-block:13px}#result{display:grid;gap:10px}.hero p{color:#555}.printNote{display:block;font-size:11px;color:#333;margin-top:12px}.stats{margin-top:10px;padding-top:8px}#profit{font-size:28px}td,th{padding-block:7px;font-size:12px}.series{min-height:28px;height:28px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 48 48">
+<defs><linearGradient id="a" x2=".18" y2="1"><stop stop-color="#51b4ff"/><stop offset="1" stop-color="#0863ff"/></linearGradient></defs>
+<path fill="url(#a)" d="M24 0C4 0 0 4 0 24s4 24 24 24 24-4 24-24S44 0 24 0Z"/>
+<path fill="white" d="m5.6 33.5 6.5-19h7.7l3.5 9.9 9-9.9h10l-6.5 19h-7.3l3.4-9.7-9.1 9.7h-3.6l-3.8-9.7-3.2 9.7Z"/></svg>
+咪咕开玩<span>经营测算</span></div>
+<div class="actions"><button id="reset">重置</button><button id="print" class="print">打印</button><button id="export" class="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 CSV</button></div>
+</header>
+<div class="hero"><div><h1>游戏菜单商业化测算</h1><p>试点门店月度模拟。所有预填数字均为演算假设，实际分成以合同和核对后的账单为准。</p></div>
+<div id="scenarios" class="choice" role="group" aria-label="选择试点情景"></div></div>
+<div class="grid">
+<aside id="parameters">
+<div class="surfaceTop"><h2>调整假设</h2><small>改动后立即重算</small></div>
+<div id="common"></div>
+<details open><summary>活动核销<small>按次收费</small></summary><div id="activity"></div></details>
+<details><summary>游戏加速<small>按单分成</small></summary><div id="boost"></div></details>
+<details id="coachPanel"><summary>开黑陪玩<small id="coachState">二期可选</small></summary>
+<div class="toggle"><label for="withCoach">纳入全部情景</label><input type="checkbox" id="withCoach" class="switch" role="switch"></div>
+<div id="coach" hidden></div></details>
+<details open><summary>门店分成与成本</summary><div id="expenses"></div></details>
+<p class="asideNote">百分比中，菜单到达与各业务转化率只修改当前情景。规模、分成、预算、价格和成本会同步调整三个情景。</p>
+<div class="row"><button class="inline" id="resetScenario">还原当前转化率</button><button id="backResults">查看结果 ↑</button></div>
+<p id="inlineError" role="alert" style="color:var(--negative)" hidden></p>
+</aside>
+<div id="message" role="alert" hidden></div>
+<div id="result">
+<section id="profitCard">
+<div class="surfaceTop"><h2 id="activeTitle">平台月度利润贡献</h2><small id="inputScope"></small></div>
+<div id="profit" aria-live="polite"></div>
+<div id="breakdown"></div>
+<div class="stats"><div><small>第三方净流水</small><b id="sales"></b></div><div><small>门店合计分成</small><b id="share"></b></div><div><small>平均每店分成</small><b id="average"></b></div></div>
+<div id="verdict"></div>
+<button id="mobileJump">调整参数 ↓</button>
+</section>
+<section id="composition">
+<div class="surfaceTop"><h2>渠道费怎么分</h2><small>单位为元</small></div>
+<table class="summaryTable"><thead><tr><th>业务</th><th>结算量</th><th>渠道费</th><th>门店</th><th>平台留存</th></tr></thead><tbody id="rows"></tbody><tfoot id="totals"></tfoot></table>
+<div id="budgetBar" aria-hidden="true"><i></i></div><p id="budgetText"></p>
+<p class="hint" id="path"></p>
+<details><summary>逐项复算<small id="reach"></small></summary>
+<table id="detailTable"><thead id="flowHead"></thead><tbody id="flowBody"></tbody></table>
+<p class="hint">每个转化环节四舍五入到整数。付费服务由第三方收款，按履约且未全额退款的订单逐单取佣。按每单或每次核销的渠道费计算门店分成，金额四舍五入到分。同一上机会话可参与多种业务。</p>
+</details>
+</section>
+<section>
+<div class="surfaceTop"><h2>月度利润贡献对比</h2><small>点击横条切换情景</small></div>
+<div id="bars"></div>
+<p class="hint" id="insight"></p>
+</section>
+</div>
+</div>
+<details id="formula">
+<summary>结算口径与试点验收</summary>
+<p><b>流量。</b>按已部署菜单的机位统计有效上机会话，剔除测试和维护会话。到达率指有效会话中至少打开过一次菜单的比例。每条业务从到达会话独立估算，假设每次上机每类业务至多一单。活动核销还需去掉重复、自然启动、归因不明和验收未通过的记录。预算不足下一笔完整核销费时停止计费。</p>
+<p><b>收入。</b>第三方净流水只包括已履约并扣除全额退款后的加速或陪玩订单金额，活动由合作方按有效核销付费。平台净留存等于渠道费减门店分成。利润贡献等于平台净留存减约定由平台承担的特权覆盖费和固定成本。授权、运营、人力、流量等其他支出可合并填入固定成本。此处未单列税费、部分退款或跨月追偿。</p>
+<p><b>准入。</b>对玩家免费的网吧特权只计覆盖成本。陪玩待合作、履约及安全保障落实后再评估。租号、账号交易与未获得预算确认的补贴均不计收入。</p>
+<p><b>验收。</b>上线前按游戏、门店和档期取得授权与订单预算，明确事件去重、归因窗口、退款处理和账期。预算到顶、授权失效或门店退出时停止相关投放。逐笔核对订单、事件、门店和活动编号，分别跟踪履约、应结、调账和回款。模拟数据单列，百终端月收入须另按当月确认收入与去重有效展示终端核算。</p>
+</details>
+<p class="printNote" id="printText"></p>
+<div class="foot">咪咕开玩 · 内部试点测算<span>本页离线计算，刷新后恢复演算参数。</span></div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const names = ['保守','基准','乐观'];
+const presets = [
+  {reach:45,ar:8,aw:45,ax:10,br:4,bf:90,bx:10,cr:0.5,cf:85,cx:15},
+  {reach:60,ar:12,aw:60,ax:5,br:6,bf:95,bx:5,cr:1,cf:90,cx:10},
+  {reach:75,ar:20,aw:70,ax:2,br:9,bf:98,bx:2,cr:2,cf:95,cx:5}
+];
+const defaults = {stores:10,sessions:50000,cost:60,fixed:3000,split:30,budget:4500,ap:2,bp:6,bc:20,cp:30,cc:15};
+const fields = {
+  common:[['stores','试点门店','家',1,10000],['sessions','月有效上机合计','次',0,100000000],['reach','菜单到达率']],
+  activity:[['ar','到达后参与率'],['aw','参与后核销率'],['ax','核销后剔除率'],['ap','每次核销收费','元',0.01,10000],['budget','月度预算上限','元',0,100000000]],
+  boost:[['br','到达后支付率'],['bf','支付后履约率'],['bx','履约后全额退款率'],['bp','订单单价','元',0.01,10000],['bc','渠道抽佣率']],
+  coach:[['cr','到达后支付率'],['cf','支付后履约率'],['cx','履约后全额退款率'],['cp','订单单价','元',0.01,10000],['cc','渠道抽佣率']],
+  expenses:[['split','门店分成比例'],['cost','每店每月特权成本','元',0,1000000],['fixed','每月固定成本合计','元',0,100000000]]
+};
+const titles = {common:'规模',activity:'活动核销',boost:'游戏加速',coach:'开黑陪玩',expenses:'分成与成本'};
+let shared, rates, active, simulations;
+const parameters = [];
+for (const [group,items] of Object.entries(fields)) {
+  for (const [key,label,unit='%',min=0,max=100] of items) {
+    const step = unit==='家'||unit==='次' ? 1 : 0.01;
+    const caption = titles[group]+' · '+label;
+    $(group).insertAdjacentHTML('beforeend','<label class="field"><span>'+label+'</span><span class="input"><input type="number" id="v-'+key+'" required aria-label="'+caption+'" inputmode="'+(step===1?'numeric':'decimal')+'" min="'+min+'" max="'+max+'" step="'+step+'"><small>'+unit+'</small></span></label>');
+    const input = $('v-'+key);
+    parameters.push({key,group,caption,input,unit,step});
+    input.addEventListener('input',update);
+  }
+}
+const count = n => n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+const money = n => (n<0?'−':'')+'¥'+count(Math.abs(n)/100);
+const cents = n => Math.round(n*100);
+const portion = (quantity,percent) => Math.floor((quantity*cents(percent)+5000)/10000);
+function calculate(params,withCoach) {
+  const reach = portion(params.sessions,params.reach);
+  function business(key,title,color) {
+    const activity = key==='a';
+    const start = portion(reach,params[key+'r']);
+    const fulfilled = portion(start,params[key+(activity?'w':'f')]);
+    const removed = portion(fulfilled,params[key+'x']);
+    const price = cents(params[key+'p']);
+    const qualified = fulfilled-removed;
+    const units = activity ? Math.min(qualified,Math.floor(cents(params.budget)/price)) : qualified;
+    const extra = qualified-units;
+    const gmv = activity ? 0 : price*units;
+    const perFee = activity ? price : portion(price,params[key+'c']);
+    const perStore = portion(perFee,params.split);
+    const fee = perFee*units, store = perStore*units;
+    return {title,color,start,fulfilled,removed,qualified,extra,units,gmv,perFee,perStore,fee,store,retained:fee-store};
+  }
+  const lines = [business('a','活动核销','#78baff'),business('b','游戏加速','#6cdb9a')];
+  if (withCoach) lines.push(business('c','开黑陪玩','#bd9bff'));
+  const sum = field => lines.reduce((v,row)=>v+row[field],0);
+  const gmv = sum('gmv'), fee = sum('fee'), store = sum('store'), retained = sum('retained');
+  const cover = cents(params.cost)*params.stores, fixed = cents(params.fixed);
+  const average = Math.round(store/params.stores);
+  return {params,reach,lines,gmv,fee,store,retained,average,cover,fixed,profit:retained-cover-fixed};
+}
+function update() {
+  let error = '';
+  const enabled = $('withCoach').checked;
+  $('coach').hidden = !enabled;
+  $('coachState').textContent = enabled?'二期已纳入':'二期可选';
+  for(const {key,group,input,step,caption} of parameters){
+    input.disabled = group==='coach' && !enabled;
+    if(input.disabled)continue;
+    const valid = input.checkValidity();
+    input.setAttribute('aria-invalid',!valid);
+    if(!valid) {
+      if (!error) error = caption+' 请填入 '+input.min+' 至 '+input.max+(step===1?' 的整数。' : ' 之间的数字，最多两位小数。');
+      continue;
+    }
+    const values = key in defaults ? shared : rates[active];
+    values[key] = Math.round(input.valueAsNumber*100)/100;
+  }
+  $('inlineError').hidden = $('message').hidden = !error;
+  $('inlineError').textContent = $('message').textContent = error;
+  $('print').disabled = $('export').disabled = $('result').hidden = !!error;
+  if(error) return;
+  simulations = rates.map(r=>calculate({...shared,...r},enabled));
+  draw();
+}
+function select(index) {
+  active = index;
+  const values = {...shared,...rates[index]};
+  parameters.forEach(({input,key})=>input.value = values[key]);
+  Array.from($('scenarios').children).forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+  update();
+}
+function reset() {
+  shared = {...defaults};
+  rates = presets.map(r=>({...r}));
+  $('withCoach').checked = false;
+  select(1);
+}
+const detail = [
+  ['参与 / 支付','start'],['核销 / 履约','fulfilled'],['剔除 / 退款','removed'],
+  ['有效量','qualified'],['超预算量','extra'],['结算量','units'],
+  ['第三方净流水','gmv',true],['每笔渠道费','perFee',true],['每笔门店分成','perStore',true],
+  ['渠道费合计','fee',true],['门店分成合计','store',true],['平台净留存','retained',true]
+];
+function draw(){
+  const d = simulations[active];
+  const [act,boost] = d.lines;
+  $('activeTitle').textContent = names[active]+' · 平台月度利润贡献';
+  $('inputScope').textContent = count(shared.stores)+' 家店 · '+count(shared.sessions)+' 次上机';
+  $('profit').textContent = money(d.profit);
+  $('profit').classList.toggle('neg',d.profit<0);
+  $('breakdown').innerHTML = ['平台净留存 <b>'+money(d.retained)+'</b>', '特权成本 <b>'+money(d.cover)+'</b>', '固定成本 <b>'+money(d.fixed)+'</b>'].map(v=>'<span>'+v+'</span>').join('<i>−</i>');
+  $('sales').textContent = money(d.gmv);
+  $('share').textContent = money(d.store);
+  $('average').textContent = money(d.average);
+  const unit = boost.perFee-boost.perStore;
+  $('verdict').textContent = d.profit < 0
+    ? '离保本还差 '+money(-d.profit)+'。'+(unit>0?'若只靠加速补足，还需 '+count(Math.ceil(-d.profit/unit))+' 笔有效订单。':'')
+    : d.profit===0 ? '按当前参数，平台收支平衡。' : '其他条件不变时，每月固定成本不超过 '+money(d.retained-d.cover)+' 即可保本。';
+  const cells = line => [line.fee,line.store,line.retained].map(n=>'<td>'+(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td>').join('');
+  $('rows').innerHTML = d.lines.map((line,i)=>'<tr><td><i style="--swatch:'+line.color+'"></i>'+line.title+'</td><td>'+count(line.units)+(i?' 单':' 次')+'</td>'+cells(line)+'</tr>').join('');
+  $('totals').innerHTML = '<tr><td>合计</td><td>—</td>'+cells(d)+'</tr>';
+  const budget = cents(shared.budget), remaining = budget-act.fee, hit = remaining<act.perFee;
+  const bar = $('budgetBar').firstElementChild;
+  bar.style.width = (budget===0?0:act.fee/budget*100)+'%';
+  bar.classList.toggle('hit',hit);
+  $('budgetText').classList.toggle('hit',hit);
+  $('budgetText').textContent = (budget ? '活动预算已用 '+money(act.fee)+' / '+money(budget) : '活动预算为零，暂停计费')+
+    (act.extra?'，超出预算的 '+count(act.extra)+' 次核销未计费。':!budget?'。':hit?'，剩余额度不足一次核销。':'，剩余 '+money(remaining)+'。');
+  $('path').textContent = '第三方收款并履约。渠道费由活动服务费及付费订单佣金组成，门店按每笔渠道费分得 '+shared.split+'%。';
+  $('reach').textContent = '菜单到达 '+count(d.reach)+' 次';
+  $('flowHead').innerHTML = '<tr><th>环节</th>'+d.lines.map(l=>'<th>'+l.title+'</th>').join('')+'</tr>';
+  $('flowBody').innerHTML = detail.map(([label,key,currency])=>'<tr><td>'+label+'</td>'+d.lines.map((l,i)=>'<td>'+((i&&key==='extra'||!i&&key==='gmv')?'—':currency?money(l[key]):count(l[key]))+'</td>').join('')+'</tr>').join('');
+  const profits = simulations.map(s=>s.profit);
+  const lo = Math.min(0,...profits), hi = Math.max(0,...profits);
+  const span = hi-lo||1, axis = -lo/span*100;
+  profits.forEach((n,i)=>{
+    const button = $('bars').children[i], tone = n>0?'pos':n<0?'neg':'';
+    button.setAttribute('aria-pressed',active===i);
+    button.classList.toggle('active',active===i);
+    button.innerHTML = '<span class="label">'+names[i]+'</span><span class="track" style="--axis:'+axis+'%"><i class="'+tone+'" style="left:'+((Math.min(0,n)-lo)/span*100)+'%;width:'+(Math.abs(n)/span*100)+'%"></i></span><span class="value '+tone+'">'+money(n)+'</span>';
+  });
+  $('insight').textContent = '共 '+profits.filter(v=>v>0).length+' 个情景贡献为正。三组试算使用相同规模、单价、成本与分成，'+($('withCoach').checked?'已纳入二期陪玩。':'暂未计入二期陪玩。');
+  $('printText').textContent = '演算假设 · '+names[active]+'情景 · '+parameters.filter(p=>!p.input.disabled).map(p=>p.caption+' '+d.params[p.key]+p.unit).join('，');
+}
+function exportCSV(){
+  const rows = [['内部月度模拟，所有参数均为演算假设',...names],['开黑陪玩',...simulations.map(s=>s.lines.length===3?'纳入':'不纳入')]];
+  const add = (name,get) => rows.push([name,...simulations.map(get)]);
+  for(const {key,caption,unit,input} of parameters){
+    if(!input.disabled)add(caption+'（'+unit+'）',s=>s.params[key]);
+  }
+  add('菜单到达次数',s=>s.reach);
+  simulations[active].lines.forEach((line,i)=>{
+    detail.forEach(([label,key,currency])=>{
+      if(i&&key==='extra'||!i&&key==='gmv')return;
+      add(line.title+' · '+label+(currency?'（元）':''),s=>currency?(s.lines[i][key]/100).toFixed(2):s.lines[i][key]);
+    });
+  });
+  for(const [key,label] of Object.entries({gmv:'第三方净流水',fee:'渠道费合计',store:'门店分成合计',average:'平均每店分成',retained:'平台净留存',cover:'特权覆盖成本',fixed:'固定成本',profit:'平台月度利润贡献'})){
+    add(label+'（元）',s=>(s[key]/100).toFixed(2));
+  }
+  rows.push(['第三方收款履约。付费服务仅计履约后未退款订单。渠道费和门店分成逐单或逐次四舍五入到分，活动收费受预算上限约束。']);
+  const csv = rows.map(row=>row.join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '咪咕开玩_试点月度测算_演算假设.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+names.forEach((label,i)=>{
+  for(const id of ['scenarios','bars']){
+    const button = document.createElement('button');
+    button.textContent = label;
+    if(id==='bars')button.className='series';
+    button.onclick = ()=>select(i);
+    $(id).appendChild(button);
+  }
+});
+$('withCoach').onchange = update;
+$('reset').onclick = reset;
+$('resetScenario').onclick = ()=>{ rates[active] = {...presets[active]}; select(active) };
+$('mobileJump').onclick = ()=>$('parameters').scrollIntoView();
+$('backResults').onclick = ()=>$('result').scrollIntoView();
+$('export').onclick = exportCSV;
+$('print').onclick = ()=>window.print();
+reset();
+</script>
+</body>
+</html>

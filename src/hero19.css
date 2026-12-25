@@ -1,0 +1,219 @@
+/* Reserve a row for the switcher so right-justified wordmarks never cover it.
+   The media controls can appear or disappear without moving a game icon. */
+.homeRoute .hero14.hero19 .theater {
+  --logo-limit: clamp(56px, calc(var(--vheight) - var(--vbar) - 178px), 148px);
+  --switch-size: clamp(33px, 3.36cqw, 45px);
+  --switch-gap: clamp(10px, 1.1cqw, 16px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr) calc(var(--switch-size) + 8px);
+  padding: var(--vbar) var(--gutter) clamp(8px, 1.45vh, 16px);
+  row-gap: 5px;
+}
+.homeRoute .hero14.hero19 .theater .spotInfo {
+  grid-column: 1/-1;
+  grid-row: 1;
+  justify-self: start;
+  padding-inline-start: 13px;
+}
+.homeRoute .hero14.hero19 .theater .spotInfo h1.identity14 {
+  margin-bottom: clamp(11px, 1.55dvh, 21px);
+}
+.homeRoute .hero14.hero19 .spotActions {
+  margin-top: clamp(15px, 2.25dvh, 28px);
+}
+.homeRoute .hero14.hero19 .titleLink19 {
+  display: flex;
+  gap: 12px;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  border-radius: 6px;
+  transition:
+    filter 160ms,
+    transform 160ms;
+}
+.hero19 .titleLink19:hover {
+  filter: brightness(1.15);
+}
+.hero19 .titleLink19 .wordmark14 {
+  max-height: var(--logo-limit);
+}
+.hero19 .titleLink19 .wordmark14[style] {
+  width: min(
+    clamp(174px, 26cqw, 370px),
+    calc(var(--ratio14) * min(clamp(77px, 11dvh, 154px), var(--logo-limit)))
+  );
+}
+.homeRoute .hero14.hero19 .theater .mediaControls {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+.heroStrip19,
+.stripItems19 {
+  display: flex;
+  align-items: center;
+}
+.heroStrip19 {
+  position: relative;
+  z-index: 2;
+  grid-column: 3;
+  grid-row: 2;
+  gap: clamp(15px, 1.65cqw, 24px);
+  padding: 4px;
+  margin-right: -4px;
+}
+.hero19 .mediaControls + .spotInfo + .heroStrip19 {
+  margin-left: 13px;
+}
+.hero19 .cycle19 {
+  font-size: 12px;
+  color: #f2f4f8d9;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px #08090a;
+  padding-block: 10px;
+}
+.cycle19 i {
+  display: flex;
+  align-items: center;
+  width: 28px;
+  height: 17px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px #ffffff18;
+  background: #444954;
+  transition: background-color 0.18s;
+}
+.cycle19 i::before {
+  content: '';
+  display: block;
+  height: 13px;
+  width: 13px;
+  border-radius: 50%;
+  transform: translateX(2px);
+  box-shadow: 0 1px 3px #0004;
+  background: white;
+  transition: transform 0.18s;
+}
+.cycle19[aria-pressed='true'] i {
+  background: #3395ef;
+}
+.cycle19[aria-pressed='true'] i::before {
+  transform: translateX(13px);
+}
+.cycle19:hover i {
+  filter: brightness(1.14);
+}
+.stripItems19 {
+  gap: var(--switch-gap);
+}
+.hero19 .slide19 {
+  position: relative;
+  width: var(--switch-size);
+  height: var(--switch-size);
+  border-radius: 26%;
+  background: #25272d;
+  box-shadow: 0 4px 12px #0004;
+}
+.slide19 img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: opacity 180ms;
+}
+.slide19::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff26;
+  pointer-events: none;
+}
+.slide19[aria-current]::after {
+  inset: -4px;
+  border-radius: 31%;
+  box-shadow:
+    inset 0 0 0 2px white,
+    0 0 0 1px #0003,
+    inset 0 0 0 4px #0006;
+}
+.slide19:is([aria-current], :hover, :focus-visible) img {
+  opacity: 1;
+}
+.hero19 .slide19:focus-visible {
+  outline-offset: 5px;
+}
+@media (hover: hover) {
+  .hero19 .slide19:hover:not([aria-current])::after {
+    box-shadow: 0 0 0 1.5px #fffb;
+  }
+}
+@container hero14 (min-width:728px) {
+  .homeRoute .hero14.hero19.reverse14 .theater {
+    padding-right: var(--gutter);
+  }
+  .homeRoute .hero14.hero19.reverse14 .theater .spotInfo {
+    justify-self: end;
+    margin-inline-end: calc(9cqw - var(--gutter));
+    padding-inline-start: 0;
+  }
+}
+@container hero14 (max-width:740px) {
+  .homeRoute .hero14.hero19 .theater .spotInfo {
+    padding-inline-start: 0;
+  }
+  .homeRoute .hero14.hero19 .theater {
+    --switch-size: 30px;
+  }
+}
+@container hero14 (max-width:560px) {
+  .homeRoute .hero14.hero19 .theater {
+    --switch-gap: clamp(7px, 2.45cqw, 10px);
+    --switch-size: clamp(24px, 7.2cqw, 32px);
+  }
+  .homeRoute .hero14.hero19 .theater .mediaControls {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
+    bottom: 22px;
+  }
+  .homeRoute .hero14.hero19 .mediaControls small {
+    position: absolute;
+    bottom: 35px;
+    right: 0;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .heroStrip19 {
+    gap: 12px;
+  }
+  .hero19 .mediaControls + .spotInfo + .heroStrip19 {
+    margin-left: 0;
+  }
+  .hero19 .cycle19 {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .hero19 .titleLink19 .wordmark14[style] {
+    width: min(47cqw, calc(var(--ratio14) * 72px));
+  }
+}
+@container hero14 (max-width:360px) {
+  .hero19 .cycle19 span {
+    display: none;
+  }
+  .homeRoute .hero14.hero19 .theater {
+    --switch-size: 7.25cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide19 img,
+  .hero19 .cycle19 i,
+  .hero19 .cycle19 i::before {
+    transition: none;
+  }
+}

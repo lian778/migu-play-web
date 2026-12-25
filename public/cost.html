@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>云网吧存储测算 · 咪咕开玩</title>
+<style>
+:root{--ink:#152437;--sub:#546579;--line:#dce3ea;--mint:#007968;--bg:#f4f7fa;--system:#536c9f;--personal:#13a389;--session:#e6a04e;--clone:#9373d1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:1232px;padding:0 36px 32px;margin:auto}
+header,.name,.intro,.actions,.heading,.field,.kpi,.pair,.cost,.legend,.quote,.headline{display:flex;align-items:center;gap:10px}
+header{height:70px;border-bottom:1px solid var(--line);justify-content:space-between}
+.name{font-size:17px;letter-spacing:-.5px;font-weight:760}.name svg{width:32px;color:var(--mint)}
+.name span{font-size:13px;font-weight:500;border-left:1px solid #c4d0db;margin-left:5px;padding-left:14px;color:var(--sub);letter-spacing:0}
+header small{display:flex;align-items:center;gap:6px}small,p{color:var(--sub);margin:0}small{font-size:12px}
+h1,h2,h3{margin:0;line-height:1.3}h1{font-size:clamp(26px,2.5vw,34px);font-weight:740;letter-spacing:-1px;margin-bottom:6px}h2{font-size:18px}h3{font-size:14px}
+.intro{justify-content:space-between;margin:28px 0 22px;gap:20px}
+.intro p{font-size:13px}
+button,input,select{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button,select,summary{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cfd9e1;padding:9px 14px;background:#fff;color:#233447;white-space:nowrap;border-radius:10px;font-size:13px;font-weight:600}
+button:hover{color:var(--mint);border-color:var(--mint)}
+button svg,small svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+button.primary{background:#173c3c;color:#fff;border-color:#173c3c}
+button.primary:hover{background:#025f52}
+.layout{display:grid;grid-template-columns:minmax(366px,39fr) minmax(420px,61fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 3px 8px #1c354005}
+.heading,.kpi,.pair,.headline{justify-content:space-between}.heading{margin-bottom:17px;flex-wrap:wrap}
+.tag{color:#176257;background:#e8f7f2;font-size:12px;border-radius:6px;padding:4px 8px;font-weight:570}
+form{margin:0}
+.block+.block{border-top:1px solid var(--line);padding-top:15px;margin-top:14px}
+.block h3{display:flex;align-items:center;gap:7px;margin-bottom:9px;font-weight:660}
+.block h3:before{content:"";display:block;width:4px;height:14px;background:var(--mint);border-radius:3px}
+.field{font-size:13px;justify-content:space-between;margin:7px 0;gap:12px;min-height:34px}
+.field span:first-child{flex:1}
+.edit{width:47%;border:1px solid #d6dfe7;background:#fcfdff;border-radius:8px;display:flex;align-items:center;min-height:34px;gap:4px;overflow:hidden}
+.edit input{border:none;background:none;text-align:right;padding:5px 5px 5px 8px;width:100%;min-width:1px;font-size:15px;font-weight:600}
+input:focus{outline:0}
+.edit:focus-within,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #50cfaf66;outline-offset:1px;border-color:#078873}
+.edit small{padding-right:10px;min-width:54px;text-align:right;font-size:12px;font-weight:400;white-space:nowrap}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none;margin:0}
+.edit:has([aria-invalid=true]){background:#fff6f2;border-color:#dd866c}
+.block p,.foot{font-size:12px;line-height:1.6}
+.right{display:grid;gap:16px;position:sticky;top:10px}
+.quote{background:var(--bg);border-radius:12px;padding:12px 14px;gap:6px;flex-wrap:wrap}
+.quote label{font-size:13px;font-weight:600;flex:1}
+.quote .edit{width:29%;background:white;min-width:100px}.quote input{padding:7px 10px;font-size:14px}
+.quote input::placeholder{font-size:12px;color:#728194;font-weight:400}
+.quote select{background:white;font-size:12px;border-radius:8px;min-height:36px;padding:0 5px;border:1px solid #d6dfe7}
+.quote p{flex-basis:100%;font-size:12px}
+.legend{flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub);margin:20px 0 15px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.s{background:var(--system)}.p{background:var(--personal)}.t{background:var(--session)}.k{background:var(--clone)}
+.metric{margin:14px 0 21px}
+.kpi{gap:5px;align-items:baseline;flex-wrap:wrap}
+.kpi strong{font-size:15px;font-weight:650}
+.headline{align-items:baseline;gap:5px}
+.headline b{font-size:24px;letter-spacing:-.6px;line-height:1.2;font-weight:730}
+.headline small{font-size:13px}
+.kpi .badge{display:inline-block;font-size:12px;color:#516679;border:1px solid var(--line);font-weight:600;padding:0 6px;margin-right:7px;border-radius:5px}
+.track{height:18px;background:linear-gradient(90deg,transparent 49.8%,#dde6ea 50%,transparent 50.2%),#f1f4f7;border-radius:5px;display:flex;overflow:hidden;margin:7px 0 6px}
+.track span{display:block;transition:width .2s}
+.pair{flex-wrap:wrap;line-height:1.4;gap:4px 10px}
+.pair small{font-size:12px}
+.pair .cash{color:var(--mint);font-weight:640;text-align:right;font-size:13px;margin-left:auto}
+.tip{padding:14px 16px;background:#eaf7f3;border-radius:12px;color:#0b4e45;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.tip strong{display:block;font-size:15px;margin-bottom:3px}
+.tip p{color:inherit}
+#alert{padding:14px;margin:16px 0;background:#fff0eb;border-radius:10px;color:#8a3621}
+[hidden]{display:none!important}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:13px}
+summary{font-weight:600;color:#284d5a;line-height:2}
+details p{margin:10px 0;overflow-wrap:anywhere}
+details b{font-weight:660;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:14px;overflow-wrap:anywhere}
+th,td{border-bottom:1px solid #e8edf2;padding:8px 4px;text-align:right}
+th{font-weight:500;color:var(--sub)}th:first-child,td:first-child{text-align:left;padding-left:0}
+tbody tr:last-child{font-weight:680}
+tbody tr:last-child td{border-bottom:none}
+.foot{padding:0 4px;color:var(--sub)}
+.threshold{font-size:13px;color:#3a526b;line-height:1.7;margin-top:13px}
+button:disabled{cursor:default;opacity:.5}
+#hybrid .edit{max-width:185px}
+#hybridText{background:#f0f6fa;padding:12px 14px;border-radius:10px;color:#244a63}
+#hybridText[role=alert]{color:#8a3621;background:#fff0eb}
+@media print{#hybrid[open]{display:block!important;break-inside:avoid}}
+@media(max-width:960px){main{padding:0 16px 24px}.layout{gap:14px;grid-template-columns:minmax(310px,41fr) minmax(386px,59fr)}.panel{padding:18px}.intro{flex-wrap:wrap;margin:20px 0 15px;gap:12px}.legend{gap:8px}.right{position:static}.heading{margin-bottom:13px}.quote{padding:10px}.field{gap:5px}.kpi strong{font-size:14px}.headline b{font-size:22px}}
+@media(max-width:760px){.layout{display:flex;flex-direction:column}.panel,.right{width:100%}header{height:56px}.intro p{max-width:40em}.name{font-size:16px}.name span{font-size:12px}.field{margin:7px 0}.field input,.quote input{font-size:16px}.right{gap:9px}.block p{max-width:54em}.heading h2{font-size:17px}.pair .cash{margin-left:0}.actions{flex-wrap:wrap}.resultLink{display:inline-flex}.quote .edit{width:30%}.edit{min-height:39px}.kpi strong{font-size:14px}.heading{gap:5px}.panel{border-radius:14px}.metric{margin:17px 0}.kpi{row-gap:4px}#totals{scroll-margin-top:10px}}
+@media(min-width:761px){.resultLink{display:none}}
+@media(max-width:450px){main{padding-inline:10px}.panel{padding:15px}.intro{padding-inline:4px}.name span{display:none}.quote label{flex-basis:100%}.quote .edit{flex:1}.legend{display:grid;grid-template-columns:1fr 1fr}.kpi strong{flex-basis:100%}.headline b{font-size:24px}.headline{justify-content:flex-start}.field span:first-child{font-size:13px}.actions button{padding-inline:10px}.field small{padding-right:7px;min-width:43px}.foot{font-size:12px}.actions{gap:6px}.edit{width:45%}th,td{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.track span{transition:none}}
+@media print{
+ @page{size:A4;margin:10mm}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font-size:12px}main{max-width:none;padding:0}header{height:42px}.intro{margin:12px 0}.intro h1{font-size:22px}.intro p{font-size:12px}
+ .actions,details,.resultLink{display:none!important}.layout{display:grid;grid-template-columns:42% 58%;gap:8px}
+ .panel{padding:12px;border-radius:10px;box-shadow:none}.right{position:static;gap:10px}
+ .field,.field span:first-child,.kpi strong,.quote label{font-size:12px}.field{gap:4px;margin:3px 0;min-height:26px}.edit{min-height:25px;width:43%}.edit input,.quote input{font-size:13px;padding:2px 5px}.edit small{font-size:11px;min-width:38px}
+ .block+.block{margin-top:10px;padding-top:10px}.quote{padding:8px}.quote select{min-height:27px}.quote .edit{min-width:70px}
+ .legend{margin:12px 0;font-size:11px}.headline b{font-size:19px}.metric{margin:11px 0}.track{height:13px}.tip{padding:9px 12px}
+ .heading{margin-bottom:12px}h2{font-size:15px}.pair small,.pair .cash,.block p,.foot,.quote p{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="name"><svg viewBox="0 0 50 36" aria-hidden="true"><path fill="currentColor" d="M0 32 9 4h11l5 14L38 4h12l-9 28H30l5-13-13 13-6-13-5 13Z"/></svg>咪咕开玩<span>项目决策工具</span></div>
+  <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>浏览器本地计算</small>
+</header>
+<div class="intro">
+  <div><h1>云网吧要准备多少存储？</h1><p>按一个共享资源池估算三种方案。示例参数可以修改，实际采购请以实测和报价为准。</p></div>
+  <div class="actions">
+    <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 9A9 9 0 1 1 5 18"/></svg>重置示例</button>
+    <button type="button" id="print" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3"/><rect x="6" y="14" width="12" height="7"/><path d="M17 11.5h1"/></svg>打印 / 存为 PDF</button>
+  </div>
+</div>
+<div class="layout">
+  <form class="panel" id="inputs" autocomplete="off" novalidate>
+    <div class="heading"><h2>资源池参数</h2><small>1 TB = 1,000 GB</small></div>
+    <section class="block">
+      <h3>人数与副本</h3>
+      <label class="field"><span>保留个人数据的玩家</span><span class="edit"><input type="number" id="n" value="1000" min="1" max="10000000" step="1" required><small>人</small></span></label>
+      <label class="field"><span>峰值同时在线</span><span class="edit"><input type="number" id="c" value="100" min="0" max="10000000" step="1" required><small>人</small></span></label>
+      <label class="field"><span>存储复制系数</span><span class="edit"><input type="number" id="r" value="2" min="1" max="10" step="any" required><small>倍</small></span></label>
+      <p>玩家总数包括本次并发的玩家。一主一副填 2，报价已包含副本时填 1，避免重复计费。</p>
+    </section>
+    <section class="block">
+      <h3>底图与共享游戏</h3>
+      <label class="field"><span>系统底图</span><span class="edit"><input type="number" id="s" value="60" min="0" max="100000" step="any" required><small>GB</small></span></label>
+      <label class="field"><span>热门游戏包合计</span><span class="edit"><input type="number" id="g" value="1000" min="0" max="1000000" step="any" required><small>GB</small></span></label>
+      <label class="field"><span>热版本等效保留量</span><span class="edit"><input type="number" id="v" value="2" min="1" max="100" step="any" required><small>份</small></span></label>
+      <p>只影响共享游戏包。如保留当前版本和相当于 20% 的旧版增量，填 1.2。</p>
+    </section>
+    <section class="block">
+      <h3>每人保留多少数据</h3>
+      <label class="field"><span>个人小盘平均占用</span><span class="edit"><input type="number" id="p" value="2" min="0" max="100000" step="any" required><small>GB/人</small></span></label>
+      <label class="field"><span>私有差分盘平均占用</span><span class="edit"><input type="number" id="d" value="20" min="0" max="100000" step="any" required><small>GB/人</small></span></label>
+      <label class="field"><span>每个会话临时写盘</span><span class="edit"><input type="number" id="t" value="8" min="0" max="100000" step="any" required><small>GB/人</small></span></label>
+      <p>差分盘已含小盘数据。三种方案均按峰值并发预留临时写盘，独立计费时可填 0。</p>
+    </section>
+    <section class="block">
+      <h3>完整克隆的额外假设</h3>
+      <label class="field"><span>人均实际安装游戏量</span><span class="edit"><input type="number" id="a" value="100" min="0" max="100000" step="any" required><small>GB/人</small></span></label>
+      <label class="field"><span>后续克隆去重节省率</span><span class="edit"><input type="number" id="u" value="60" min="0" max="100" step="any" required><small>%</small></span></label>
+      <p>每人只装自己玩的游戏。去重只作用于首份之外的系统和游戏块，不影响个人数据。</p>
+    </section>
+    <div class="resultLink" style="margin-top:15px"><button id="jump" type="button" class="primary">查看比较结果 ↓</button></div>
+  </form>
+  <div class="right" id="totals">
+    <section class="panel">
+      <div class="heading"><h2 id="title">存储容量对比</h2><span class="tag" id="storageTag"></span></div>
+      <div class="quote">
+        <label for="price">存储单价（选填）</label>
+        <span class="edit"><input id="price" placeholder="填写报价" type="number" min="0" max="1000000" step="any" autocomplete="off"></span>
+        <select id="unit" aria-label="单价单位"><option value="1">元 / GB · 月</option><option value="1000">元 / TB · 月</option></select>
+        <p id="pricenote">先比较容量，填入单价后再估算月费。</p>
+      </div>
+      <div id="alert" role="alert" hidden></div>
+      <div id="results" aria-live="polite">
+        <div class="legend"><span><i class="s"></i>共享底图与游戏</span><span><i class="k"></i>克隆系统与游戏</span><span><i class="p"></i>个人持久数据</span><span><i class="t"></i>临时写盘</span></div>
+        <div id="charts"></div>
+        <div class="tip" id="conclusion"></div>
+        <p id="threshold" class="threshold"></p>
+        <details id="hybrid">
+          <summary>如果只有一部分玩家升级到差分盘？</summary>
+          <label class="field"><span>升级到 B 的人数</span><span class="edit"><input type="number" id="upgrade" min="0" step="1" value="50" autocomplete="off"><small>人</small></span></label>
+          <p id="hybridText"></p>
+          <p>混合方案只保留一份共享资源池。新增容量 = 升级人数 ×（差分盘 − 个人小盘）× 复制系数。</p>
+        </details>
+        <details id="split"><summary>查看各部分占用（GB，已计复制）</summary>
+          <table><thead><tr><th>项目</th><th>小盘</th><th>差分盘</th><th>克隆</th></tr></thead><tbody id="rows"></tbody></table>
+        </details>
+      </div>
+      <details>
+        <summary>三种方案怎么算？</summary>
+        <p><b>A　共享游戏包 + 个人小盘</b><br>共享部分 = 系统底图 + 热门游戏包 × 版本保留量。个人部分 = 保留玩家数 × 人均小盘占用。</p>
+        <p><b>B　共享游戏包 + 私有差分盘</b><br>沿用 A 的共享部分。个人部分改为保留玩家数 × 人均差分盘总占用，包含小盘内容和需保留的个性化写入。</p>
+        <p><b>C　每人完整克隆</b><br>系统与游戏 =（系统底图 + 人均安装游戏量）× [1 +（保留玩家数 − 1）×（1 − 去重节省率）]。另计个人小盘，不再额外留一套共享游戏包。不同游戏的重叠程度要通过实际去重率反映。</p>
+        <p><b>三种方案共用的口径</b><br>临时写盘 = 峰值并发 × 会话临时写入量。容量合计 =（系统及游戏 + 个人部分 + 临时写盘）× 复制系数。月费按该容量整月预留、同一种存储单价估算，不以接口显示的配额代替实际平均占用。</p>
+      </details>
+    </section>
+    <div class="foot">估算不含计算、网络、备份、跨节点重复部署、存储预留空间和运维费用。若各盘使用不同存储介质，或按实际写入时间计费，请在容量明细中按对应价格分别核算。</div>
+  </div>
+</div>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const fields=[...$('inputs').querySelectorAll('input'),$('price')]
+const names=['共享游戏包 + 个人小盘','共享游戏包 + 私有差分盘','每人完整克隆']
+const short=['个人小盘','私有差分盘','完整克隆']
+const num=(n,d=2)=>n.toLocaleString('zh-CN',{minimumFractionDigits:0,maximumFractionDigits:d})
+const money=n=>n>0&&n<1?'不足 1 元/月':'约 '+num(n,0)+' 元/月'
+const cap=n=>n>=1000?num(n/1000,3)+' TB':n>0&&n<0.01?'不足 0.01 GB':num(n)+' GB'
+function compute({n,c,r,s,g,v,p,d,t,a,u}) {
+  const shared=s+g*v
+  const clones=(s+a)*(1+(n-1)*(1-u/100))
+  const parts=[
+    [shared,0,n*p,c*t],
+    [shared,0,n*d,c*t],
+    [0,clones,n*p,c*t],
+  ]
+  return parts.map((raw,i)=>{
+    const split=raw.map(amount=>amount*r)
+    const size=split.reduce((x,y)=>x+y,0)
+    return {split,size,i}
+  })
+}
+function validate(){
+  const values={}
+  let issue=''
+  function invalid(input,message){
+    if(!issue)issue=message
+    input.setAttribute('aria-invalid','true')
+  }
+  for(const field of fields) {
+    field.removeAttribute('aria-invalid')
+    if(field.id==='price'&&!field.value&&!field.validity.badInput){values.price=null;continue}
+    const value=field.valueAsNumber
+    const label=field.id==='price'?'存储单价':field.closest('label').firstElementChild.textContent
+    if(!Number.isFinite(value)||!field.validity.valid) {
+      const kind=field.step==='1'?'整数':'数值'
+      invalid(field,'请检查「'+label+'」，填写 '+num(+field.min)+' 到 '+num(+field.max)+' 之间的'+kind+'。')
+    }
+    values[field.id]=value
+  }
+  if(values.c>values.n)invalid($('c'),'本测算将并发玩家计入保留玩家总数，请调低并发数或补齐总人数。')
+  if(values.d<values.p)invalid($('d'),'私有差分盘包含小盘内容，请将人均差分盘占用调整到不小于个人小盘。')
+  $('alert').textContent=issue
+  $('alert').hidden=!issue
+  $('results').hidden=Boolean(issue)
+  $('storageTag').hidden=Boolean(issue)
+  $('print').disabled=Boolean(issue)
+  return issue?null:values
+}
+function updateHybrid(v,base,unitCost) {
+  const input=$('upgrade'),note=$('hybridText')
+  input.max=v.n
+  if(!input.dataset.edited)input.value=Math.min(50,v.n)
+  const count=input.valueAsNumber
+  if(!Number.isInteger(count)||count<0||count>v.n) {
+    input.setAttribute('aria-invalid','true')
+    note.setAttribute('role','alert')
+    note.textContent='请填写 0 到 '+num(v.n)+' 之间的整数。'
+    return
+  }
+  input.removeAttribute('aria-invalid')
+  note.removeAttribute('role')
+  const extra=count*(v.d-v.p)*v.r
+  const total=base+extra
+  note.innerHTML='<b>'+num(v.n-count)+' 人用小盘，'+num(count)+' 人用差分盘。</b><br>共需 '+cap(total)+'，比全部用小盘多 '+num(extra,3)+' GB。'+
+    (unitCost===null?'':'月存储费'+money(total*unitCost)+'，其中升级增加的支出'+money(extra*unitCost)+'。')
+}
+function render(){
+  const v=validate()
+  if(!v)return
+  const priced=v.price!==null
+  const unitCost=priced?v.price/Number($('unit').value):null
+  const data=compute(v)
+  const base=data[0].size
+  updateHybrid(v,base,unitCost)
+  const largest=Math.max(...data.map(item=>item.size))
+  const comparison=data.slice().sort((x,y)=>x.size-y.size)
+  const cheapest=comparison[0],highest=comparison[2]
+  $('title').textContent=priced?'容量与月存储费':'存储容量对比'
+  $('storageTag').textContent='已计 '+num(v.r,3)+' 倍复制'
+  $('pricenote').textContent=priced?'按相同单价、峰值容量整月预留估算，金额取整。':'先比较容量，填入单价后再估算月费。'
+  $('charts').innerHTML=data.map(({i,size,split})=>{
+    const bar=split.map((n,j)=>'<span class="'+['s','k','p','t'][j]+'" style="width:'+(largest>0?n/largest*100:0)+'%"></span>').join('')
+    const overview=cap(size).split(' ')
+    const unit=overview.pop()
+    const note=i===0?'作为比较基准':Math.abs(size-base)<1e-7?'与小盘相同':'比小盘'+(size>base?'多 ':'少 ')+cap(Math.abs(size-base))
+    return '<div class="metric"><div class="kpi"><strong><span class="badge">'+['A','B','C'][i]+'</span>'+names[i]+'</strong>'+
+      '<div class="headline"><b>'+overview.join(' ')+'</b><small>'+unit+'</small></div></div>'+
+      '<div class="track" aria-hidden="true">'+bar+'</div><div class="pair"><small>'+note+'</small>'+
+      (priced?'<span class="cash">'+money(size*unitCost)+'</span>':'')+'</div></div>'
+  }).join('')
+  const increase=v.n===1?0:(v.s+v.a)*(v.n-1)*v.u/100*v.r
+  const difference=highest.size-cheapest.size
+  const tied=comparison.filter(item=>Math.abs(item.size-cheapest.size)<1e-7)
+  const head=tied.length===3?'三种方案容量相同':tied.map(row=>short[row.i]).join('和')+(tied.length===2?'并列':'')+'占用最少'
+  let explanation='按当前输入，'
+  if(difference>1e-7)explanation+='最大与最小容量相差 '+cap(difference)+(priced?'，月存储费差'+money(difference*unitCost):'')+'。'
+  else explanation='可再比较不同盘的性能、隔离与数据保留要求。'
+  if(increase>0)explanation+='克隆方案已扣除 '+cap(increase)+' 的预估重复数据。'
+  $('conclusion').innerHTML='<strong>'+head+'</strong><p>'+explanation+'</p>'
+  // A 和 C 的小盘与并发临时层相同，比较时可约掉，只比较系统与游戏。
+  const copy=v.s+v.a,library=v.s+v.g*v.v
+  let insight=''
+  if(v.n>1&&copy>0) {
+    const threshold=100*(1-(library-copy)/(copy*(v.n-1)))
+    if(threshold>100)insight='首份完整克隆就比共享底图与游戏包更大。即使后续克隆全部去重，容量也高于方案 A。'
+    else if(threshold<=0)insight='按当前玩家数和安装量，即使不去重，完整克隆的容量也不会超过方案 A。'
+    else insight='要让完整克隆的容量不超过方案 A，后续克隆中系统与游戏块的去重节省率需达到约 '+num(threshold,2)+'%。请用真实样本验证。'
+  }
+  $('threshold').hidden=!insight
+  $('threshold').textContent=insight
+  $('rows').innerHTML=['共享底图与游戏','克隆系统与游戏','个人持久数据','临时写盘','合计'].map((label,j)=>
+    '<tr><td>'+label+'</td>'+data.map(({split,size})=>'<td>'+num(j===4?size:split[j],3)+'</td>').join('')+'</tr>'
+  ).join('')
+}
+$('inputs').addEventListener('submit',event=>event.preventDefault())
+for(const input of fields)input.addEventListener('input',render)
+$('unit').addEventListener('change',render)
+$('upgrade').addEventListener('input',()=>{$('upgrade').dataset.edited='yes';render()})
+$('reset').addEventListener('click',()=>{
+  $('inputs').reset()
+  $('price').value=''
+  $('unit').value='1'
+  delete $('upgrade').dataset.edited
+  $('hybrid').open=false
+  render()
+})
+$('print').addEventListener('click',()=>window.print())
+$('jump').addEventListener('click',()=>$('totals').scrollIntoView({block:'start'}))
+render()
+</script>
+</body>
+</html>

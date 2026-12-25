@@ -1,0 +1,77 @@
+// 年份按当前作品首次公开发行计算。具体版本及素材来源见 public/art/core/credits.md。
+export const coreMedia = {
+  val: {
+    shots: ['/art/core/val-1.jpg', '/art/core/val-2.jpg'],
+    hero: '/art/val-night.jpg',
+    developer: 'Riot Games',
+    year: 2020,
+    summary: '五人一队，挑选各有所长的特工，在一张地图上轮流攻守。每回合结束后，都有机会和队友重新安排分工。',
+    tip: '时间不多可以约一局极速模式，先赢五个回合的队伍获胜。',
+  },
+  lol: {
+    shots: ['/art/core/lol-1.jpg', '/art/core/lol-2.jpg'],
+    hero: '/art/core/lol-hero.jpg',
+    developer: 'Riot Games',
+    year: 2009,
+    summary: '在召唤师峡谷，五个位置各有分工。沿三条路线推进，和队友一起争夺地图资源，摧毁对方的水晶枢纽。',
+    tip: '朋友刚入门，可以一起打极地大乱斗。只有一条路线，开局就能并肩玩。',
+  },
+  delta: {
+    shots: ['/art/core/delta-1.jpg', '/art/core/delta-2.jpg'],
+    hero: '/art/delta.jpg',
+    developer: 'Team Jade',
+    year: 2024,
+    summary: '在烽火地带，和两名队友一起搜集物资，成功撤离才能把收获带走。想体验大规模对抗，可以选全面战场。',
+    tip: '想组队玩烽火地带，可以在招募里写清楚这局打算熟悉地图还是一起做任务。',
+  },
+  cs2: {
+    shots: ['/art/core/cs2-1.jpg', '/art/core/cs2-2.jpg'],
+    hero: '/art/cs2.jpg',
+    developer: 'Valve',
+    year: 2023,
+    summary: '两队在经典地图上分回合较量，中场互换阵营。竞技模式的段位按地图分别计算，适合约朋友专练一张图。',
+    tip: '招募时把想玩的地图写进标题。第一次和新队友玩，可以从休闲模式开始。',
+  },
+  naraka: {
+    shots: ['/art/core/naraka-1.jpg', '/art/core/naraka-2.jpg'],
+    hero: '/art/naraka.jpg',
+    developer: '24 Entertainment',
+    year: 2021,
+    summary:
+      '在古城、林地与山崖之间自由攀爬，借飞索穿过屋檐。选一位擅长的英雄，独自参赛或和朋友组队争夺第一。',
+    tip: '刚接触时先去自由练习，试试攀墙和飞索，熟悉移动手感后再约朋友三排。',
+  },
+  dota: {
+    shots: ['/art/core/dota-1.jpg', '/art/core/dota-2.jpg'],
+    hero: '/art/dota.jpg',
+    developer: 'Valve',
+    year: 2013,
+    summary:
+      '天辉和夜魇各有五名英雄。三条兵线贯穿两边的基地，队伍需要分配资源、掌握推进节奏，摧毁对方的远古遗迹。',
+    tip: '先在英雄演示里试一试技能，再和朋友打人机。组队前说好各自想走哪一路。',
+  },
+  apex: {
+    shots: ['/art/core/apex-1.jpg', '/art/core/apex-2.jpg'],
+    hero: '/art/apex.jpg',
+    developer: 'Respawn Entertainment',
+    year: 2019,
+    summary: '选一名拥有独特技能的传奇，和两名队友一起空降。一路滑铲、攀爬，跟随不断缩小的安全区争夺冠军。',
+    tip: '不方便开麦也能组队。先熟悉游戏里的标记轮盘，用它告诉队友下一站去哪儿。',
+  },
+  pubg: {
+    shots: ['/art/core/pubg-1.jpg', '/art/core/pubg-2.jpg'],
+    hero: '/art/pubg.jpg',
+    developer: 'PUBG Corporation',
+    year: 2017,
+    summary: '从高空选定落点，沿途收集物资，开车穿过城镇与旷野。安全区一圈圈缩小，最后留下的队伍就能吃鸡。',
+    tip: '组队前约好第一人称还是第三人称。整队准备好之后，再一起进入匹配。',
+  },
+  rocket: {
+    shots: ['/art/core/rocket-1.jpg', '/art/core/rocket-2.jpg'],
+    hero: '/art/rocket.jpg',
+    developer: 'Psyonix',
+    year: 2015,
+    summary: '开着能跳跃、翻转和加速的赛车踢足球。双打考验默契，三人标准模式则给了队友更多传球和接应的机会。',
+    tip: '先去自由训练，试着把球从中圈送进球门。和朋友双打时，轮流留一人守门。',
+  },
+}

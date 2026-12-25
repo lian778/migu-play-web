@@ -1,0 +1,372 @@
+.r13 {
+  grid-column: 1/-1;
+  min-width: 0;
+  scroll-margin-block-start: 22px;
+  container: rank-page / inline-size;
+}
+.r13-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6cqw, 22px);
+}
+.r13-card {
+  border-radius: 16px;
+  background: #1b1b1e;
+  box-shadow: inset 0 0 0 1px #ffffff08;
+  padding: 13px clamp(15px, 1.8cqw, 24px) 8px;
+  text-align: left;
+  display: block;
+  color: #eeeef3;
+  transition: background-color 0.18s;
+}
+.r13-card:hover {
+  background: #222226;
+}
+.r13-line,
+.r13-title,
+.r13-options,
+.r13-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.r13-title {
+  gap: 7px;
+  color: #f4f4f6;
+  padding: 1px 0 9px;
+  border-bottom: 1px solid #ffffff12;
+}
+.r13-title b {
+  font-weight: 600;
+  font-size: 15px;
+}
+.r13-title svg:first-child {
+  color: #c1c2cc;
+  flex: none;
+}
+.r13-title small {
+  margin-inline-start: auto;
+  color: #a5a6b0;
+  font-size: 12px;
+}
+.r13-title svg:last-child {
+  color: #9898a0;
+  flex: none;
+}
+.r13-line {
+  font-size: 14px;
+  min-height: 41px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.r13-line + .r13-line {
+  border-top: 1px solid #ffffff0c;
+}
+.r13-line em {
+  flex: 0 0 19px;
+  text-align: center;
+  color: #adadb6;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 580;
+}
+.r13-line:nth-of-type(2) em,
+.r13-pick:first-of-type em {
+  color: #ffda92;
+}
+.r13-line > .avatar {
+  border-radius: 50%;
+  flex: none;
+}
+.r13-machine > span {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.r13-line > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.r13-line > span b {
+  font-size: 14px;
+  font-weight: 500;
+}
+.r13-line > small {
+  margin-left: auto;
+}
+.r13-line small {
+  font-size: 12px;
+  color: #aeafb9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.r13-line strong {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 540;
+  white-space: nowrap;
+}
+.r13-line strong small {
+  font-size: 12px;
+  font-weight: 450;
+}
+.r13-me strong,
+.r13-me > span {
+  color: #86c5ff;
+}
+.r13-dialog.modal {
+  width: min(94vw, 620px);
+  background: #202024;
+}
+.r13-dialog .inside > h2 {
+  padding-right: 34px;
+  margin-block-end: 18px;
+}
+.r13-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  background: #ffffff0d;
+  border-radius: 11px;
+}
+.r13-switch button,
+.r13-dialog select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #c9c9cf;
+  line-height: 1.5;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.r13-dialog select {
+  background: #ffffff0d;
+  color-scheme: dark;
+  max-width: 100%;
+}
+.r13-dialog option {
+  background: #262628;
+}
+.r13-switch button:hover {
+  color: white;
+}
+.r13-switch button[aria-pressed='true'] {
+  color: #fff;
+  background: #4a4b50;
+  box-shadow: 0 1px 5px #0003;
+}
+.r13-dialog .inside > .r13-switch {
+  width: 100%;
+  margin-bottom: 20px;
+}
+.r13-dialog .inside > .r13-switch button {
+  flex: auto;
+  font-size: 14px;
+}
+.r13-detail p {
+  color: #acaeb6;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.r13-detail > .r13-line {
+  min-height: 43px;
+}
+.r13-detail > .r13-line:nth-of-type(1) em {
+  color: #ffda92;
+}
+.r13-detail > .r13-line:nth-of-type(2) em {
+  color: #d1d2db;
+}
+.r13-detail > .boards12 > .source12,
+.r13-detail .source12 {
+  font-size: 13px;
+  color: #abc9f1;
+  margin-top: 12px;
+}
+.r13-detail .boards12 h3 {
+  font-size: 16px;
+}
+.r13-options,
+.r13-control {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.r13-control {
+  margin-top: 15px;
+  border-top: 1px solid #ffffff15;
+  padding-top: 15px;
+}
+.r13-control b {
+  font-weight: 520;
+  font-size: 14px;
+}
+.r13-pick {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+.r13-pick > .r13-line {
+  flex: 1;
+  min-height: 40px;
+}
+.r13-pick:hover {
+  background: #ffffff0b;
+}
+.r13-pick svg {
+  visibility: hidden;
+  flex: none;
+}
+.r13-pick[aria-pressed='true'] {
+  background: #8ec8ff16;
+}
+.r13-pick[aria-pressed='true'] svg {
+  visibility: visible;
+  color: #97ccff;
+}
+.r13-pick .free {
+  color: #91dcb8;
+}
+.r13-compare {
+  margin-top: 17px;
+  background: #19191c;
+  padding: 8px 16px;
+  border-radius: 13px;
+}
+.r13-compare > div {
+  display: grid;
+  grid-template-columns: 84px repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.r13-compare b {
+  font-size: 14px;
+  font-weight: 550;
+}
+.r13-compare small {
+  color: #a5a6b0;
+  font-size: 13px;
+}
+.r13-compare select {
+  width: fit-content;
+  padding: 4px 7px;
+}
+@container rank-page (min-width:1120px) {
+  .r13-line {
+    min-height: 45px;
+    gap: 15px;
+  }
+  .r13-card {
+    padding-block: 15px 10px;
+  }
+  .r13-title b {
+    font-size: 16px;
+  }
+  .r13-line,
+  .r13-line > span b,
+  .r13-line strong {
+    font-size: 15px;
+  }
+  .r13-line small,
+  .r13-title small {
+    font-size: 13px;
+  }
+}
+@container rank-page (max-width:750px) {
+  .r13-line,
+  .r13-machine > span {
+    gap: 7px;
+  }
+  .r13-title {
+    gap: 5px;
+  }
+  .r13-line,
+  .r13-line > span b,
+  .r13-line strong {
+    font-size: 13px;
+  }
+  .r13-title b {
+    font-size: 14px;
+  }
+  .r13-title small {
+    font-size: 11px;
+  }
+}
+@container rank-page (max-width:615px) {
+  .r13-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 550px) {
+  .r13-dialog .inside {
+    padding: 20px 15px;
+  }
+  .r13-dialog .inside > h2 {
+    font-size: 18px;
+  }
+  .r13-pick {
+    padding-inline: 3px;
+    gap: 2px;
+  }
+  .r13-pick .r13-line {
+    gap: 5px;
+  }
+  .r13-pick .r13-machine > span {
+    display: grid;
+    gap: 0;
+    padding: 4px 0;
+  }
+  .r13-pick .r13-machine small {
+    font-size: 11px;
+  }
+  .r13-pick .r13-line strong {
+    font-size: 13px;
+  }
+  .r13-compare {
+    padding-inline: 10px;
+  }
+  .r13-compare > div {
+    grid-template-columns: 61px repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    font-size: 12px;
+  }
+  .r13-compare select {
+    padding: 4px 2px;
+  }
+  .r13-switch button,
+  .r13-dialog .inside > .r13-switch button {
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+  .r13-dialog .r13-detail > .r13-line {
+    gap: 7px;
+  }
+}
+.r13-dialog .r13-compare select {
+  min-width: 0;
+  width: 100%;
+  max-width: 118px;
+}
+@media (max-width: 400px) {
+  .r13-dialog .inside > .r13-switch button {
+    padding-inline: 2px;
+  }
+  .r13-dialog .inside > .r13-switch {
+    gap: 1px;
+  }
+}

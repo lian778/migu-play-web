@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<title>机房容量试算 · 咪咕开玩</title>
+<style>
+:root{--ink:#f9f9fa;--muted:#afafb7;--dim:#cccdd2;--line:#ffffff1c;--card:#1c1c1e;--raised:#2b2b2d;--blue:#78baff;--green:#67d790;--red:#ff8b80;--amber:#f8cd7a;--pad:24px}
+*{box-sizing:border-box}
+html{background:#101011;scroll-padding-top:16px}
+body{margin:0 auto;max-width:1340px;padding:0 clamp(18px,4.5vw,58px) 36px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul{margin:0}
+h1{font-size:clamp(27px,2.55vw,37px);line-height:1.28;letter-spacing:-.04em;font-weight:650}
+h2{font-size:19px;letter-spacing:-.02em;font-weight:610}
+p,small{font-size:13px;color:var(--muted);line-height:1.65}
+strong,b{font-weight:590}
+a{color:var(--blue);text-decoration:none}
+button,input{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button,summary,a,input[type=checkbox],input[type=range]{cursor:pointer;touch-action:manipulation}
+button{align-items:center;justify-content:center;display:inline-flex;gap:6px;border:0;background:var(--raised);min-height:37px;font-size:13px;line-height:1.3;padding:0 15px;font-weight:540;border-radius:30px}
+button:disabled{opacity:.43;cursor:default}
+button:not(:disabled):hover{filter:brightness(1.22)}
+a:hover{text-decoration:underline}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+header,.row,.left,.buttons,.brand,.field,.toggle,.unit,.choice,.foot,.metric,.stat,.bar-top,.bar-bottom,.links,.range-top{display:flex;align-items:center;gap:10px}
+header,.row,.field,.toggle,.foot,.stat,.bar-top,.bar-bottom,.range-top{justify-content:space-between}
+header{min-height:72px;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);font-weight:630;font-size:18px;letter-spacing:-.05em}
+.brand img{width:32px;height:32px}
+.left .sep{height:20px;width:1px;background:var(--line);margin:0 6px}
+.left a{color:var(--dim);display:inline-flex;align-items:center;gap:4px;font-size:14px}
+.buttons button:last-child{background:#0875e5;color:#fff}
+.intro{margin:30px 0 23px;align-items:flex-end;flex-wrap:wrap;gap:14px}
+.intro p{margin-top:7px}
+.choice{background:var(--raised);border-radius:12px;gap:3px;padding:4px}
+.choice button{background:transparent;border-radius:9px;color:var(--dim);white-space:nowrap;min-height:33px;padding:0 14px}
+.choice button[aria-pressed=true]{background:#515154;color:#fff;box-shadow:0 1px 6px #0002}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(318px,1fr);align-items:start;gap:20px}
+.column{display:grid;gap:18px;min-width:0}
+section,aside,article{background:var(--card);border-radius:21px;padding:var(--pad);min-width:0}
+.hero{background:linear-gradient(110deg,#1e2e42,#1a202a 67%,#1c1e22);box-shadow:inset 0 0 0 1px #fff1;position:relative}
+.hero .row{align-items:flex-start}
+.hero h2{font-size:16px;letter-spacing:0}
+.hero .row small{color:#c2cbd6;text-align:right}
+.metric{align-items:baseline;gap:8px;line-height:1.22;margin:9px 0 3px;flex-wrap:wrap}
+.metric strong{font-size:clamp(28px,3.03vw,45px);letter-spacing:-.035em;font-weight:615;overflow-wrap:anywhere}
+.metric small{color:#c7d3df}
+.loss{color:var(--red)}.gain{color:var(--green)}
+#verdict{color:#e1e9f2;font-size:14px}
+.unit{min-width:0;gap:5px;justify-content:flex-end;background:var(--raised);padding:0 10px;border-radius:9px;border:1px solid #ffffff08}
+.unit input{background:none;display:block;width:100%;min-width:0;line-height:33px;text-align:right;border:0;outline:0;padding:0;font-weight:510}
+.unit small{white-space:nowrap;font-size:12px;flex:none;min-width:14px;text-align:right}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+.unit:focus-within{border-color:var(--blue)}.unit:has([aria-invalid=true]){border-color:var(--red)}
+.bar-bottom{flex-wrap:wrap;gap:0 9px}.bar-bottom small{font-size:12px;color:#c1cadd}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:14px;border-top:1px solid #ffffff1e;margin-top:18px}
+.kpi span{display:block;color:#c0cbd7;font-size:12.5px}
+.kpi b{font-size:19px;font-weight:540;display:block;margin:4px 0 0;overflow-wrap:anywhere}
+.kpi>div:not(:first-child){padding-left:18px;border-left:1px solid #ffffff1e}
+.kpi>div:not(:last-child){padding-right:8px}
+.stat{min-height:38px;gap:2px 12px;border-bottom:1px solid var(--line);padding:6px 0}
+.stat:last-child{border-bottom:none}
+.stat>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex:1;flex-wrap:wrap}
+.stat b{font-size:14px;font-weight:490}
+.stat strong{overflow-wrap:anywhere;max-width:43%;text-align:right}
+.stat small{font-size:12px}
+aside{padding:20px 21px 17px}
+aside .row{margin-bottom:10px;flex-wrap:wrap}
+.field,.toggle{margin:0 0 8px;min-height:34px}
+.field{font-size:13px;line-height:1.35}
+.field .unit{width:43%;min-width:116px}
+aside p{font-size:12px;margin:4px 0 8px}
+#warn{position:sticky;top:8px;z-index:4;border-radius:12px;background:#522a2b;color:#fff2ef;padding:11px 17px;margin:0 0 14px}
+#warn button{background:none;text-decoration:underline;padding:0 5px;color:#ffe4de}
+.foot{margin:21px 0 0;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.links{flex-wrap:wrap;gap:16px}
+.links a{font-size:13px}
+h3{margin:16px 0 11px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;font-weight:560}
+.slider{display:flex;gap:15px;align-items:center;margin-top:19px}
+.slider input{width:100%;min-width:70px;accent-color:#5caafe}
+.slider label,.slider b{white-space:nowrap}
+.slider b{min-width:53px;color:#a7d3ff;text-align:right}
+.pool{display:flex;background:#ffffff28;overflow:hidden;height:16px;border-radius:6px;margin:10px 0}
+#taken{background:linear-gradient(to right,#258af8,#68bbff)}
+#reserveBar{margin-left:auto;background:repeating-linear-gradient(120deg,#cda153 0 4px,#e9bc6f 4px 8px)}
+.bar-bottom{display:flex;flex-wrap:wrap;gap:7px 18px}
+.bar-bottom small:before{content:'';background:#6d7481;display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%}
+.bar-bottom small:first-child:before{background:#55b1ff}
+.bar-bottom small:last-child:before{background:#e9bc6f}
+#delta{font-size:17px}
+#capacity{color:#a6d5ff}
+#print{gap:7px}
+.jump{display:none}
+.note{margin-top:11px}
+.stat strong{text-align:right}
+section>.row{gap:4px 9px;flex-wrap:wrap;margin-bottom:9px}
+.summary{color:var(--blue);font-size:17px}
+.invalid .column{visibility:hidden}
+.foot{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:1020px){
+ :root{--pad:19px}
+ body{padding:0 3% 32px}.grid{grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+}
+@media(max-width:860px){
+ body{max-width:760px;padding:0 4% 32px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .column{display:contents}.hero{order:1}aside{order:2}.usage{order:3}.network{order:4}
+ .intro{margin:21px 0 19px}.jump{display:inline-flex}
+ .invalid .column section{display:none}
+}
+@media(max-width:590px){
+ :root{--pad:17px}
+ .brand{font-size:16px;gap:7px}.brand img{width:28px;height:28px}
+ header{min-height:60px}.left .sep,.left a,#print{display:none}
+ .intro .choice{width:100%;margin:0}
+ .choice button{flex:1;font-size:12px;padding:0 5px}
+ .hero h2{font-size:15px}.row h2{font-size:16px}
+ .hero .row small{font-size:11px}
+ .kpi span{font-size:11px}.kpi b,#delta{font-size:15px}.kpi>div:not(:first-child){padding-left:8px}
+ .stat>div{flex-direction:column;gap:2px}
+ .stat small{font-size:11px}
+ .bar-bottom{gap:4px 10px}
+ .buttons{gap:6px}.buttons button{min-height:34px;font-size:12px;padding:0 11px}
+ .slider{font-size:13px;gap:5px}
+ .slider b{min-width:44px}
+ .field .unit{min-width:100px}
+}
+@media print{
+ @page{size:A4;margin:10mm}
+ :root{--pad:14px;--ink:#000;--muted:#333;--line:#aaa;--blue:#1462a2;--dim:#222}
+ html,body{background:#fff;padding:0;font-size:12px}
+ .grid{display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:12px}
+ .column{display:grid;gap:12px}
+ .hero,.unit,section,aside{background:#fff;box-shadow:none}
+ .hero,section,aside{border:1px solid #ccc}
+ .hero *,#verdict,#capacity{color:#111!important}
+ .bar-bottom,.pool,.pool *{print-color-adjust:exact}
+ .pool{background:#ddd}
+ .intro{margin:15px 0}
+ header,.jump,.choice,.links,.slider input,#reset{display:none}
+ .field .unit{min-width:90px}
+ aside{height:fit-content;padding:11px}
+ .field input{line-height:25px}.field{min-height:27px;font-size:12px;margin:0}
+ p,small{font-size:11px}.stat{min-height:30px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="left">
+    <div class="brand"><img src="./mark.svg" alt="">咪咕开玩</div><span class="sep"></span>
+    <a href="/#ops"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>经营演练</a>
+    <a href="/#space">我的空间</a>
+  </div>
+  <div class="buttons"><button id="reset">重置</button><button id="print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3"/><rect x="6" y="14" width="12" height="7"/></svg>打印试算</button></div>
+</header>
+<main>
+  <div class="row intro">
+    <div><h1>机房容量试算</h1><p>单机房 · 60 TB 无盘游戏库默认挂载，另配 1 TB 自助安装区。以下均为演示假设。</p></div>
+    <div class="left choice" role="group" aria-label="自助安装场景">
+      <button data-demo="party">同款开黑</button><button data-demo="normal">日常使用</button><button data-demo="rush">新游集中</button>
+    </div>
+  </div>
+  <div id="warn" role="alert" hidden><span id="problem"></span><button id="correct">修改</button></div>
+  <div class="grid">
+    <div class="column">
+      <section class="hero" id="view" aria-live="polite">
+        <div class="row"><h2>1 TB 自助安装区</h2><small>机房内同一版本共享一份</small></div>
+        <div class="metric"><strong id="capacity"></strong><small id="average"></small></div>
+        <p id="verdict"></p>
+        <div class="slider">
+          <label for="games">计划常驻</label><input type="range" min="1" max="50" value="8" id="games"><b id="planned"></b>
+        </div>
+        <div class="pool" aria-hidden="true"><div id="taken"></div><div id="reserveBar"></div></div>
+        <div class="bar-bottom"><small id="occupied"></small><small id="available"></small><small id="reserved"></small></div>
+        <div class="kpi">
+          <div><span>计划占用</span><b id="needed"></b></div>
+          <div><span id="room"></span><b id="delta"></b></div>
+          <div><span>单包下载下限</span><b id="time"></b></div>
+        </div>
+      </section>
+      <section class="usage">
+        <div class="row"><h2>机房要另配多少空间？</h2><strong id="total" class="summary"></strong></div>
+        <div class="stat"><div><b>已有无盘游戏库</b><small>按机房共享，不按机位重复计入</small></div><strong>60 TB · 已有</strong></div>
+        <div class="stat"><div><b>自助安装区</b><small>含校验和更新预留，按固定配额计</small></div><strong>1,000 GB</strong></div>
+        <div class="stat"><div><b>玩家个人数据</b><small id="personalCalc"></small></div><strong id="personal"></strong></div>
+        <div class="stat"><div><b>个人数据额外副本</b><small id="copiesCalc"></small></div><strong id="duplicates"></strong></div>
+        <div class="stat"><div><b>会话临时写入</b><small id="tempCalc"></small></div><strong id="temp"></strong></div>
+        <p class="note" id="quota"></p>
+        <p class="note">仅计算当前配置，未计系统镜像、冗余磁盘、历史版本及异地备份。副本增加存储成本，采购方案已含副本时填 0。各类盘性能和单价不同，合计仅供规划。</p>
+      </section>
+      <section class="network">
+        <div class="row"><h2>下载和复用</h2><small>假设整包首次回源</small></div>
+        <div class="stat"><div><b>同一游戏包</b><small id="reuse"></small></div><strong id="one"></strong></div>
+        <div class="stat"><div><b>全部计划包</b><small id="downloads"></small></div><strong id="alltime"></strong></div>
+        <p class="note" id="transfer"></p>
+        <p class="note">以下载量等于安装体积估算。渠道、区服或版本不同按独立包计。缓存命中时可跳过回源，仍要校验权限和版本。机位读取、解压、排队和校验耗时另计。</p>
+      </section>
+    </div>
+    <aside id="inputs">
+      <div class="row"><h2>调整假设</h2><a class="jump" href="#view">看结果 ↑</a></div>
+      <h3>自助安装</h3>
+      <div id="poolInputs"></div>
+      <p>场景按钮只调整安装需求。示例按整包等大计算，预留区不足时还需排队或分批更新。</p>
+      <h3>桌面与存档</h3>
+      <div id="userInputs"></div>
+      <p>按有数据的玩家去重，壁纸、主题、图标布局、系统偏好和允许保存的存档按实际用量计。个人配额上限 2 GB。</p>
+      <h3>高峰时段</h3>
+      <div id="writeInputs"></div>
+      <p>临时文件跟随本次会话，下机清除。峰值并发可包含访客。</p>
+      <a class="jump" href="#view">返回试算结果 ↑</a>
+    </aside>
+  </div>
+</main>
+<footer class="foot"><span>十进制容量 · 1 TB = 1,000 GB · 1 GB = 1,000 MB · 仅用于内部规划</span><div class="links"><a href="/#space">我的空间</a><a href="/#ops">经营演练</a></div></footer>
+<script>
+const $ = id => document.getElementById(id)
+const put = (id, text) => $(id).textContent = text
+const number = x => x.toLocaleString('zh-CN', { maximumFractionDigits: 3 })
+const gb = x => number(x) + ' GB'
+const seconds = value => {
+  let s = Math.ceil(value)
+  const h = Math.floor(s / 3600)
+  const m = Math.floor((s % 3600) / 60)
+  s %= 60
+  return [h ? number(h) + ' 小时' : '', m ? m + ' 分' : '', s ? s + ' 秒' : ''].filter(Boolean).join(' ')
+}
+const initial = { games: 8 }
+function fields(parent, specs) {
+  for (const [id, name, unit, min, max, value] of specs) {
+    initial[id] = value
+    $(parent).insertAdjacentHTML('beforeend',
+      '<label class="field">' + name + '<span class="unit"><input type="number" id="' + id +
+      '" aria-label="' + name + '" min="' + min + '" max="' + max + '" value="' + value +
+      '" required><small>' + unit + '</small></span></label>')
+  }
+}
+fields('poolInputs', [
+  ['size', '平均独立整包', 'GB', 1, 1000, 80],
+  ['people', '同包使用人数', '人', 1, 100000, 5],
+  ['reserve', '校验与更新预留', 'GB', 0, 1000, 150],
+  ['rate', '有效回源带宽', 'Mbps', 1, 1000000, 1000]
+])
+fields('userInputs', [
+  ['users', '留存个人数据人数', '人', 0, 10000000, 1000],
+  ['averageMB', '人均实际占用', 'MB', 0, 2000, 300],
+  ['copies', '额外完整副本', '份', 0, 10, 1]
+])
+fields('writeInputs', [
+  ['peak', '峰值同时上机', '人', 0, 1000000, 100],
+  ['write', '每人临时写入', 'GB', 0, 1000, 8]
+])
+const demos = {
+  party: { games: 1, people: 20, size: 80 },
+  normal: { games: 8, people: 5, size: 80 },
+  rush: { games: 12, people: 3, size: 80 }
+}
+const buttons = document.querySelectorAll('[data-demo]')
+function apply(values) {
+  for (const [id, val] of Object.entries(values)) $(id).value = val
+  render()
+}
+function render() {
+  const data = {}
+  let warning = ''
+  for (const key in initial) {
+    const node = $(key)
+    if (!node.validity.valid) {
+      node.setAttribute('aria-invalid', 'true')
+      warning ||= '「' + node.getAttribute('aria-label') + '」请填写 ' + node.min + ' 至 ' + node.max + ' 之间的整数。'
+    } else node.removeAttribute('aria-invalid')
+    data[key] = node.valueAsNumber
+  }
+  buttons.forEach(b => b.setAttribute('aria-pressed',
+    Object.entries(demos[b.dataset.demo]).every(([k,v]) => data[k] === v)))
+  $('warn').hidden = !warning
+  $('print').disabled = Boolean(warning)
+  document.body.classList.toggle('invalid', Boolean(warning))
+  put('problem', warning)
+  if (warning) return
+  const {games, size, people, reserve, rate, users, averageMB, copies, peak, write} = data
+  const limit = 1000 - reserve
+  const max = Math.floor(limit / size)
+  const required = games * size
+  const occupied = Math.min(max, games) * size
+  const free = limit - occupied
+  const balance = limit - required
+  const duration = size * 8000 / rate
+  put('capacity', '可常驻 ' + max + ' 款')
+  put('average', '每款 ' + gb(size) + ' · 可用 ' + gb(limit))
+  put('verdict', !max ? '单个整包已超过可用上限。请核实安装体积并评估扩容，清理空闲包也无法装入。' : balance < 0 ?
+    '还差 ' + gb(-balance) + '，有 ' + (games - max) + ' 款需等待释放空间。运行中的游戏保持可用。' :
+    (max === games ? '已达到整包上限，剩余空间放不下另一款同等大小的游戏。' :
+    '当前计划全部放得下，还能再放 ' + (max - games) + ' 款同等大小的游戏。'))
+  put('planned', games + ' 款')
+  $('taken').style.width = (occupied/10) + '%'
+  $('reserveBar').style.width = (reserve/10) + '%'
+  put('occupied', '可装入 ' + gb(occupied))
+  put('available', '装入后余 ' + gb(free))
+  put('reserved', '预留 ' + gb(reserve))
+  put('needed', gb(required))
+  put('room', balance < 0 ? '计划缺口' : '计划后剩余')
+  put('delta', gb(Math.abs(balance)))
+  $('delta').className = balance < 0 ? 'loss' : 'gain'
+  put('time', seconds(duration))
+  const personalMB = users * averageMB
+  const temporary = peak * write
+  put('total', gb(1000 + personalMB * (1+copies) / 1000 + temporary))
+  put('personalCalc', number(users) + ' 人 × ' + number(averageMB) + ' MB')
+  put('personal', gb(personalMB / 1000))
+  put('copiesCalc', gb(personalMB / 1000) + ' × ' + copies + ' 份')
+  put('duplicates', gb(personalMB * copies / 1000))
+  put('tempCalc', number(peak) + ' 人 × ' + gb(write))
+  put('temp', gb(temporary))
+  put('quota', '若每人用满 2 GB，个人原始数据共 ' + gb(users * 2) + '。含额外副本在内，较当前假设多需 ' + gb((users*2000-personalMB)*(1+copies)/1000) + '。')
+  put('reuse', number(people) + ' 人共用 1 份，少存 ' + gb(size*(people-1)))
+  put('one', gb(size))
+  put('downloads', games + ' 份独立整包 · 共 ' + gb(required))
+  put('alltime', '至少 ' + seconds(duration * games))
+  put('transfer', '单包 ' + gb(size) + ' × 8,000 ÷ ' + number(rate) + ' Mbps，向上取整到秒。' +
+      (!max ? '当前无法装入整包，时长仅作网络参考。' : balance < 0 ? '全部计划包需分批传输，先释放空闲包再下载。' : '有效带宽按全部回源任务共用计算。'))
+}
+buttons.forEach(btn => btn.addEventListener('click', () => apply(demos[btn.dataset.demo])))
+$('print').onclick = () => window.print()
+$('reset').onclick = () => apply(initial)
+$('correct').onclick = () => document.querySelector('[aria-invalid=true]')?.focus()
+document.addEventListener('input', render)
+render()
+</script>
+</body>
+</html>

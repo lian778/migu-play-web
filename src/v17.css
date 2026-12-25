@@ -1,0 +1,501 @@
+/* 共用服务和个人主页的分区。 */
+.head17,
+.rail17,
+.myRow17,
+.sync17,
+.myFooter17,
+.myFooter17 button,
+.linked17,
+.configTop17,
+.configRow17,
+.editGame17,
+.seat17,
+.toggle17,
+.sub17,
+.gate17 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.head17,
+.myFooter17,
+.configTop17,
+.sub17 {
+  justify-content: space-between;
+}
+.head17 {
+  padding: 10px 0 9px;
+}
+.head17 h1 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  margin: 0;
+}
+.head17 .text,
+.sync17,
+.myFooter17 button,
+.myFooter17 {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #b3b5c1;
+  text-align: left;
+}
+.sync17 {
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-weight: 450;
+  gap: 6px;
+}
+.sync17 svg {
+  color: #71d8b4;
+}
+.sync17.error,
+.sync17.conflict,
+.sync17.error svg,
+.sync17.conflict svg {
+  color: #fcb277;
+}
+.rail17 {
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: clamp(18px, 2.4vw, 37px);
+  box-shadow: 0 -1px #ffffff14 inset;
+  margin-bottom: 24px;
+}
+.rail17 button {
+  position: relative;
+  white-space: nowrap;
+  color: #aaadb7;
+  flex-shrink: 0;
+  min-height: 47px;
+  font-size: 15px;
+  border-radius: 0;
+}
+.rail17 button:hover,
+.rail17 button[aria-current='page'],
+.myFooter17 button:hover {
+  color: white;
+}
+.rail17 button[aria-current='page'] {
+  font-weight: 600;
+}
+.rail17 button[aria-current='page']:after {
+  content: '';
+  height: 3px;
+  background: var(--green, #65baff);
+  position: absolute;
+  bottom: 0;
+  left: 14%;
+  right: 14%;
+  border-radius: 5px;
+}
+.my17 .identity16 {
+  margin: 0 0 24px;
+}
+.my17 .profile16 {
+  background:
+    linear-gradient(90deg, #101622 0%, #101629a8 42%, #14172711 90%),
+    linear-gradient(0deg, #101420d6, transparent 60%),
+    url('/art/val-night.jpg') center 32% / cover;
+  min-height: 224px;
+}
+.my17 .featured16 {
+  top: 18px;
+  right: 19px;
+  padding: 8px 12px;
+}
+.my17 .myColumns17 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.myColumns17 h3,
+.configTop17 h3,
+.linked17 h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.list17,
+.linked17,
+.seat17 {
+  background: #191a1e;
+  box-shadow: inset 0 0 0 1px #ffffff09;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.my17 .myRow17 {
+  display: flex;
+  text-align: left;
+  width: 100%;
+  height: 62px;
+  gap: 13px;
+  padding: 0 18px;
+  position: relative;
+}
+.myRow17 + .myRow17:before {
+  position: absolute;
+  content: '';
+  background: #ffffff0e;
+  height: 1px;
+  left: 64px;
+  right: 16px;
+  top: 0;
+}
+.myRow17:hover,
+.configRow17:hover,
+.sync17:hover {
+  background: #ffffff08;
+}
+.myRow17 i {
+  background: color-mix(in srgb, var(--t) 11%, transparent);
+  color: var(--t);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+.tint17-green {
+  --t: #62d7ae;
+}
+.tint17-blue {
+  --t: #76bbff;
+}
+.tint17-purple {
+  --t: #bd9bff;
+}
+.tint17-gold {
+  --t: #ffcb83;
+}
+.myRow17 b {
+  font-size: 15px;
+  font-weight: 520;
+  flex: 1;
+}
+.myRow17 > svg,
+.cfgCopy17 small,
+.linked17 small,
+.seat17 span,
+.myFooter17,
+.config17 p,
+.subtext17 {
+  color: #9ea1ae;
+  font-size: 13px;
+}
+.myRow17 span {
+  color: #aaacb7;
+  font-size: 13px;
+}
+.myRow17.tint17-green:first-child span {
+  font-size: 16px;
+  color: #f1f4fa;
+  font-weight: 550;
+}
+.myFooter17 {
+  padding: 17px 2px;
+  flex-wrap: wrap;
+}
+.linked17,
+.seat17 {
+  padding: 24px;
+  width: 100%;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.linked17 > div {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+.linked17 h3 {
+  margin: 0 0 3px;
+}
+.account17 {
+  max-width: 840px;
+}
+.account17 > .hint {
+  margin-block: 18px;
+}
+.account17 .panel16 {
+  background: #191a1e;
+  border: 0;
+}
+.seat17 {
+  padding: 15px;
+}
+.seat17 span {
+  margin-left: auto;
+}
+.gate17 {
+  height: 75vh;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.gate17 p {
+  color: var(--mute);
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.gate17 h2 {
+  margin: 0;
+}
+.gate17 svg {
+  color: #80c4ff;
+}
+.configTop17 h3 {
+  margin: 0;
+}
+.config17 {
+  max-width: 900px;
+}
+.config17 p {
+  margin: 9px 0 18px;
+  line-height: 1.5;
+}
+.config17 select,
+.configTop17 select {
+  background: #24252a;
+  border: 1px solid #ffffff0c;
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 14px;
+  max-width: 56%;
+}
+.configRow17 {
+  padding: 15px 12px;
+  gap: 15px;
+  border-bottom: 1px solid #ffffff10;
+}
+.cfgCopy17 {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.cfgCopy17 small,
+.cfgCopy17 b {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cfgCopy17 b {
+  font-size: 15px;
+  font-weight: 550;
+}
+.configRow17 .secondary,
+.configRow17 .sq {
+  font-size: 13px;
+  min-height: 32px;
+  height: 34px;
+}
+.configRow17 .sq {
+  background: transparent;
+  color: #9699aa;
+  width: 32px;
+}
+.configRow17 .sq:hover {
+  background: #ffffff09;
+  color: #fff;
+}
+.configRow17 .cfgReset17:hover {
+  color: #ff8784;
+}
+.modal.edit17 {
+  width: min(94vw, 506px);
+}
+.modal.edit17 .form {
+  gap: 16px;
+}
+.fields17 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.modal.edit17 label,
+.modal.edit17 .sub17 {
+  color: #cccfd8;
+  min-width: 0;
+  font-size: 13px;
+  display: flex;
+}
+.modal.edit17 label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+.edit17 input,
+.edit17 select {
+  min-width: 0;
+  width: 100%;
+}
+.edit17 .form select,
+.edit17 .form input:not([type='range']) {
+  font-size: 14px;
+  height: 40px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #ffffff0c;
+}
+.edit17 .form input[type='range'] {
+  padding: 0;
+  accent-color: var(--green);
+  height: 15px;
+}
+.spread17 {
+  grid-column: 1/-1;
+}
+.toggle17 {
+  width: 100%;
+  background: #ffffff0a;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+}
+.toggle17 button {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: #aaadba;
+  font-size: 13px;
+}
+.toggle17 button[aria-pressed='true'] {
+  color: #fff;
+  background: #fff2;
+  font-weight: 550;
+}
+.toggle17.mydesktop17 {
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+.edit17 .actions {
+  margin: 0;
+}
+.edit17 small {
+  line-height: 1.55;
+}
+.edit17 .sub17 {
+  grid-column: 1/-1;
+}
+.edit17 [role='alert'] {
+  color: #ffb4a6;
+}
+@media (max-width: 1070px) {
+  .my17 .myColumns17 {
+    gap: 12px;
+  }
+  .my17 .myRow17 {
+    padding: 0 13px;
+    gap: 9px;
+  }
+  .my17 .myRow17 span {
+    font-size: 12px;
+  }
+  .my17 .myRow17 b {
+    font-size: 14px;
+  }
+  .my17 .myRow17 i {
+    width: 28px;
+    height: 28px;
+  }
+  .my17 .myRow17.tint17-green:first-child span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 730px) {
+  .my17 .myColumns17 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .rail17 {
+    gap: 19px;
+    margin-bottom: 18px;
+  }
+  .rail17 button {
+    font-size: 14px;
+    min-height: 41px;
+  }
+  .head17 {
+    padding: 5px 0;
+  }
+  .configRow17 {
+    gap: 6px;
+    padding: 13px 0;
+  }
+  .configRow17 .gicon {
+    width: 36px;
+    height: 36px;
+  }
+  .configRow17 .secondary {
+    padding: 0 10px;
+    gap: 2px;
+  }
+  .cfgCopy17 small {
+    font-size: 11px;
+  }
+  .linked17 {
+    padding: 17px;
+  }
+  .linked17 small,
+  .myFooter17 {
+    font-size: 12px;
+  }
+  .my17 .profile16 {
+    min-height: 184px;
+  }
+  .my17 .featured16 {
+    top: 19px;
+    right: 12px;
+  }
+  .my17 .myRow17 {
+    height: 54px;
+  }
+  .myColumns17 h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+  .edit17 .form {
+    gap: 12px;
+  }
+  .fields17 {
+    gap: 10px;
+  }
+  .modal.edit17 .inside {
+    padding: 18px;
+  }
+}
+@media (max-width: 480px) {
+  .rail17 {
+    gap: 16px;
+  }
+  .rail17 button {
+    font-size: 13px;
+  }
+  .head17 h1 {
+    font-size: 23px;
+  }
+  .seat17 {
+    padding: 14px;
+    gap: 7px;
+  }
+  .seat17 b {
+    font-size: 14px;
+  }
+  .seat17 span {
+    font-size: 12px;
+  }
+  .my17 .rail17 {
+    gap: 13px;
+    justify-content: space-between;
+  }
+  .my17 .rail17 button {
+    font-size: 12px;
+  }
+}

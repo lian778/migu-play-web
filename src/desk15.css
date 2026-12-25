@@ -1,0 +1,171 @@
+.desk15 {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  margin: clamp(12px, 1.55vh, 18px) 0 0;
+  padding: 6px 0;
+  border-radius: 15px;
+  background: #ffffff09;
+  border: 1px solid #ffffff0d;
+}
+.desk15 .desk15-group {
+  padding: 0 14px 0 18px;
+  gap: 10px;
+}
+.desk15-group .d9-links {
+  min-width: 0;
+  justify-content: safe space-evenly;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff20 transparent;
+  overscroll-behavior-x: contain;
+}
+.desk15 .desk15-group strong {
+  font-size: 13px;
+  color: #eeeef1;
+}
+.desk15 .desk15-group .d9-links .d9-link {
+  min-height: 42px;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 13px;
+  gap: 7px;
+  padding: 0 6px;
+}
+.desk15 .desk15-group .d9-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+.desk15 .desk15-group button:hover {
+  color: white;
+  background: #ffffff0c;
+}
+.desk15 .desk15-group .d9-more {
+  gap: 1px;
+  padding: 0 3px 0 6px;
+  color: #bcbcc4;
+  font-size: 12px;
+}
+.desk15 .desk15-group + .desk15-group {
+  border-left: 1px solid #ffffff12;
+  border-top: none;
+  margin: 0;
+}
+.desk15-icon-epic,
+.special-item14 .special-art14 img[src$='/epicgames.svg'] {
+  filter: invert(1);
+}
+.desk15-icon-ea,
+.special-item14 .special-art14 img[src$='/ea.ico'] {
+  background: #ef563b;
+  padding: 2px;
+  border-radius: 50% !important;
+}
+.desk15-icon-battle,
+.special-item14 .special-art14 img[src$='/bnet.png'] {
+  background: transparent;
+}
+.desk15-state {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+  color: #a9cdfb;
+  margin-bottom: 5px;
+}
+.desk15-status {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: #b7ddff;
+}
+.desk15-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #ffffff10;
+  margin-top: 20px;
+  color: #b1b3bc;
+  font-size: 13px;
+}
+.desk15-demo select {
+  padding: 5px;
+  font-size: 13px;
+  max-width: 60%;
+  border-radius: 8px;
+  background: #292a2e;
+  color: #eee;
+}
+.desk15-services .d9-links {
+  justify-content: safe space-evenly;
+}
+@container (width < 1170px) {
+  .desk15 .desk15-group {
+    gap: 5px;
+    padding: 0 9px;
+  }
+  .desk15 .desk15-group .d9-links .d9-link {
+    font-size: 12px;
+    padding: 0 3px;
+    gap: 4px;
+  }
+  .desk15 .desk15-group .d9-mark {
+    width: 22px;
+    height: 22px;
+  }
+}
+@container (width < 1040px) {
+  .desk15 .desk15-group .d9-links .d9-link {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 48px;
+    font-size: 12px;
+  }
+  .desk15 .desk15-group .d9-links .d9-link > span {
+    flex: none;
+  }
+}
+@container (width < 870px) {
+  .desk15 .desk15-group {
+    grid-column: 1 / -1;
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .desk15 .desk15-group + .desk15-group {
+    border-left: none;
+    border-top: 1px solid #ffffff10;
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+}
+@container (width >= 600px) and (width < 870px) {
+  .desk15 .desk15-group .d9-links .d9-link {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 36px;
+  }
+}
+@container (width < 450px) {
+  .desk15 .desk15-group {
+    gap: 2px;
+  }
+  .desk15 .desk15-group .d9-links .d9-link {
+    font-size: 11px;
+  }
+  .desk15 .ea-legacy15 {
+    display: none;
+  }
+  .desk15 .desk15-group .d9-links {
+    justify-content: safe space-between;
+  }
+}
+.desk15-query {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #ffffff0c;
+  color: #efeff0;
+  font-size: 14px;
+  border-radius: 10px;
+  border: 1px solid #ffffff0a;
+}

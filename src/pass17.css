@@ -1,0 +1,206 @@
+.opsPass17 {
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 10px 0 42px;
+}
+.opsPass17 header,
+.opsPass17 footer,
+.opsGames17 > div,
+.scopePass17,
+.switch17,
+.opsPass17 footer small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.opsPass17 header {
+  justify-content: space-between;
+  gap: 16px;
+}
+.opsPass17 h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+}
+.opsPass17 p,
+.subDisabled17 p {
+  font-size: 14px;
+  color: var(--mute);
+  margin: 0;
+  line-height: 1.6;
+}
+.scopePass17 {
+  color: #f1d290;
+  font-size: 14px;
+  white-space: nowrap;
+  gap: 7px;
+}
+.opsGames17 {
+  padding: 0 24px;
+  margin: 26px 0 20px;
+  background: #ffffff08;
+  border: 1px solid #ffffff0e;
+  border-radius: 18px;
+}
+.opsGames17 > div {
+  gap: 18px;
+  min-height: 98px;
+  padding: 20px 0;
+}
+.opsGames17 > div + div {
+  border-top: 1px solid #ffffff0f;
+}
+.opsGames17 > div > div:nth-child(2) {
+  flex: 1;
+}
+.opsGames17 b {
+  font-size: 16px;
+  font-weight: 550;
+}
+.opsGames17 small {
+  display: block;
+  color: #b9b9c0;
+  line-height: 1.5;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.opsGames17 select {
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: #ffffff0c;
+  color: #fff;
+  border: 1px solid #ffffff10;
+  font-size: 14px;
+}
+.opsGames17 select:disabled,
+.opsGames17 [data-subscribed='false'] img {
+  opacity: 0.48;
+}
+.switch17 {
+  font-size: 13px;
+  color: #abacb7;
+  min-width: 112px;
+  justify-content: end;
+}
+.opsGames17 [data-subscribed='true'] .switch17 {
+  color: #72de9e;
+}
+.opsPass17 footer {
+  justify-content: flex-end;
+}
+.opsPass17 footer small {
+  margin-right: auto;
+  color: #bababf;
+  font-size: 13px;
+  gap: 6px;
+}
+.opsPass17 footer .primary:disabled {
+  opacity: 0.5;
+}
+.subDisabled17 {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  text-align: center;
+  padding: 30px 0;
+}
+.pk-page > .subDisabled17 {
+  margin-top: 30px;
+  line-height: 1.65;
+  color: #b7b8bf;
+}
+.pk-page > .subDisabled17 b {
+  font-size: 17px;
+  color: #f5f5f7;
+}
+.subscription17 .pk-credential .pk-mark {
+  color: #ffe2a3;
+}
+.subscription17 .mk-facts {
+  padding-top: 4px;
+}
+.subscription17 .actions {
+  margin-top: 18px;
+}
+.subscription17 .mk-facts > div {
+  align-items: center;
+}
+.pk-page .subTotal17 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffd593;
+}
+.perk-heading11 .subCount17 {
+  margin-right: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: #bfbdba;
+}
+.perk-panel11 .subSummary17 {
+  color: #bcb9b1;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 0 8px 8px;
+  margin: 0;
+}
+.perk-panel11 .hint {
+  padding: 14px 8px;
+}
+@media (max-width: 650px) {
+  .opsGames17 {
+    padding: 0 14px;
+  }
+  .opsGames17 > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .opsGames17 select {
+    grid-area: 2/2/3/-1;
+    justify-self: start;
+  }
+  .opsGames17 small {
+    font-size: 12px;
+  }
+  .opsGames17 .switch17 {
+    grid-area: 1/3;
+    min-width: 0;
+  }
+  .switch17 > span {
+    display: none;
+  }
+  .opsPass17 header,
+  .opsPass17 footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .opsPass17 footer small {
+    width: 100%;
+  }
+  .opsPass17 h1 {
+    font-size: 22px;
+  }
+}
+
+.subscription17 .mk-facts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.subscription17 .mk-facts a svg {
+  flex-shrink: 0;
+}
+@media (max-width: 530px) {
+  .subscription17 .mk-facts > div {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .subscription17 .mk-facts > div > a {
+    font-size: 12px;
+  }
+  .opsPass17 {
+    padding-bottom: 110px;
+  }
+}

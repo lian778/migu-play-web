@@ -1,0 +1,245 @@
+/* Gift contents share one source with the confirmation sheet. Keep the poster
+   and action as two independent targets so a click on the art never redeems. */
+.homeRoute .tile10 .package19,
+.homeRoute .tile10 .arsenal19 {
+  height: var(--height19);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+}
+.homeRoute .tile10 .package19 .poster10,
+.homeRoute .tile10 .arsenal19 .poster10 {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.homeRoute .tile10 .package19 {
+  background: #1c1d21;
+}
+.homeRoute .package19 .giftArt19 img {
+  object-position: center 38%;
+}
+.homeRoute .package19 .giftArt19:after {
+  background: linear-gradient(0deg, #121215eb 0%, #14131966 36%, transparent 68%, #05050947);
+}
+.homeRoute .package19 .giftArt19 strong {
+  position: absolute;
+  inset: auto 14px 11px 16px;
+  font-size: clamp(16px, 5cqw, 20px);
+  line-height: 1.35;
+  font-weight: 610;
+  letter-spacing: -0.02em;
+  z-index: 1;
+  text-align: left;
+  color: #fff;
+  text-shadow: 0 1px 6px #0006;
+}
+.claimRow19 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  padding: 13px 15px 14px;
+  border-top: 1px solid #ffffff07;
+}
+.tile10 .inventory19,
+.reward10 .voucher10 .inventory19 {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.tile10 .inventory19 > span,
+.reward10 .voucher10 .inventory19 > span {
+  display: flex;
+  align-items: center;
+  color: #edecf0;
+  font-size: clamp(12px, 4cqw, 14px);
+  line-height: 1.45;
+  gap: 7px;
+}
+.reward10 .voucher10 .inventory19 > span {
+  color: inherit;
+  font-size: 14px;
+}
+.inventory19 svg {
+  flex: none;
+  color: #f6cc90;
+}
+.tile10 .inventory19 b,
+.reward10 .voucher10 .inventory19 b {
+  color: #ceccd0;
+  font-variant-numeric: tabular-nums;
+  font-size: inherit;
+  white-space: nowrap;
+  font-weight: 500;
+  border: 0;
+  padding: 0;
+}
+.package19 .redeem19 {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 20px;
+  min-width: 66px;
+  height: 32px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff0d5;
+  color: #352010;
+  transition: background 0.14s;
+}
+.package19 .redeem19:hover {
+  background: #fff;
+}
+.package19:not([data-stage='available']) .redeem19 {
+  background: #ffffff0e;
+  color: #f6dbae;
+  padding: 0 9px;
+  font-weight: 520;
+}
+.package19[data-stage='used'] .redeem19 {
+  color: #c3c4cc;
+}
+.package19:not([data-stage='available']) .redeem19:hover {
+  background: #ffffff1b;
+}
+.homeRoute .tile10 .arsenal19 {
+  background:
+    radial-gradient(ellipse 65% 48% at 56% 34%, var(--halo), transparent),
+    linear-gradient(180deg, var(--base), #14151c 85%);
+}
+.homeRoute .tile10 .arsenal19 .weapon19 {
+  background: linear-gradient(
+    125deg,
+    #ffffff09,
+    transparent 46%,
+    #ffffff14 46.3%,
+    #ffffff05 48%,
+    transparent 64%,
+    #ffffff05 65%,
+    #0001 66%
+  );
+}
+.homeRoute .arsenal19 .weapon19:after {
+  background: linear-gradient(0deg, #17161daf, transparent 46%, #04040d36);
+}
+.gun19 {
+  display: block;
+  position: absolute;
+  inset: 17% 8% 30%;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 9px 10px #07061282);
+  animation: flash19 0.25s ease-out;
+}
+.gun19 img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: rotate(-8deg);
+  transition: transform 0.22s;
+}
+@keyframes flash19 {
+  from {
+    opacity: 0;
+    transform: translate(3px, -3px) scale(0.94);
+  }
+}
+.weapon19:hover .gun19 img {
+  transform: rotate(-8deg) scale(1.04);
+}
+.description19 {
+  position: absolute;
+  z-index: 1;
+  inset: auto 16px 9px;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+}
+.description19 small {
+  color: #ebddea;
+  font-size: 11px;
+}
+.description19 b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  font-weight: 620;
+  font-size: clamp(16px, 5cqw, 20px);
+  letter-spacing: -0.015em;
+}
+.swatches19 {
+  display: flex;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #17161daf, transparent);
+  gap: 7px;
+}
+.swatches19 button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 4px;
+  height: clamp(34px, 11cqw, 45px);
+  border-radius: 9px;
+  background: #ffffff12;
+  border: 1px solid #ffffff0d;
+}
+.swatches19 button img {
+  display: block;
+  width: 96%;
+  height: 100%;
+  object-fit: contain;
+}
+.swatches19 button:hover {
+  background: #ffffff21;
+}
+.swatches19 button[aria-pressed='true'] {
+  border-color: #ffe4ae;
+  background: #ffe4ae14;
+}
+.use19 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px 12px;
+  font-size: 12px;
+  color: #ebd5ad;
+}
+.use19:hover {
+  color: #fff;
+}
+.homeRoute .tile10[data-feed='pass-delta'] .poster10 img {
+  height: 146%;
+  object-position: 50% 25%;
+}
+@container (max-width:285px) {
+  .claimRow19 {
+    padding: 12px;
+    gap: 5px;
+  }
+  .tile10 .inventory19 > span {
+    gap: 4px;
+  }
+  .package19 .redeem19 {
+    min-width: 56px;
+  }
+  .swatches19 {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gun19 {
+    animation: none;
+  }
+}
+.reward10 .preview10[data-preview='cs2'] img {
+  object-position: 82% center;
+}

@@ -1,0 +1,544 @@
+/* migu — desktop game menu */
+.brandrow .brand {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.brandrow .brand img {
+  width: 48px;
+  height: 39px;
+  object-fit: contain;
+  box-shadow: none;
+  border-radius: 0;
+}
+.brandrow .brand .migu-word {
+  width: 92px;
+  height: 32px;
+  margin-top: 4px;
+}
+aside .migu-market {
+  border-top: 1px solid #ffffff10;
+  margin-top: 14px;
+  padding-top: 1px;
+}
+.migu-market .navitem svg {
+  color: #93b8ff;
+}
+.migu-market .navitem:last-child svg {
+  color: #67d7ee;
+}
+.navitem[aria-label='网吧特权'] {
+  color: #fce0ac;
+}
+.v7-feature .theater .spotInfo .stat10 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(14px, 0.99vw, 18px);
+  font-weight: 480;
+  text-shadow: 0 1px 8px #000;
+}
+.stat10 i {
+  height: 3px;
+  width: 3px;
+  background: #fff;
+  border-radius: 9px;
+  opacity: 0.7;
+}
+.stat10 svg {
+  margin-left: -4px;
+  opacity: 0.75;
+}
+.stat10:hover {
+  color: #a6d9ff;
+}
+.tile10[data-feed='game-steam2358720'] .poster10 img {
+  object-position: 77% center;
+}
+.tile10[data-feed='game-steam1091500'] .poster10 img {
+  object-position: 70% center;
+}
+.tile10[data-feed='fps'] .poster10 img {
+  object-position: 80% center;
+}
+
+/* 一块主视觉。权益跟随所选游戏，菜单在页头。 */
+.homeRoute {
+  --vheight: clamp(224px, 28vh, 340px);
+  --vbar: clamp(58px, 7.3vh, 78px);
+}
+.homeRoute .go-discover10 {
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+  color: #c6c7d0;
+  white-space: nowrap;
+  margin-right: 10px;
+}
+.homeRoute .go-discover10:hover {
+  color: white;
+}
+.homeRoute .top .glass:not(:hover) {
+  background: #ffffff0e;
+  box-shadow: inset 0 0 0 1px #ffffff0c;
+}
+.homeRoute .top .v7-search {
+  border-radius: 13px;
+  font-size: 13px;
+}
+.homeRoute .v7-feature {
+  display: block;
+}
+.homeRoute .v7-feature .theater {
+  border-radius: clamp(16px, 1.5vw, 23px);
+  padding-inline: clamp(24px, 3vw, 54px);
+}
+.homeRoute .v7-feature .artwork:after {
+  background:
+    linear-gradient(90deg, #090b15ed 0%, #090c1696 23%, #0a0c151a 57%, transparent 90%),
+    linear-gradient(0deg, #06070d91, transparent 52%);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff10;
+}
+.homeRoute .v7-feature .artwork {
+  border-radius: inherit;
+}
+.homeRoute .v7-feature .focus-lol .artwork img {
+  object-position: 55% 42%;
+}
+.homeRoute .v7-feature .spotInfo {
+  margin: 0;
+}
+.homeRoute .v7-feature .spotInfo h1:not(.v7-long) {
+  font-size: clamp(36px, min(4vw, 5.3vh), 60px);
+  letter-spacing: -0.035em;
+  margin: 8px 0 7px;
+}
+.homeRoute .v7-feature .stat10 {
+  font-size: clamp(13px, 0.95vw, 17px);
+  font-weight: 450;
+  color: #f4f4f6;
+}
+.homeRoute .v7-feature .stat10:hover {
+  color: #badeff;
+}
+.homeRoute .v7-feature .spotActions {
+  margin-top: clamp(16px, 2.3vh, 26px);
+}
+.homeRoute .v7-feature .spotActions button:not(.sq) {
+  padding-inline: 18px;
+}
+.homeRoute .v7-feature .spotActions .glass,
+.homeRoute .v7-feature .spotActions .star {
+  box-shadow: inset 0 0 0 1px #ffffff1c;
+}
+.homeRoute .v7-switch {
+  bottom: 9px;
+  gap: 1px;
+}
+.homeRoute .v7-switch button {
+  min-width: 16px;
+}
+.homeRoute .v7-switch button[aria-current] {
+  width: 26px;
+}
+.homeRoute .v7-switch button[aria-current] i {
+  width: 18px;
+}
+.homeRoute .v7-switch button:not([aria-current]) i {
+  background: #ffffff73;
+}
+.homeRoute .v7-switch button:is(:hover, :focus-visible) i {
+  background: #fff;
+}
+.homeRoute .v7-switch button svg {
+  opacity: 0.7;
+}
+.homeRoute .v7-switch button:hover svg {
+  opacity: 1;
+}
+.homeRoute .v7-feature .mediaControls {
+  bottom: 14px;
+  right: 16px;
+  gap: 7px;
+}
+
+/* 两排快捷方式 */
+.homeRoute .q9:not(.q-compact) {
+  margin-block: clamp(13px, 1.9vh, 24px) clamp(16px, 2.2vh, 28px);
+  --rowspace: clamp(11px, 1.65vh, 20px);
+}
+.homeRoute .q9 .filter9 {
+  display: flex;
+  gap: 10px;
+  margin-bottom: clamp(8px, 1.15vh, 14px);
+}
+.homeRoute .q9 .genres {
+  gap: 3px;
+}
+.homeRoute .q9 .genres button,
+.homeRoute .more9 {
+  font-weight: 450;
+  color: #ababb4;
+  padding-block: 4px;
+}
+.homeRoute .q9 .genres button:hover,
+.homeRoute .more9:hover {
+  color: white;
+}
+.homeRoute .q9 .genres button[aria-pressed='true'],
+.homeRoute .more9.chosen,
+.homeRoute .feed10 header button[aria-pressed='true'] {
+  color: #f7f7fb;
+  background: #ffffff1c;
+  font-weight: 560;
+}
+.homeRoute .q9 .q-pagination {
+  gap: 3px;
+}
+.homeRoute .q9 .q-pagination button {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  color: #b5b5be;
+}
+.homeRoute .q9 .q-pagination button:hover {
+  background: #ffffff16;
+  color: white;
+}
+.homeRoute .q9 .q-pagination span {
+  font-size: 12px;
+  font-weight: 520;
+  color: #e4e4e8;
+}
+.homeRoute .q9 .q-pagination em {
+  color: #94949d;
+  font-weight: 420;
+}
+.homeRoute .q9 .q-pagination svg {
+  width: 15px;
+  height: 15px;
+}
+.homeRoute .q9 .q-status {
+  width: 17px;
+  height: 17px;
+}
+.homeRoute .q9 .q-status svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* 工具和应用 */
+.homeRoute .d9 {
+  background: #ffffff0b;
+  border-color: #ffffff0c;
+  border-radius: 16px;
+  margin: 0;
+}
+.homeRoute .d9-more {
+  gap: 1px;
+  padding: 0 3px 0 6px;
+  color: #b6b6bf;
+  font-size: 12px;
+}
+.homeRoute .d9-more:hover {
+  color: white;
+}
+.homeRoute .d9-more svg {
+  width: 14px;
+}
+.homeRoute .d9-group strong {
+  font-size: 13px;
+  color: #ecedf1;
+}
+.homeRoute .d9-links {
+  justify-content: safe space-evenly;
+}
+@container (width >= 1040px) and (width < 1180px) {
+  .homeRoute .d9-group {
+    gap: 4px;
+    padding: 0 9px;
+  }
+  .homeRoute .d9-link {
+    font-size: 12px;
+    padding: 0 4px;
+    gap: 5px;
+  }
+}
+@container (width < 885px) {
+  .homeRoute .d9-group {
+    grid-column: 1 / -1;
+    padding: 0 14px;
+  }
+  .homeRoute .d9-group + .d9-group {
+    border-left: none;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid #ffffff0e;
+  }
+}
+@container (width >= 562px) and (width < 885px) {
+  .homeRoute .d9-group .d9-links:not(.d9-dense) .d9-link {
+    flex-direction: row;
+    gap: 7px;
+    min-height: 36px;
+    flex: 1;
+    font-size: 13px;
+  }
+  .homeRoute .d9-mark {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* 发现 */
+.homeRoute .feed10 {
+  margin-top: clamp(14px, 2vh, 26px);
+}
+.homeRoute .feed10 header {
+  margin-bottom: 12px;
+}
+.homeRoute .feed10 .back10 {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: #bcbcc5;
+  background: #ffffff0d;
+  padding: 0;
+}
+.homeRoute .feed10 .back10:hover {
+  background: #ffffff22;
+  color: white;
+}
+.homeRoute .main-tile10 {
+  background: #1b1b1e;
+  border-radius: 18px;
+}
+.homeRoute .poster10 .type10,
+.homeRoute .tile10 .dismiss10 {
+  top: 12px;
+  height: 26px;
+  border-radius: 100px;
+  color: #fcfcfd;
+  font-weight: 500;
+  background: rgba(18, 19, 24, 0.53);
+  box-shadow:
+    inset 0 0 0 1px #ffffff21,
+    0 1px 6px #0002;
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+}
+.homeRoute .poster10 .type10 {
+  left: 12px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  gap: 5px;
+}
+.homeRoute .type10 svg {
+  width: 13px;
+  height: 13px;
+  color: var(--tone);
+  stroke-width: 1.8;
+}
+.homeRoute .tile10 .dismiss10 {
+  right: 12px;
+  width: 26px;
+  padding: 0;
+}
+.homeRoute .tile10 .dismiss10:hover {
+  background: #121214cc;
+}
+.homeRoute .poster10 .ad10 {
+  background: #11121766;
+  border-color: #ffffff33;
+  color: #fffffff0;
+  font-weight: 450;
+}
+.homeRoute .by10 b {
+  font-size: 12.5px;
+  padding: 6px 8px 6px 12px;
+  font-weight: 530;
+  transition: background 0.18s;
+}
+.homeRoute .main-tile10:hover .by10 b {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+}
+
+@media (max-width: 1350px) {
+  .brandrow .brand img {
+    width: 38px;
+  }
+  .brandrow .brand .migu-word {
+    width: 75px;
+  }
+}
+@media (min-width: 946px) and (max-height: 820px) {
+  aside .migu-market {
+    margin-top: 6px;
+  }
+  aside .migu-market .navhead {
+    margin-top: 6px;
+  }
+  aside .navitem {
+    min-height: 35px;
+  }
+  .homeRoute {
+    --vheight: clamp(188px, 27.5vh, 222px);
+    --vbar: 54px;
+  }
+  .homeRoute .v7-feature .spotInfo h1:not(.v7-long) {
+    margin-block: 5px;
+    font-size: 34px;
+  }
+  .homeRoute .v7-feature .spotActions {
+    margin-top: 14px;
+  }
+  .homeRoute .q9:not(.q-compact) {
+    margin-block: 10px 15px;
+    --rowspace: 10px;
+  }
+}
+@media (max-width: 945px) {
+  .homeRoute {
+    --vheight: clamp(218px, 26vh, 265px);
+    --vbar: 62px;
+  }
+  .homeRoute .go-discover10 {
+    display: none;
+  }
+  .homeRoute .feed10 header {
+    z-index: 2;
+  }
+  .homeRoute .mobile {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    transform: none;
+    border: 0;
+    border-top: 1px solid #ffffff14;
+    border-radius: 0;
+    padding: 4px max(8px, 2vw) calc(4px + env(safe-area-inset-bottom));
+    background: #17171af2;
+    box-shadow: none;
+  }
+  .homeRoute .mobile button {
+    color: #b3b3bd;
+  }
+  .homeRoute .mobile button.green {
+    background: transparent;
+    color: var(--lime);
+  }
+  .homeRoute .mobile button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .homeRoute .v7-feature .spotActions {
+    margin-top: 16px;
+  }
+  .homeRoute .q9 .genres {
+    gap: 0;
+  }
+  .homeRoute .q9 .q-grid {
+    --glyph: clamp(51px, 7vw, 61px);
+  }
+  .homeRoute .d9 {
+    padding-block: 4px;
+  }
+  .homeRoute .feed10 .back10 {
+    margin-left: auto;
+  }
+}
+@media (min-width: 581px) and (max-width: 945px) {
+  .homeRoute .mobile button {
+    gap: 7px;
+    flex-direction: row;
+    font-size: 13px;
+    height: 41px;
+    padding: 0;
+  }
+}
+@media (max-width: 747px) {
+  .homeRoute .q9 .filter9 {
+    gap: 4px;
+  }
+  .homeRoute .q9 .q-pagination {
+    gap: 0;
+  }
+  .homeRoute .d9 {
+    padding-block: 7px;
+  }
+  .homeRoute .feed10 header {
+    gap: 6px;
+  }
+}
+@media (max-width: 580px) {
+  .homeRoute {
+    --vbar: 58px;
+    --vheight: 210px;
+  }
+  .homeRoute .v7-feature .theater {
+    padding-inline: 17px;
+  }
+  .homeRoute .v7-feature .spotInfo {
+    margin-top: -20px;
+  }
+  .homeRoute .v7-feature .spotInfo h1:not(.v7-long) {
+    font-size: 29px;
+    margin-block: 6px;
+  }
+  .homeRoute .v7-feature .spotActions button:not(.sq) {
+    padding-inline: 13px;
+  }
+  .homeRoute .v7-switch {
+    bottom: 5px;
+  }
+  .homeRoute .v7-feature .mediaControls {
+    right: 12px;
+    bottom: 8px;
+  }
+  .homeRoute .v7-feature .mediaControls .sq {
+    width: 27px;
+    height: 27px;
+  }
+  .homeRoute .top .v7-search {
+    font-size: 12px;
+  }
+  .homeRoute .q9 .q-tap {
+    gap: 6px;
+  }
+  .homeRoute .d9 {
+    padding-block: 5px;
+  }
+  .homeRoute .d9-group strong {
+    font-size: 12px;
+  }
+  .homeRoute .feed10 header .filters10 {
+    justify-content: space-between;
+    overflow: visible;
+    gap: 0;
+  }
+  .homeRoute .feed10 header .filters10 button {
+    padding-inline: clamp(6px, calc(6vw - 12px), 16px);
+    font-size: 12px;
+    flex: none;
+  }
+  .homeRoute .filters10 .wallet11 {
+    position: absolute;
+    top: 6px;
+    right: 37px;
+  }
+  .homeRoute .feed10 header small {
+    margin-left: 4px;
+    font-size: 11px;
+  }
+  .homeRoute .feed10 header:has(.restore10) small {
+    display: none;
+  }
+  .homeRoute .feed10 header .restore10 {
+    font-size: 11px;
+    gap: 3px;
+    margin-left: 6px;
+  }
+}

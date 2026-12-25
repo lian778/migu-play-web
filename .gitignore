@@ -1,0 +1,31 @@
+# Build and dependency directories
+node_modules
+dist/
+.vite/
+coverage/
+__pycache__/
+*.pyc
+# Seat identity, billing state, staff access and local configuration
+.data/
+店员入口.html
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+.npmrc
+# Browser test artifacts, local captures and archives
+output/
+playwright-report/
+test-results/
+.playwright-cli/
+captures/
+*.log
+*.tmp
+*.etl
+*.zip
+*.mp4
+*.webm
+.DS_Store
+Thumbs.db

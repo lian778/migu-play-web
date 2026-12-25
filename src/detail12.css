@@ -1,0 +1,957 @@
+/* Game pages share one full-width hero. The two columns read in the same order on narrow screens. */
+.gameDetails .theater.detail {
+  min-height: clamp(244px, 28dvh, 336px);
+  margin-bottom: 18px;
+}
+.gameDetails .detail .spotInfo {
+  margin-block: 64px 18px;
+}
+.gameDetails .detail .spotInfo h1 {
+  letter-spacing: -0.035em;
+  margin-block: 5px 10px;
+}
+.gameDetails .detail .english {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+.gameDetails .detail .spotActions {
+  margin-top: 19px;
+}
+.gameDetails .detail .mediaControls {
+  bottom: 23px;
+}
+.gameDetails #metrics8 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+.hub12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px clamp(24px, 3cqw, 52px);
+  align-items: start;
+  margin-top: 8px;
+}
+.hub12 > section {
+  min-width: 0;
+  scroll-margin-block-start: 22px;
+}
+.hub12 > section:nth-child(n + 3) {
+  border-top: 1px solid #ffffff1a;
+  padding-top: 24px;
+}
+.hub12 a,
+.guide12 a,
+.articles12 a,
+.bring12 a,
+.zoom12 a {
+  text-decoration: none;
+  color: inherit;
+}
+.head12,
+.head12 > div,
+.head12 :is(a, button),
+.machine12,
+.device12,
+.seatLine12,
+.seatLine12 > button,
+.refLine12,
+.compareHint12,
+.compareHint12 a,
+.links12,
+.links12 :is(a, button),
+.spot12 > span,
+.article12,
+.article12 b,
+.client12 > div,
+.local12 > div:first-child,
+.local12 > div:first-child button,
+.basics12 h3,
+.source12,
+.guide12 a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.head12,
+.compareHint12,
+.spot12 > span,
+.local12 > div:first-child {
+  justify-content: space-between;
+}
+.head12 {
+  margin: 0 0 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.head12 h2 {
+  font-size: clamp(20px, 2.15cqw, 25px);
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+.head12 :is(a, button),
+.head12 > div,
+.seatLine12 > button,
+.source12,
+.guide12 a,
+.bring12 a,
+.local12 > button {
+  color: #82bfff;
+  font-size: 13px;
+  gap: 3px;
+  min-height: 27px;
+}
+.head12 > div {
+  gap: 14px;
+}
+.head12 :is(a, button):hover,
+.seatLine12 > button:hover,
+.compareHint12 a:hover,
+.hub12 .source12:hover,
+.guide12 a:hover,
+.bring12 a:hover,
+.local12 > button:hover {
+  color: #c2deff;
+}
+.machine12 {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 10px;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+.device12 {
+  min-width: 0;
+  max-width: 100%;
+  color: #e8e8ec;
+  gap: 6px;
+}
+.device12 svg {
+  color: #adaeb6;
+  flex-shrink: 0;
+}
+.device12 .config12 {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: left;
+}
+.device12 button {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 26px;
+}
+.seatLine12 {
+  gap: 12px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.seatLine12 > span {
+  color: #adaeb6;
+  font-size: 12px;
+}
+.refLine12 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  gap: 9px;
+  color: #bcbcc4;
+}
+.refLine12 b {
+  font-size: 14px;
+  font-weight: 550;
+  color: #f2f2f6;
+}
+.refLine12 span:last-child {
+  margin-left: auto;
+  font-size: 12px;
+}
+.split12,
+.realShot12 > button,
+.spot12 > div,
+.fallback12 img {
+  background: #212226;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16/9;
+  width: 100%;
+  display: block;
+}
+.split12 > img,
+.realShot12 > button img,
+.spot12 > div img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.split12 input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  opacity: 0;
+  margin: 0;
+  touch-action: pan-y;
+}
+.split12:has(input:focus-visible) {
+  outline: 2px solid #66b0ff;
+  outline-offset: 3px;
+}
+.divider12 {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: white;
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px #0006;
+}
+.divider12 i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fffe;
+  color: #16171c;
+  box-shadow: 0 2px 8px #0005;
+}
+.edge12,
+.big12,
+.realShot12 > button svg {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: #0a0b10aa;
+  color: white;
+  backdrop-filter: blur(16px);
+  border-radius: 30px;
+  border: 1px solid #fff3;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.edge12 {
+  bottom: 11px;
+  padding: 6px 11px;
+  gap: 7px;
+  font-weight: 550;
+}
+.edge12 span {
+  font-weight: 500;
+}
+.edge0 {
+  left: 11px;
+}
+.edge1 {
+  right: 11px;
+}
+.edge12[aria-pressed='true'],
+.edge12:hover,
+.big12:hover {
+  border-color: #fffe;
+}
+.big12,
+.realShot12 > button svg {
+  top: 10px;
+  right: 10px;
+  padding: 7px;
+}
+.realShot12 > button svg {
+  box-sizing: content-box;
+}
+.grade12,
+.segment12,
+.seatLine12 > div,
+.runFilter12 {
+  display: flex;
+  gap: 3px;
+  border-radius: 12px;
+  padding: 3px;
+  background: #ffffff0e;
+}
+.grade12 {
+  margin: 12px 0 9px;
+}
+.grade12 button {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 1px;
+  border-radius: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.grade12 button small {
+  font-size: 12px;
+  color: #aeaeb8;
+}
+.grade12 button b {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+  font-weight: 570;
+}
+.grade12 button[aria-pressed='true'],
+.grade12 button:hover {
+  background: #ffffff12;
+}
+.grade12 .target12[aria-pressed='true'],
+.segment12 button[aria-pressed='true'],
+.runFilter12 button[aria-pressed='true'],
+.seatLine12 > div button[aria-pressed='true'] {
+  background: #44454b;
+  box-shadow: 0 1px 4px #0004;
+  color: #fff;
+}
+.grade12 button[aria-pressed='true'] small {
+  color: white;
+}
+.compareHint12,
+.realShot12 small,
+.realShot12 > div,
+.device12 button:hover {
+  color: #a6a7b0;
+  font-size: 12px;
+}
+.compareHint12 {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.compareHint12 a {
+  gap: 2px;
+}
+.realShot12 > div {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 6px;
+  overflow: auto;
+}
+.realShot12 > div button {
+  width: 22%;
+  flex: none;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+.realShot12 > div button[aria-pressed='true'] {
+  border-color: white;
+}
+.realShot12 > div img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.spot12 {
+  display: block;
+  padding-bottom: 13px;
+}
+.spot12 > div {
+  aspect-ratio: 792/447;
+}
+.spot12 > div img,
+.article12 img {
+  transition: transform 0.25s ease;
+}
+.spot12:hover img {
+  transform: scale(1.022);
+}
+.honor12 > div {
+  background: radial-gradient(ellipse at 50% 100%, #704434, #1d1820);
+}
+.honor12 > div img {
+  object-fit: contain;
+}
+.spot12 > span {
+  margin: 11px 0 5px;
+}
+.spot12 b,
+.article12 b {
+  font-size: 16px;
+  font-weight: 590;
+  line-height: 1.4;
+}
+.spot12 small,
+.article12 small {
+  display: block;
+  font-size: 13px;
+  color: #aeaeb7;
+  line-height: 1.52;
+}
+.spot12 svg,
+.article12 > svg {
+  color: #a4a4ac;
+  flex-shrink: 0;
+}
+.article12 {
+  gap: 14px;
+  width: 100%;
+  border-top: 1px solid #ffffff14;
+  padding-block: 13px;
+  text-align: left;
+}
+.article12 > span {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.article12 img {
+  width: 23%;
+  aspect-ratio: 1.76;
+  object-fit: cover;
+  display: block;
+  border-radius: 9px;
+}
+.article12 b {
+  font-size: 15px;
+}
+.article12 b svg {
+  flex: none;
+}
+.passRow12 b {
+  color: #ffda94;
+}
+.article12:last-child {
+  padding-bottom: 0;
+}
+.article12:hover b,
+.spot12:hover b,
+.article12:hover > svg,
+.spot12:hover svg {
+  color: #9dcbff;
+}
+#tips12 .article12:nth-child(2),
+#ranks12 .article12:nth-child(2) {
+  border-top: none;
+  padding-top: 2px;
+}
+#tips12 .article12 b {
+  font-size: 16px;
+}
+#tips12 .article12 img {
+  width: 26%;
+}
+.hub12 h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 570;
+}
+.hub12 :is(.client12, .local12, .basics12, .fallback12) p,
+#ranks12 > p,
+.articles12 .inside > p,
+.bring12 p,
+.runs12 p,
+.guide12 li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #b5b6c0;
+  margin: 10px 0;
+}
+.client12 > div {
+  gap: 10px;
+}
+.client12 > div svg {
+  color: #ffda94;
+  flex: none;
+}
+.client12 strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 520;
+  margin-top: 18px;
+}
+.hub12 .source12 {
+  color: #9697a2;
+  font-size: 12px;
+  width: fit-content;
+  margin-top: 12px;
+}
+.segment12,
+.runFilter12,
+.seatLine12 > div {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+.segment12 {
+  margin: 14px 0;
+}
+.segment12 button,
+.seatLine12 > div button,
+.runFilter12 button {
+  font-size: 13px;
+  color: #c7c7d0;
+  border-radius: 8px;
+  padding: 6px 11px;
+}
+.segment12 button:hover,
+.seatLine12 > div button:hover,
+.runFilter12 button:hover {
+  color: white;
+}
+.boardList12 {
+  font-variant-numeric: tabular-nums;
+}
+.boardList12 > div {
+  display: flex;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid #ffffff12;
+  align-items: center;
+  font-size: 14px;
+}
+.boardList12 span,
+.boardList12 small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.boardList12 small {
+  margin-left: auto;
+  font-size: 13px;
+  color: #aaaab3;
+}
+.boardList12 b {
+  min-width: 24px;
+  text-align: center;
+  color: #aaaab3;
+}
+.boardList12 > div:nth-child(-n + 3) b {
+  color: #ffda94;
+}
+.links12 {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+.links12 :is(a, button),
+.local12 > div:first-child button {
+  background: #ffffff12;
+  color: #a7cfff;
+  border-radius: 22px;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+.links12 :is(a, button):hover,
+.local12 > div:first-child button:hover {
+  background: #ffffff20;
+  color: white;
+}
+.runs12 {
+  margin-top: 15px;
+}
+.frames12,
+.gameDetails #metrics8 .frames12 {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 0.7fr;
+  gap: 5px;
+  padding: 12px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #ffffff17;
+}
+.frames12 b {
+  color: #efeff5;
+}
+.runs12 details > div {
+  font-size: 12px;
+  line-height: 1.75;
+  color: #b2b3bd;
+  padding: 8px 0;
+}
+.runs12 details button {
+  color: #ffadad;
+  margin-left: 10px;
+}
+.modal.zoom12 {
+  width: min(1200px, 94vw, calc(158dvh - 350px));
+}
+.modal:is(.articles12, .more12, .bring12, .guide12) {
+  width: min(94vw, 610px);
+}
+.guide12 .inside > img {
+  width: 100%;
+  aspect-ratio: 2.45;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.guide12 ol {
+  padding-left: 1.4em;
+}
+.guide12 li {
+  color: #e1e2e6;
+  padding-left: 4px;
+  font-size: 15px;
+}
+.guide12 a,
+.bring12 a {
+  color: #8ec3ff;
+}
+.bring12 h3 {
+  font-size: 17px;
+  margin: 22px 0 6px;
+}
+.choose12 {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px dashed #ffffff54;
+  color: #9bc9ff;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.choose12 input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+.choose12:focus-within {
+  outline: 2px solid #66b0ff;
+}
+.bring12 [role='alert'] {
+  color: #ffb9aa;
+}
+.inputs12 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+.inputs12 label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 130px;
+  font-size: 13px;
+  color: #bebfc5;
+}
+.inputs12 :is(input, select) {
+  min-width: 0;
+  padding: 9px;
+  width: 100%;
+  background: #ffffff12;
+  color: white;
+  border-radius: 9px;
+  border: 1px solid #ffffff19;
+  font-size: 14px;
+}
+.checkbox12 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.more12 .inDetails {
+  display: block;
+  padding: 0;
+  margin: 12px 0;
+}
+.more12 .inDetails .service {
+  width: 100%;
+}
+.more12 .pk-detail {
+  margin: 13px 0;
+}
+@container game-page (min-width:1250px) {
+  .hub12 {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .gameDetails .detail .spotInfo {
+    margin-bottom: 27px;
+  }
+  .article12 {
+    padding-block: 16px;
+    gap: 18px;
+  }
+  .article12 b {
+    font-size: 17px;
+  }
+  .article12 small,
+  .spot12 small,
+  .refLine12,
+  .refLine12 span:last-child,
+  .device12,
+  .seatLine12 > span,
+  .compareHint12 {
+    font-size: 14px;
+  }
+  .spot12 b {
+    font-size: 19px;
+  }
+  .spot12 > span {
+    margin-top: 15px;
+  }
+  .spot12 {
+    padding-bottom: 16px;
+  }
+}
+@container game-page (max-width:960px) {
+  .detailRoute .gameDetails .dock8 > div button {
+    padding-inline: 5px;
+  }
+  .machine12 {
+    gap: 1px 10px;
+  }
+  .seatLine12 {
+    justify-content: space-between;
+    flex: 1 1 100%;
+  }
+  .article12 {
+    gap: 10px;
+  }
+  .article12 b,
+  #tips12 .article12 b {
+    font-size: 14px;
+  }
+  .article12 small,
+  .spot12 small {
+    font-size: 12px;
+  }
+  .refLine12 {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .head12 > div {
+    gap: 8px;
+  }
+  .head12 :is(a, button) {
+    font-size: 12px;
+  }
+}
+@container game-page (max-width:665px) {
+  .hub12 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .hub12 > section + section {
+    border-top: 1px solid #ffffff1a;
+    padding-top: 19px;
+  }
+  .machine12 {
+    margin-bottom: 9px;
+  }
+  .spot12 b,
+  .article12 b,
+  #tips12 .article12 b {
+    font-size: 15px;
+  }
+  .head12 {
+    margin-bottom: 10px;
+  }
+  .gameDetails .theater.detail {
+    min-height: 230px;
+    margin-bottom: 12px;
+  }
+  .gameDetails .detail .spotInfo {
+    margin-top: 64px;
+    margin-bottom: 17px;
+  }
+  .gameDetails .detail .spotInfo p {
+    font-size: 12px;
+  }
+  .refLine12 span:last-child {
+    font-size: 11px;
+  }
+  .edge12 {
+    bottom: 8px;
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .edge0 {
+    left: 8px;
+  }
+  .edge1 {
+    right: 8px;
+  }
+  .grade12 button b {
+    font-size: 17px;
+  }
+  .compareHint12,
+  .edge12 {
+    font-size: 11px;
+  }
+  .gameDetails .dock8 > div button {
+    font-size: 11px;
+  }
+  .segment12 button,
+  .runFilter12 button,
+  .seatLine12 > div button {
+    padding: 5px 8px;
+  }
+  .article12 > svg {
+    width: 14px;
+  }
+  .head12 h2 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 540px) {
+  .articles12 .article12 img {
+    display: none;
+  }
+  .modal:is(.zoom12, .articles12, .guide12, .bring12, .more12) .inside {
+    padding: 16px;
+  }
+  .zoom12 .compareHint12 {
+    font-size: 11px;
+  }
+  .zoom12 .edge12 {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot12 > div img,
+  .article12 img {
+    transition: none;
+  }
+}
+.result12 > small {
+  display: block;
+  color: #a7a8b2;
+  margin: 5px 0 10px;
+}
+.result12 .boardList12 svg {
+  color: #ffda94;
+  margin-left: auto;
+}
+.rankNote12 {
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: #ababba;
+  margin: 14px 0 0;
+}
+@container game-page (min-width:931px) and (max-width:1130px) {
+  .detailRoute .gameDetails .dock8 > div button {
+    padding-inline: 5px;
+  }
+  .detailRoute .gameDetails .dock8 {
+    gap: 9px;
+  }
+}
+@media (min-width: 1500px) and (max-height: 1100px) {
+  .gameDetails .theater.detail {
+    min-height: clamp(238px, 24dvh, 270px);
+    margin-bottom: 12px;
+  }
+  .gameDetails .detail .spotInfo {
+    margin-block: 62px 17px;
+  }
+  .gameDetails .detail .spotInfo h1 {
+    font-size: 46px;
+  }
+  .gameDetails .detail .mediaControls {
+    bottom: 20px;
+  }
+}
+/* On laptop displays keep the entire preset selector above the launch bar. */
+@media (min-width: 980px) and (max-height: 960px) and (min-aspect-ratio: 29/20) {
+  .gameDetails .theater.detail {
+    min-height: clamp(202px, 26.8dvh, 245px);
+    margin-bottom: 12px;
+  }
+  .gameDetails .detail .spotInfo {
+    margin-block: 54px 14px;
+  }
+  .gameDetails .detail .spotInfo h1 {
+    font-size: clamp(33px, 4.6dvh, 43px);
+    margin: 3px 0 6px;
+  }
+  .gameDetails .detail .spotInfo p {
+    font-size: 13px;
+  }
+  .gameDetails .detail .spotActions {
+    margin-top: 13px;
+  }
+  .gameDetails .detail .mediaControls {
+    bottom: 19px;
+  }
+  .hub12 .head12 {
+    margin-bottom: 8px;
+  }
+  .machine12 {
+    margin-bottom: 6px;
+  }
+  .bench12 > .split12,
+  .realShot12 > button {
+    max-height: max(192px, calc(73dvh - 294px));
+  }
+  .bench12 > .grade12 {
+    margin-block: 9px 6px;
+  }
+  .bench12 > .grade12 button {
+    padding: 3px 1px;
+  }
+  .spot12 > div {
+    max-height: max(140px, calc(73dvh - 340px));
+  }
+  .spot12 > div img {
+    object-position: 50% 84%;
+  }
+  .spot12 > span {
+    margin-block: 8px 2px;
+  }
+  .spot12 {
+    padding-bottom: 8px;
+  }
+  #events12 .article12 {
+    padding-block: 9px;
+  }
+  #events12 .article12 img {
+    width: clamp(80px, 9cqw, 101px);
+  }
+  .hub12 .spot12 small,
+  .hub12 .article12 small {
+    font-size: 12px;
+  }
+}
+
+.device12 button:hover {
+  font-size: inherit;
+  color: white;
+}
+.refLine12 time {
+  font-variant-numeric: tabular-nums;
+  padding-left: 3px;
+}
+@container game-page (max-width:410px) {
+  .refLine12 {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+  .refLine12 b {
+    font-size: 12px;
+  }
+  .refLine12 time {
+    font-size: 11px;
+    padding-left: 1px;
+  }
+}

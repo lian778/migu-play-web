@@ -1,0 +1,528 @@
+/* 首页仅露出平台与一个工具入口 */
+.home .desk15 {
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: #ffffff06;
+  border-color: #ffffff0d;
+  position: relative;
+}
+.home .desk15 .desk15-group {
+  grid-column: 1;
+  min-width: 0;
+}
+.tools16 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 7px;
+  padding: 0 18px;
+  height: 30px;
+  border-left: 1px solid #ffffff16;
+  font-size: 13px;
+  color: #c7cad1;
+  white-space: nowrap;
+}
+.tools16:hover,
+.extras16 button:hover,
+.standing16 button:hover,
+.featured16:hover {
+  background: #ffffff0d;
+  color: white;
+}
+.tools16 svg:last-child,
+.extras16 button svg:last-child,
+.standing16 button svg:last-child {
+  opacity: 0.5;
+}
+@container (width < 880px) {
+  .tools16 {
+    font-size: 12px;
+    gap: 4px;
+    padding: 0 10px;
+  }
+  .home .desk15 .desk15-group .d9-links .d9-link {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+@container (width < 580px) {
+  .home .desk15 .desk15-group {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 7px;
+  }
+  .home .desk15-group .d9-links {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: safe space-between;
+    overflow-x: auto;
+  }
+  .home .desk15 .desk15-group .d9-more {
+    grid-area: 1/2;
+    justify-self: start;
+    min-height: 30px;
+  }
+  .tools16 {
+    position: absolute;
+    right: 2px;
+    top: 6px;
+    border: 0;
+  }
+}
+.modal.toolsModal16,
+.modal.plan16 {
+  width: min(474px, 94vw);
+}
+.extras16 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.extras16 button,
+.planGame16,
+.step16,
+.notice16,
+.shortcut16,
+.memo16 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.extras16 button {
+  padding: 15px 13px;
+  border-radius: 13px;
+  background: #ffffff08;
+  font-size: 14px;
+}
+.extras16 svg:first-child,
+.shortcut16 > svg,
+.step16 > svg {
+  color: var(--accent, #77bdff);
+}
+.extras16 svg:last-child,
+.standing16 h3 small {
+  margin-left: auto;
+}
+.planGame16 {
+  margin: 0 0 20px;
+}
+.plan16 b,
+.shortcut16 b {
+  font-size: 15px;
+}
+.steps16 {
+  display: flex;
+  flex-direction: column;
+}
+.step16 {
+  border-top: 1px solid #ffffff10;
+  padding: 16px 0;
+}
+.step16 > span,
+.shortcut16 > div {
+  flex: 1;
+  min-width: 0;
+}
+.step16 > svg,
+.step16 button,
+.shortcut16 button,
+.shortcut16 > svg {
+  flex-shrink: 0;
+}
+.step16 small,
+.planGame16 small,
+.shortcut16 small,
+.wallet16 small,
+.neighbors16 small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #aaacb6;
+  margin-top: 4px;
+}
+.notice16 {
+  color: #94dcc5;
+  font-size: 13px;
+  margin-bottom: 12px;
+  gap: 6px;
+}
+.trial13.primary16 {
+  background: #edeff4;
+  color: #16191d;
+  border-radius: 30px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.shortcut16,
+.panel16,
+.moreServices16 {
+  border: 1px solid #ffffff0c;
+  background: #ffffff08;
+  padding: 20px 23px;
+  border-radius: 18px;
+  margin-top: 16px;
+}
+.pref16 .panel16 summary,
+.moreServices16 summary {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 550;
+}
+.panel16[open] summary,
+.panel16 h3 {
+  margin: 0 0 18px;
+}
+.memo16 select {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #ffffff0c;
+  max-width: 65%;
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  color: white;
+}
+.panel16 .hint {
+  margin-bottom: 0;
+}
+.identity16 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(340px, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.profile16,
+.standing16 {
+  border-radius: 21px;
+  box-shadow: inset 0 0 0 1px #ffffff0d;
+  position: relative;
+  overflow: hidden;
+}
+.profile16 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px;
+  background:
+    linear-gradient(90deg, #171a24 1%, #161b2bc7 39%, #10142130 95%),
+    linear-gradient(0deg, #141620e0 0%, transparent 75%),
+    url('/art/val-night.jpg') center/cover;
+}
+.name16,
+.worth16 span,
+.worth16 strong,
+.totals16,
+.featured16,
+.standing16 h3,
+.standing16 button,
+.myRank16,
+.boardSwitch16,
+.wallet16 h4,
+.wallet16 section > div,
+.neighbors16 section > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.name16 h3,
+.standing16 h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.name16 span,
+.worth16 span,
+.totals16,
+.wallet16 section > div,
+.neighbors16 section > div {
+  font-size: 13px;
+  color: #d1d5e2;
+}
+.name16 span {
+  font-size: 12px;
+}
+.worth16 {
+  text-align: left;
+}
+.worth16 span {
+  color: #f0dcb9;
+  gap: 5px;
+}
+.worth16 strong,
+.money16,
+.myRank16 strong {
+  font-size: clamp(30px, 3.4vw, 44px);
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+  font-weight: 650;
+  color: #ffedc9;
+}
+.worth16 strong svg {
+  opacity: 0.6;
+  transition: transform 0.2s;
+}
+.worth16:hover strong svg {
+  transform: translateX(4px);
+}
+.totals16 {
+  gap: 16px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.totals16 b {
+  font-size: 15px;
+  color: white;
+  font-weight: 600;
+}
+.featured16 {
+  position: absolute;
+  top: 25px;
+  right: 20px;
+  padding: 5px 9px;
+  border-radius: 32px;
+  background: #13131a99;
+  gap: 6px;
+  font-size: 12px;
+  backdrop-filter: blur(14px);
+}
+.featured16 .rc-medal {
+  width: 24px;
+  height: 24px;
+}
+.featured16 .rc-medal > span {
+  width: 18px;
+  height: 18px;
+}
+.featured16 .rc-medal svg {
+  width: 13px;
+  height: 13px;
+}
+.standing16 {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  background: #191a1e;
+  padding: 22px 18px 11px;
+}
+.standing16 h3 {
+  font-size: 16px;
+  padding: 0 6px 10px;
+}
+.standing16 small {
+  font-weight: 400;
+  color: #abaeb9;
+}
+.standing16 button {
+  min-height: 76px;
+  text-align: left;
+  border-radius: 12px;
+  padding: 12px 8px;
+  gap: 9px;
+}
+.standing16 button + button {
+  box-shadow: 0 -1px #ffffff0e;
+}
+.standing16 button svg:first-child {
+  color: #ffd798;
+  margin-right: 4px;
+}
+.standing16 button:last-child svg:first-child {
+  color: #82bbff;
+}
+.standing16 button span {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 550;
+}
+.standing16 button span small {
+  display: block;
+  margin-top: 4px;
+}
+.standing16 button strong {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.standing16 button > small {
+  min-width: 42px;
+}
+.wallet16 h4,
+.wallet16 section > div,
+.neighbors16 section > div,
+.myRank16,
+.boardSwitch16 {
+  justify-content: space-between;
+}
+.wallet16 h4 {
+  margin: 18px 0 6px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff15;
+}
+.wallet16 section > div,
+.neighbors16 section > div {
+  padding: 6px 0;
+}
+.wallet16 section span,
+.neighbors16 section b {
+  flex: 1;
+}
+.wallet16 section b,
+.neighbors16 section time {
+  color: #f1f1f4;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.wallet16 .desc,
+.neighbors16 .desc {
+  font-size: 13px;
+  margin: 9px 0 15px;
+}
+.wallet16 small,
+.neighbors16 small {
+  margin-top: 15px;
+}
+.boardSwitch16 > div {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #ffffff0a;
+}
+.boardSwitch16 button {
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 13px;
+  color: #c0c0c9;
+}
+.boardSwitch16 button[aria-pressed='true'] {
+  background: #ffffff1a;
+  color: #fff;
+}
+.myRank16 {
+  margin-top: 24px;
+  color: #b8b8bf;
+}
+.myRank16 b {
+  font-size: 17px;
+  color: #ffe4b7;
+}
+.neighbors16 section > div {
+  padding: 14px;
+  border-radius: 12px;
+}
+.neighbors16 section span {
+  min-width: 48px;
+}
+.neighbors16 section .mine {
+  background: #83bfff16;
+  color: #88c3ff;
+}
+@media (max-width: 1020px) {
+  .identity16 {
+    grid-template-columns: 1fr;
+  }
+  .standing16 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .standing16 h3 {
+    grid-column: 1/-1;
+  }
+  .standing16 button + button {
+    box-shadow: -1px 0 #ffffff0e;
+  }
+  .profile16 {
+    background-position: center 36%;
+  }
+}
+@media (max-width: 680px) {
+  .standing16 {
+    display: block;
+    padding: 19px 12px 8px;
+  }
+  .standing16 button + button {
+    box-shadow: 0 -1px #ffffff0e;
+  }
+  .profile16 {
+    padding: 20px;
+    gap: 19px;
+  }
+  .featured16 {
+    right: 12px;
+    top: 15px;
+    max-width: 38%;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .totals16 {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .totals16 b {
+    font-size: 14px;
+  }
+  .standing16 button {
+    min-height: 65px;
+  }
+  .boardSwitch16 button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .shortcut16 {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+  .shortcut16 > div {
+    flex: 1 1 72%;
+  }
+  .shortcut16 button {
+    flex: 1;
+  }
+  .memo16 {
+    gap: 6px;
+  }
+  .memo16 .secondary {
+    font-size: 13px;
+  }
+  .panel16 {
+    padding: 16px;
+  }
+  .extras16 button {
+    gap: 7px;
+    font-size: 13px;
+    padding: 14px 10px;
+  }
+  .plan16 .actions {
+    flex-wrap: wrap;
+  }
+}
+.standing16 button {
+  width: 100%;
+}
+.standing16 button span {
+  min-width: 70px;
+}
+.gameDetails .theater.detail .spotActions .guideShortcut16 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 0 17px;
+  height: 44px;
+  white-space: nowrap;
+  border-radius: 25px;
+}
+@media (max-width: 540px) {
+  .gameDetails .theater.detail .spotActions .guideShortcut16 {
+    font-size: 13px;
+    gap: 5px;
+    padding: 0 12px;
+    height: 38px;
+  }
+}

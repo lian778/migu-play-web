@@ -1,0 +1,30 @@
+# 游戏详情页补充截图 · A 组
+
+2026 年 12 月 15 日核对。按 Steam App ID 选取各款游戏官方商店截图，剔除原有两张及重复场景，按原比例缩至 960 像素宽。截图序号依据核对当日的 Steam AppDetails 数据。仅供内部原型评审，版权归各原权利人所有，公开发布前须另行核权。
+
+|游戏与商店页|本地截图|原始出处|
+|---|---|---|
+|[黑神话：悟空](https://store.steampowered.com/app/2358720/)|[2358720.jpg](2358720.jpg)|[Steam 图库第 6 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/ss_63477e8ce2c0582b81c6ed576377d78e692b5642.1920x1080.jpg?t=1760601605)|
+|[艾尔登法环](https://store.steampowered.com/app/1245620/)|[1245620.jpg](1245620.jpg)|[Steam 图库第 8 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_c494372930ca791bdc6221eca134f2270fb2cb9f.1920x1080.jpg?t=1790290043)|
+|[赛博朋克 2077](https://store.steampowered.com/app/1091500/)|[1091500.jpg](1091500.jpg)|[Steam 图库第 26 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_9beef14102f164fa1163536d0fb3a51d0a2e4a3f.1920x1080.jpg?t=1794474878)|
+|[荒野大镖客 2](https://store.steampowered.com/app/1174180/)|[1174180.jpg](1174180.jpg)|[Steam 图库第 5 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_d1a8f5a69155c3186c65d1da90491fcfd43663d9.1920x1080.jpg?t=1759502961)|
+|[巫师 3：狂猎](https://store.steampowered.com/app/292030/)|[292030.jpg](292030.jpg)|[Steam 图库第 3 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/19c03c2b997d3a393fc629fd42f55ddb4a3d8dd0/ss_19c03c2b997d3a393fc629fd42f55ddb4a3d8dd0.1920x1080.jpg?t=1797005586)|
+|[博德之门 3](https://store.steampowered.com/app/1086940/)|[1086940.jpg](1086940.jpg)|[Steam 图库第 8 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_0efa1a469a37beeb4fd0cb8e16dc99bd36357dc4.1920x1080.jpg?t=1777363040)|
+|[怪物猎人：世界](https://store.steampowered.com/app/582010/)|[582010.jpg](582010.jpg)|[Steam 图库第 5 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582010/ss_681cc5358ec55a997aee9f757ffe8b418dc79a32.1920x1080.jpg?t=1791439347)|
+|[怪物猎人：荒野](https://store.steampowered.com/app/2246340/)|[2246340.jpg](2246340.jpg)|[Steam 图库第 8 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/ss_5b3101fafdfb638384a5cc0024a9801fe6af06b6.1920x1080.jpg?t=1797310963)|
+|[只狼：影逝二度](https://store.steampowered.com/app/814380/)|[814380.jpg](814380.jpg)|[Steam 图库第 5 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/ss_3d6b38c382c0eafb02dc90d22f33fd292e4e5cf3.1920x1080.jpg?t=1762888662)|
+|[空洞骑士](https://store.steampowered.com/app/367520/)|[367520.jpg](367520.jpg)|[Steam 图库第 3 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/ss_a81e4231cc8d55f58b51a4a938898af46503cae5.1920x1080.jpg?t=1776125684)|
+|[空洞骑士：丝之歌](https://store.steampowered.com/app/1030300/)|[1030300.jpg](1030300.jpg)|[Steam 图库第 5 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/8e09f2b2eedd3fa9b4479dd5c26d8bdf60562478/ss_8e09f2b2eedd3fa9b4479dd5c26d8bdf60562478.1920x1080.jpg?t=1797001238)|
+|[哈迪斯](https://store.steampowered.com/app/1145360/)|[1145360.jpg](1145360.jpg)|[Steam 图库第 3 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/ss_68300459a8c3daacb2ec687adcdbf4442fcc4f47.1920x1080.jpg?t=1758127023)|
+|[哈迪斯 2](https://store.steampowered.com/app/1145350/)|[1145350.jpg](1145350.jpg)|[Steam 图库第 3 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/ss_b88cb7b48a86f07a7288bf37141f6558279f9bfc.1920x1080.jpg?t=1779901265)|
+|[鬼泣 5](https://store.steampowered.com/app/601150/)|[601150.jpg](601150.jpg)|[Steam 图库第 4 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601150/ss_d1e0b403f593f17ad195c5382a7788d71c6f406a.1920x1080.jpg?t=1790215341)|
+|[仁王 2 完全版](https://store.steampowered.com/app/1325200/)|[1325200.jpg](1325200.jpg)|[Steam 图库第 5 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1325200/ss_6335545598363d44156664e20f92aea3d5aaa0fb.1920x1080.jpg?t=1775540023)|
+|[古墓丽影：暗影](https://store.steampowered.com/app/750920/)|[750920.jpg](750920.jpg)|[Steam 图库第 3 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/750920/ss_3fcd62a2831bcc1e557a0fe2a061b6369ba030d1.1920x1080.jpg?t=1792675045)|
+|[战神](https://store.steampowered.com/app/1593500/)|[1593500.jpg](1593500.jpg)|[Steam 图库第 7 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_1351cb512d008f7e47fc50b74197f4f8eb6f3419.1920x1080.jpg?t=1763059412)|
+|[地平线 西之绝境](https://store.steampowered.com/app/2420110/)|[2420110.jpg](2420110.jpg)|[Steam 图库第 3 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420110/ss_87750b2dbc34d82d1ffef7aaab40a9f46d970d99.1920x1080.jpg?t=1789585745)|
+|[死亡搁浅 导演剪辑版](https://store.steampowered.com/app/1850570/)|[1850570.jpg](1850570.jpg)|[Steam 图库第 24 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/ss_069e6370c04bdcb4a529b64e51b4eee2c5cc7562.1920x1080.jpg?t=1793287496)|
+|[卧龙：苍天陨落](https://store.steampowered.com/app/1448440/)|[1448440.jpg](1448440.jpg)|[Steam 图库第 7 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1448440/ss_8a5b4063c83ad2216a23134511fe2ab8bb8c06cf.1920x1080.jpg?t=1792378963)|
+|[匹诺曹的谎言](https://store.steampowered.com/app/1627720/)|[1627720.jpg](1627720.jpg)|[Steam 图库第 9 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1627720/ss_6da0465ea662d368ad4b2cf1c0812faa1d0ca317.1920x1080.jpg?t=1794963244)|
+|[暖雪](https://store.steampowered.com/app/1296830/)|[1296830.jpg](1296830.jpg)|[Steam 图库第 22 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1296830/ss_0f27102236974175dd2fff4b0f747b1ffd4d4c3b.1920x1080.jpg?t=1789107220)|
+|[戴森球计划](https://store.steampowered.com/app/1366540/)|[1366540.jpg](1366540.jpg)|[Steam 图库第 3 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1366540/ss_a71196b1ed88c8157a052aa5bf2cbb41a0970fde.1920x1080.jpg?t=1796893500)|
+|[茶杯头](https://store.steampowered.com/app/268910/)|[268910.jpg](268910.jpg)|[Steam 图库第 3 张](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/ss_483fb089be0093beeef03525276803a9ca4f66a1.1920x1080.jpg?t=1709068852)|

@@ -1,0 +1,156 @@
+{
+  "url": "https://valorant-api.com/v1/weapons?language=zh-CN",
+  "english": "https://valorant-api.com/v1/weapons",
+  "date": "2026-12-17",
+  "note": "Riot Games 游戏美术，经社区 Valorant-API 提供。仅作本地演示，未确认商业授权。按系列组合，不代表具体在售套装或库存。",
+  "sets": [
+    {
+      "series": "全息波普",
+      "items": [
+        {
+          "file": "0-0.png",
+          "weapon": "幻影",
+          "name": "全息波普//2.0 幻影",
+          "nameEn": "Glitchpop Phantom",
+          "source": "https://media.valorant-api.com/weaponskins/25a7f0f2-4bce-7e45-b4b0-ca9264f5dfcc/displayicon.png",
+          "id": "25a7f0f2-4bce-7e45-b4b0-ca9264f5dfcc"
+        },
+        {
+          "file": "0-1.png",
+          "weapon": "狂徒",
+          "name": "全息波普//2.0 狂徒",
+          "nameEn": "Glitchpop Vandal",
+          "source": "https://media.valorant-api.com/weaponskins/74789f33-4632-8052-96d7-258538721a32/displayicon.png",
+          "id": "74789f33-4632-8052-96d7-258538721a32"
+        },
+        {
+          "file": "0-2.png",
+          "weapon": "近战",
+          "name": "全息战斧",
+          "nameEn": "Glitchpop Axe",
+          "source": "https://media.valorant-api.com/weaponskins/f0c42e14-4a92-132d-dfd4-cbbef103340c/displayicon.png",
+          "id": "f0c42e14-4a92-132d-dfd4-cbbef103340c"
+        },
+        {
+          "file": "0-3.png",
+          "weapon": "冥驹",
+          "name": "全息波普//2.0 冥驹",
+          "nameEn": "Glitchpop Operator",
+          "source": "https://media.valorant-api.com/weaponskins/a491b943-43e3-4e98-64a6-fc87fca43605/displayicon.png",
+          "id": "a491b943-43e3-4e98-64a6-fc87fca43605"
+        }
+      ]
+    },
+    {
+      "series": "掠影",
+      "items": [
+        {
+          "file": "1-0.png",
+          "weapon": "幻影",
+          "name": "掠影//2.0 幻影",
+          "nameEn": "Reaver Phantom",
+          "source": "https://media.valorant-api.com/weaponskins/044b28ba-4c3b-d315-140d-d9a249da5567/displayicon.png",
+          "id": "044b28ba-4c3b-d315-140d-d9a249da5567"
+        },
+        {
+          "file": "1-1.png",
+          "weapon": "狂徒",
+          "name": "掠影 狂徒",
+          "nameEn": "Reaver Vandal",
+          "source": "https://media.valorant-api.com/weaponskins/30388628-42f0-606c-82c0-73ad43de997f/displayicon.png",
+          "id": "30388628-42f0-606c-82c0-73ad43de997f"
+        },
+        {
+          "file": "1-2.png",
+          "weapon": "近战",
+          "name": "影钩",
+          "nameEn": "Reaver Karambit",
+          "source": "https://media.valorant-api.com/weaponskins/b73d7b16-4652-bc5b-5c4c-068aabb19d0a/displayicon.png",
+          "id": "b73d7b16-4652-bc5b-5c4c-068aabb19d0a"
+        },
+        {
+          "file": "1-3.png",
+          "weapon": "冥驹",
+          "name": "掠影 冥驹",
+          "nameEn": "Reaver Operator",
+          "source": "https://media.valorant-api.com/weaponskins/aecab890-43b7-d719-06bc-9295e3d116dc/displayicon.png",
+          "id": "aecab890-43b7-d719-06bc-9295e3d116dc"
+        }
+      ]
+    },
+    {
+      "series": "离子武器",
+      "items": [
+        {
+          "file": "2-0.png",
+          "weapon": "幻影",
+          "name": "离子武器 幻影",
+          "nameEn": "Ion Phantom",
+          "source": "https://media.valorant-api.com/weaponskins/e86bf7e4-4dd3-fbee-533b-fa875344bbaf/displayicon.png",
+          "id": "e86bf7e4-4dd3-fbee-533b-fa875344bbaf"
+        },
+        {
+          "file": "2-1.png",
+          "weapon": "狂徒",
+          "name": "离子武器//2.0 狂徒",
+          "nameEn": "Ion Vandal",
+          "source": "https://media.valorant-api.com/weaponskins/596ce51d-40e3-dc21-b02d-b08d070a7883/displayicon.png",
+          "id": "596ce51d-40e3-dc21-b02d-b08d070a7883"
+        },
+        {
+          "file": "2-2.png",
+          "weapon": "近战",
+          "name": "离子武器//2.0 爪刀",
+          "nameEn": "Ion Karambit",
+          "source": "https://media.valorant-api.com/weaponskins/a590c03a-43b1-a408-4c6b-0bb9fdda1570/displayicon.png",
+          "id": "a590c03a-43b1-a408-4c6b-0bb9fdda1570"
+        },
+        {
+          "file": "2-3.png",
+          "weapon": "冥驹",
+          "name": "离子武器 冥驹",
+          "nameEn": "Ion Operator",
+          "source": "https://media.valorant-api.com/weaponskins/bbf8ffb9-49c0-75c0-cc7d-8f8f03a4bd36/displayicon.png",
+          "id": "bbf8ffb9-49c0-75c0-cc7d-8f8f03a4bd36"
+        }
+      ]
+    },
+    {
+      "series": "RGX 11z Pro",
+      "items": [
+        {
+          "file": "3-0.png",
+          "weapon": "幻影",
+          "name": "RGX 11z Pro//2.0 幻影",
+          "nameEn": "RGX 11z Pro Phantom",
+          "source": "https://media.valorant-api.com/weaponskins/499acf05-4f79-e345-3714-57bf7aa163ea/displayicon.png",
+          "id": "499acf05-4f79-e345-3714-57bf7aa163ea"
+        },
+        {
+          "file": "3-1.png",
+          "weapon": "狂徒",
+          "name": "RGX 11z Pro 狂徒",
+          "nameEn": "RGX 11z Pro Vandal",
+          "source": "https://media.valorant-api.com/weaponskins/e5490f71-455b-74ad-f762-f5a876d4dff9/displayicon.png",
+          "id": "e5490f71-455b-74ad-f762-f5a876d4dff9"
+        },
+        {
+          "file": "3-2.png",
+          "weapon": "近战",
+          "name": "RGX 11z Pro//2.0 蝴蝶刀",
+          "nameEn": "RGX 11z Pro Firefly",
+          "source": "https://media.valorant-api.com/weaponskins/03de6b1a-4497-72e8-ae0c-2984b2e7e2b9/displayicon.png",
+          "id": "03de6b1a-4497-72e8-ae0c-2984b2e7e2b9"
+        },
+        {
+          "file": "3-3.png",
+          "weapon": "冥驹",
+          "name": "RGX 11z Pro//2.0 冥驹",
+          "nameEn": "RGX 11z Pro Operator",
+          "source": "https://media.valorant-api.com/weaponskins/2e1936ed-4582-628f-da9c-25a7f47323cc/displayicon.png",
+          "id": "2e1936ed-4582-628f-da9c-25a7f47323cc"
+        }
+      ]
+    }
+  ]
+}

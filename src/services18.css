@@ -1,0 +1,442 @@
+.headerActions18,
+.pickGame18,
+.pickHeader18,
+.pickHeader18 button,
+.aboutPick18,
+.pickCaption18,
+.detailPick18,
+.price18,
+.price18 span,
+.action18,
+.pick18,
+.pict18,
+.paused18 {
+  display: flex;
+  align-items: center;
+}
+.headerActions18 {
+  gap: 16px;
+}
+.pickGame18 {
+  position: relative;
+  gap: 8px;
+  padding: 7px 11px;
+  background: #ffffff0a;
+  border-radius: 19px;
+  color: #f0f2f7;
+  box-shadow: inset 0 0 0 1px #ffffff0b;
+  font-size: 13px;
+}
+.pickGame18 select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.pickGame18:hover {
+  background: #ffffff16;
+}
+.pickGame18:focus-within {
+  outline: 2px solid var(--green, #65baff);
+}
+.serviceNav18.rail17 {
+  margin-bottom: 20px;
+}
+.gallery18 {
+  --gap: clamp(16px, 1.75cqw, 31px);
+  --round: clamp(17px, 1.6cqw, 24px);
+}
+.pairs18 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.pickHeader18 {
+  justify-content: space-between;
+  gap: 7px;
+  margin-bottom: 11px;
+}
+.pickHeader18 h2 {
+  margin: 0;
+  font-size: clamp(17px, 1.6cqw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pickHeader18 button {
+  gap: 2px;
+  color: #b3b8c6;
+  font-size: 13px;
+  min-height: 29px;
+}
+.pickHeader18 button:hover {
+  color: white;
+}
+.pickGroup18 {
+  background: #191a1f;
+  border-radius: var(--round);
+  box-shadow: inset 0 0 0 1px #ffffff08;
+}
+.mainPick18 {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  background: #1d1a24;
+  border-radius: var(--round);
+  text-align: left;
+}
+.mainPick18:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff0f;
+  pointer-events: none;
+}
+.mainPick18:hover:after {
+  box-shadow: inset 0 0 0 1px #ffffff3d;
+}
+.mainPick18 .cover18 {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #0009 30%, black 55%);
+  transition: scale 0.35s;
+}
+.mainPick18[data-service='p1'] {
+  background: linear-gradient(112deg, #432934, #30202b 43%, #1a101b);
+}
+.mainPick18[data-service='p1'] .cover18 {
+  object-position: 50% 31%;
+}
+.mainPick18[data-service='p2'] {
+  background: #112325;
+}
+.mainPick18[data-service='p7'],
+.mainPick18[data-service='p17'] {
+  background: #101b25;
+}
+.mainPick18[data-service='p13'] .cover18 {
+  width: 100%;
+  object-position: center 36%;
+  mask-image: linear-gradient(90deg, transparent 10%, #0007 44%, black 72%);
+}
+.mainPick18.collection18 .cover18 {
+  width: 86%;
+  mask-image: linear-gradient(90deg, transparent 18%, black 78%);
+}
+.mainPick18.armory18 {
+  background: radial-gradient(ellipse 67% 132% at 85% 12%, #31586c, transparent 99%), #121e2b;
+}
+.mainPick18[data-service='r4'] {
+  background: radial-gradient(ellipse 75% 130% at 88% 18%, #744c8d, #35253e 75%, transparent), #1d1927;
+}
+.mainPick18.armory18 .cover18 {
+  object-fit: contain;
+  mask-image: none;
+  width: 54%;
+  right: 1%;
+  filter: drop-shadow(8px 16px 10px #090c18a1);
+  transform: rotate(-27deg);
+  object-position: center;
+}
+.mainPick18[data-service='r4'] .cover18 {
+  width: 56%;
+  height: 88%;
+  right: 0.7%;
+  transform: rotate(-23deg);
+}
+.mainPick18:hover .cover18 {
+  scale: 1.05;
+}
+.aboutPick18 {
+  align-items: flex-start;
+  flex-direction: column;
+  padding: clamp(20px, 2.1cqw, 34px);
+  gap: 6px;
+  min-height: clamp(222px, 19cqw, 284px);
+  text-shadow: 0 1px 9px #0007;
+}
+.pickCaption18,
+.detailPick18,
+.price18 {
+  font-size: clamp(12px, 1.07cqw, 15px);
+  line-height: 1.4;
+  color: #f1f1f4;
+}
+.pickCaption18 {
+  font-weight: 500;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+.pickCaption18 i {
+  height: 3px;
+  width: 3px;
+  border-radius: 50%;
+  background: #ffffff95;
+}
+.aboutPick18 strong {
+  font-size: clamp(21px, 2.1cqw, 32px);
+  font-weight: 630;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.detailPick18 {
+  color: #e1e1e9;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.detailPick18 svg {
+  margin-left: 6px;
+  color: #ffcf83;
+}
+.price18 {
+  gap: 5px;
+  margin-top: auto;
+}
+.price18 b {
+  font-size: clamp(23px, 2cqw, 30px);
+  color: white;
+  font-weight: 620;
+}
+.price18 span {
+  gap: 5px;
+  margin-left: 6px;
+  line-height: 1.4;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffe1b1;
+}
+.action18 {
+  margin-top: 3px;
+  border-radius: 22px;
+  background: #fbfbff;
+  color: #12141a;
+  min-height: 34px;
+  padding: 0 12px 0 16px;
+  font-size: 13px;
+  font-weight: 620;
+  text-shadow: none;
+}
+.pick18 {
+  position: relative;
+  width: 100%;
+  gap: 12px;
+  padding: clamp(12px, 1cqw, 18px) clamp(15px, 1.5cqw, 23px);
+  text-align: left;
+  min-height: 70px;
+}
+.pick18:last-child {
+  border-radius: 0 0 var(--round) var(--round);
+}
+.pick18 + .pick18:after {
+  position: absolute;
+  inset: 0 clamp(15px, 1.5cqw, 23px) auto;
+  content: '';
+  height: 1px;
+  background: #ffffff0d;
+}
+.pick18:hover {
+  background: #ffffff09;
+}
+.pick18 > svg {
+  color: #8c8e99;
+  flex-shrink: 0;
+}
+.pict18 {
+  width: clamp(43px, 3.8cqw, 57px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #272831;
+  flex-shrink: 0;
+}
+.pict18 img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.pickGear18 .pict18 {
+  border-radius: 12px;
+  width: clamp(64px, 6cqw, 86px);
+  aspect-ratio: 1.5;
+  background: linear-gradient(145deg, #324557, #242634);
+}
+.pickGear18 .pict18 img {
+  object-fit: contain;
+  object-position: center;
+  transform: rotate(-19deg) scale(0.92);
+}
+.pick18[data-service='r10'] .pict18 {
+  background: linear-gradient(135deg, #734e40, #39282e);
+}
+.pick18[data-service^='r'] .pict18 {
+  border-radius: 12px;
+}
+.spec18,
+.linePrice18 {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.spec18 {
+  flex: 1;
+}
+.linePrice18 {
+  text-align: right;
+  white-space: nowrap;
+}
+.pick18 b {
+  font-weight: 560;
+  font-size: clamp(14px, 1.24cqw, 17px);
+}
+.pick18 small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #a8aab6;
+}
+.spec18 b,
+.spec18 small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.linePrice18 b small {
+  color: #c8c9cf;
+}
+.note18 {
+  font-size: 12px;
+  color: #9fa0ae;
+  margin: 11px 0 21px;
+  line-height: 1.5;
+}
+.paused18 {
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  color: var(--mute);
+  height: calc(100% - 40px);
+  padding: 20px;
+  background: #17181c;
+  border-radius: var(--round);
+  min-height: 122px;
+}
+@container (max-width:760px) {
+  .gallery18 {
+    --gap: 13px;
+  }
+  .aboutPick18 {
+    min-height: 206px;
+    padding: 16px;
+  }
+  .mainPick18.armory18 .cover18 {
+    top: 7%;
+    width: 50%;
+  }
+  .aboutPick18 strong {
+    font-size: 19px;
+  }
+  .price18 span {
+    margin-left: 2px;
+  }
+  .pick18 {
+    gap: 8px;
+    padding: 12px;
+  }
+  .pick18 > svg {
+    display: none;
+  }
+  .pict18 {
+    width: 39px;
+  }
+  .pickGear18 .pict18 {
+    width: 58px;
+  }
+}
+@container (max-width:620px) {
+  .pairs18 {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .aboutPick18 {
+    padding: 19px;
+    min-height: 204px;
+  }
+  .mainPick18.armory18 .cover18 {
+    top: 8%;
+  }
+  .headerActions18 {
+    gap: 12px;
+  }
+  .headerActions18 .text span {
+    display: none;
+  }
+  .pickHeader18 {
+    margin-bottom: 7px;
+  }
+  .pick18 {
+    gap: 12px;
+    padding: 10px 14px;
+    min-height: 59px;
+  }
+  .serviceNav18.rail17 {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .serviceNav18.rail17 button {
+    font-size: clamp(12px, 3.45cqw, 14px);
+  }
+}
+@container (max-width:350px) {
+  .headerActions18 {
+    gap: 7px;
+  }
+  .pickGame18 {
+    padding: 5px 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .serviceNav18.rail17 {
+    gap: 7px;
+  }
+  .aboutPick18 strong {
+    font-size: 18px;
+  }
+  .aboutPick18 {
+    padding: 15px;
+    min-height: 194px;
+  }
+  .mainPick18.armory18 .cover18 {
+    width: 47%;
+    top: 6%;
+  }
+  .mainPick18.friendly18 .cover18 {
+    width: 58%;
+    mask-image: linear-gradient(90deg, transparent, #0006 31%, black 54%);
+  }
+  .pick18 {
+    gap: 8px;
+    padding: 10px;
+  }
+  .pick18 b small {
+    font-size: 11px;
+  }
+  .price18 span svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mainPick18 .cover18 {
+    transition: none;
+  }
+}

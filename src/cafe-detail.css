@@ -1,0 +1,462 @@
+.gameDetails #game-services {
+  margin: 20px 0 12px;
+}
+.gameDetails .cafe-orders {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #bcc3cf;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+}
+.gameDetails .cafe-orders button {
+  background: #7adfc41a;
+  color: #90e5cb;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+.gameDetails .cafe-orders button:hover {
+  background: #7adfc431;
+}
+.pc-area .pc-next span button.text {
+  display: flex;
+  max-width: 100%;
+  margin-top: 6px;
+  text-align: left;
+}
+
+/* 详情页保留左上角的导航，底部由游戏启动栏接替全站导航。 */
+.detailRoute {
+  --dock-bottom: calc(14px + env(safe-area-inset-bottom));
+}
+.panorama.detailRoute .content > .top {
+  top: 0;
+  height: 66px;
+}
+.detailRoute .content {
+  padding-bottom: var(--dock-bottom);
+}
+.detailRoute .mobile {
+  display: none;
+}
+.detailRoute .toast {
+  bottom: calc(var(--dock-bottom) + 80px);
+}
+.gameDetails {
+  container: game-page / inline-size;
+}
+.gameDetails::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0 var(--sw);
+  height: calc(var(--dock-bottom) + 82px);
+  background: linear-gradient(transparent, var(--bg) 42%);
+}
+.gameDetails .theater.detail {
+  height: auto;
+  min-height: clamp(276px, min(36dvh, calc(100dvh - 595px)), 408px);
+}
+.gameDetails .detail .spotInfo {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 591px) {
+  .gameDetails .detail .spotInfo {
+    margin-block: 66px 32px;
+    max-width: min(92%, 960px);
+  }
+  .gameDetails .detail .spotInfo h1 {
+    font-size: clamp(36px, min(3.8vw, 5.25dvh), 68px);
+  }
+  .gameDetails .detail .mediaControls {
+    bottom: 37px;
+  }
+}
+@media (min-width: 720px) {
+  .gameDetails .pk-detail {
+    padding-block: 16px;
+  }
+  .gameDetails .pk-detail button > span,
+  .gameDetails .rc-main {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .gameDetails .pk-detail button > span {
+    flex: 1;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .gameDetails .inDetails .service {
+    padding-block: 13px;
+  }
+  .gameDetails .rc-gamerecord {
+    padding-block: 11px;
+    margin: 14px 0;
+  }
+  .gameDetails .rc-brief-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .gameDetails .rc-main small {
+    margin: 0;
+    font-size: 13px;
+  }
+}
+@media (min-width: 720px) and (max-width: 760px) {
+  .gameDetails .inDetails {
+    background: transparent;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    padding: 0;
+  }
+  .gameDetails .inDetails .service {
+    padding-inline: 10px;
+    gap: 10px;
+    border: 0;
+    border-radius: 16px;
+    background: #212123;
+  }
+}
+.gameDetails .detail .spotActions .whiteCta {
+  padding-inline: 21px;
+}
+.detailRoute .gameDetails .dock8 {
+  position: sticky;
+  bottom: var(--dock-bottom);
+  z-index: 3;
+  margin-top: 24px;
+  padding: 11px 13px 11px 17px;
+  gap: 12px;
+  background: rgba(34, 34, 38, 0.94);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid #ffffff21;
+  box-shadow:
+    0 8px 25px #0006,
+    0 1px 4px #0003;
+  border-radius: 21px;
+}
+.dock8 strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dock8 > div {
+  margin-left: auto;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.dock8 > div button {
+  flex: none;
+  color: #dbdbe2;
+  padding: 9px 8px;
+}
+.dock8 > div button:focus-visible {
+  outline-offset: -2px;
+}
+.gameDetails .dock8 .whiteCta {
+  flex: none;
+  height: 40px;
+  font-size: 14px;
+  padding-inline: 19px;
+}
+@container game-page (max-width: 930px) {
+  .detailRoute .gameDetails .dock8 {
+    gap: 10px;
+    padding: 8px 10px;
+  }
+  .gameDetails .dock8 > div button {
+    flex-direction: column;
+    font-size: 12px;
+    min-width: 51px;
+    padding: 4px 7px;
+    gap: 2px;
+  }
+  .gameDetails .dock8 .tool-wide {
+    display: none;
+  }
+  .gameDetails .dock8 .tool-small {
+    display: inline;
+  }
+}
+@container game-page (max-width: 725px) {
+  .detailRoute .gameDetails .dock8 > div button {
+    min-width: 41px;
+  }
+}
+@container game-page (max-width: 610px) {
+  .detailRoute .gameDetails .dock8 {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 10px 10px 6px;
+  }
+  .detailRoute .gameDetails .dock8 strong {
+    max-width: calc(100% - 180px);
+  }
+  .detailRoute .gameDetails .dock8 > div {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+  }
+  .detailRoute .gameDetails .dock8 > div button {
+    min-width: 0;
+    padding-inline: 3px;
+    flex: 1;
+  }
+  .detailRoute .gameDetails .dock8 .whiteCta {
+    margin-left: auto;
+  }
+  .gameDetails > :not(.dock8) :is(button, a, select, summary) {
+    scroll-margin-bottom: 36px;
+  }
+}
+
+/* 展开时用三组明细替代重复的摘要值。 */
+.gameDetails #metrics8 {
+  margin: 19px 0 24px;
+  font-variant-numeric: tabular-nums;
+}
+.gameDetails #metrics8 summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+  color: #aaaab3;
+  font-size: 13px;
+  min-height: 39px;
+}
+.gameDetails #metrics8 summary::-webkit-details-marker {
+  display: none;
+}
+.gameDetails #metrics8 summary:hover {
+  color: #dddde3;
+}
+#metrics8 summary strong {
+  font-size: 21px;
+  color: var(--bright);
+  letter-spacing: -0.03em;
+}
+#metrics8 summary .cafe-gpu {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#metrics8 .metrics-source {
+  margin-left: auto;
+}
+#metrics8[open] summary span:not(.metrics-source),
+#metrics8:not([open]) .metrics-source {
+  display: none;
+}
+#metrics8[open] summary svg {
+  transform: rotate(180deg);
+}
+.meters8 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 10px;
+}
+.gameDetails .meters8 article,
+.gameDetails .prefs8 {
+  padding: 12px 18px 14px;
+  border-radius: 16px;
+  background: var(--bar);
+  border: 1px solid #ffffff0a;
+}
+.meters8 header {
+  font-size: 14px;
+  height: 27px;
+  color: #e3e3e9;
+  font-weight: 550;
+}
+.meters8 svg {
+  width: 17px;
+}
+.gameDetails .meters8 button {
+  margin: 0 -7px 0 auto;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 450;
+  padding: 5px 7px;
+}
+.meters8 b {
+  display: block;
+  font-size: 24px;
+  line-height: 30px;
+  margin: 6px 0 9px;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.meters8 article:first-child b {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.meters8 dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 8px;
+  margin: 0;
+  font-size: 13px;
+}
+.meters8 dt,
+.gameDetails .prefs8 small {
+  color: #ababaf;
+}
+.meters8 dd {
+  margin: 0;
+  text-align: right;
+  color: #e2e2e8;
+}
+.fps-readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fps-readout .chart8 {
+  flex: 1;
+  gap: 2px;
+  margin: 0;
+  justify-content: flex-end;
+}
+.fps-readout .chart8 i {
+  max-width: 4px;
+}
+.gameDetails .prefs8 {
+  margin-top: 16px;
+  padding-block: 13px;
+  gap: 10px 18px;
+}
+.gameDetails .prefs8 strong {
+  color: var(--bright);
+}
+.gameDetails .prefs8 select {
+  background: #ffffff10;
+  padding: 7px;
+}
+.gameDetails .prefs8 button {
+  margin-left: auto;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: #ffffff12;
+  color: var(--lime);
+}
+.gameDetails .prefs8 button:hover {
+  background: #ffffff1e;
+}
+.gameDetails .prefs8 small {
+  font-size: 12px;
+}
+@container game-page (max-width: 880px) {
+  .gameDetails .meters8 {
+    gap: 10px;
+  }
+  .gameDetails .meters8 article {
+    padding-inline: 13px;
+  }
+  .meters8 dl {
+    font-size: 12px;
+  }
+  .gameDetails .prefs8 {
+    margin-top: 24px;
+    padding-inline: 13px;
+    gap: 10px;
+  }
+  .gameDetails .prefs8 select {
+    min-width: 82px;
+  }
+}
+@container game-page (max-width: 655px) {
+  .meters8 {
+    grid-template-columns: 1fr;
+  }
+  .gameDetails #metrics8 summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 4px 12px;
+  }
+  #metrics8 summary svg {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  #metrics8 summary .metrics-source {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+  #metrics8 summary .cafe-gpu {
+    display: none;
+  }
+  #metrics8 summary span:nth-last-of-type(2) {
+    grid-column: 1;
+  }
+  #metrics8 summary span:last-of-type {
+    grid-column: 2 / -1;
+  }
+  .gameDetails .prefs8 select {
+    min-width: 120px;
+  }
+  .gameDetails .prefs8 small {
+    width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .gameDetails::after {
+    height: calc(var(--dock-bottom) + 120px);
+  }
+  .detailRoute .toast {
+    bottom: calc(var(--dock-bottom) + 120px);
+  }
+}
+@media (max-width: 590px) {
+  .gameDetails .theater.detail {
+    height: auto;
+    min-height: clamp(332px, 94vw, 408px);
+  }
+  .gameDetails .detail .spotActions .whiteCta {
+    padding-inline: 15px;
+  }
+}
+
+@media (max-height: 430px) and (min-width: 480px) {
+  .detailRoute .gameDetails .dock8 {
+    flex-wrap: nowrap;
+    padding: 7px 10px;
+  }
+  .detailRoute .gameDetails .dock8 > div {
+    order: 0;
+    width: auto;
+    flex: 1;
+  }
+  .detailRoute .gameDetails .dock8 strong,
+  .detailRoute .gameDetails .dock8 > img {
+    display: none;
+  }
+  .gameDetails::after {
+    height: calc(var(--dock-bottom) + 80px);
+  }
+  .gameDetails .theater.detail {
+    min-height: 210px;
+  }
+  .gameDetails .detail .spotInfo {
+    margin-block: 66px 18px;
+  }
+  .gameDetails .detail .spotActions {
+    margin-top: 12px;
+  }
+  .gameDetails .detail .spotInfo h1 {
+    margin-block: 0 6px;
+    font-size: 30px;
+  }
+  .gameDetails .detail .mediaControls {
+    bottom: 23px;
+  }
+}

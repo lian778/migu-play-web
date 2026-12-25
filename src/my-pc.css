@@ -1,0 +1,358 @@
+.pc-area {
+  padding-bottom: 46px;
+}
+.pc-saves .primary svg {
+  width: 17px;
+  height: 17px;
+}
+.pc-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(288px, 27%, 398px);
+  gap: var(--gap);
+  align-items: stretch;
+}
+.pc-top > .wd-desktop {
+  align-self: center;
+}
+.pc-profile,
+.pc-version,
+.pc-cloud button {
+  background: #1e1e20;
+  border: 1px solid #ffffff0b;
+  border-radius: 17px;
+}
+.pc-profile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 1.75vw, 32px);
+  gap: 14px;
+  min-width: 0;
+}
+.pc-profile-head,
+.pc-save-title,
+.pc-opsbar,
+.pc-image,
+.pc-cloud button,
+.pc-next,
+.pc-env button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.pc-profile-head span,
+.pc-note,
+.pc-save-title small,
+.pc-cloud small,
+.pc-env small {
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.55;
+  display: block;
+  margin-top: 4px;
+}
+.pc-profile-head h3,
+.pc-save-title h3,
+.pc-sectiontitle h3,
+.pc-version h3 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+.pc-winmark {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  width: 33px;
+  height: 33px;
+}
+.pc-winmark i {
+  background: linear-gradient(145deg, #56b7ff, #237cea);
+}
+.pc-data {
+  display: grid;
+  gap: 15px;
+  margin: 5px 0;
+}
+.pc-data > div,
+.pc-sectiontitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pc-data span,
+.pc-data em {
+  color: var(--mute);
+  font-style: normal;
+  font-weight: 400;
+}
+.pc-data b {
+  font-weight: 500;
+}
+.pc-data i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  vertical-align: 0;
+  margin-right: 7px;
+}
+.pc-image {
+  justify-content: flex-start;
+  color: var(--soft);
+  gap: 7px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.pc-image span {
+  color: var(--mute);
+  margin-left: auto;
+}
+.pc-image:hover,
+.pc-image:hover span,
+.pc-sectiontitle button,
+.pc-next button,
+.pc-help {
+  color: var(--lime);
+}
+.pc-cloud button {
+  text-align: left;
+  justify-content: flex-start;
+  padding: 19px 22px;
+  gap: 18px;
+  min-width: 0;
+}
+.pc-cloud button > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--mute);
+  width: 17px;
+}
+.pc-cloud button:hover {
+  background: #29292c;
+}
+.pc-sectiontitle {
+  margin: 30px 0 15px;
+}
+.pc-sectiontitle h3 {
+  font-size: 21px;
+}
+.pc-cloud b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pc-cloud small {
+  color: var(--mute);
+  font-size: 12px;
+}
+.pc-cloud span {
+  min-width: 0;
+}
+.pc-next {
+  margin: 15px 0 0;
+  border-radius: 12px;
+  background: #177dd61a;
+  color: #a9d1ff;
+  padding: 12px 16px;
+  font-size: 13px;
+}
+.pc-next span {
+  flex: 1;
+}
+.pc-next svg {
+  flex-shrink: 0;
+}
+.pc-opsbar {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.pc-saves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+.pc-media {
+  background:
+    linear-gradient(35deg, #080b18f7, #09092044),
+    url(/art/gta6/vice-city.jpg) center/cover;
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: clamp(20px, 2vw, 34px);
+  border-radius: 16px;
+  min-height: 260px;
+}
+.pc-media strong {
+  margin-top: auto;
+  font-size: 21px;
+}
+.pc-media small {
+  color: #eee;
+}
+.pc-media .row {
+  flex-wrap: wrap;
+}
+.pc-saves .pc-sectiontitle,
+.pc-saves > .pc-note,
+.pc-cloud {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.pc-saves .pc-sectiontitle {
+  margin-top: 16px;
+}
+.pc-version {
+  padding: 22px;
+}
+.pc-version .pc-note {
+  margin: 19px 0 4px;
+}
+.pc-version .actionrow {
+  margin: 10px 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.pc-cloud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.pc-cloud button {
+  padding: 15px;
+  gap: 13px;
+}
+.pc-help {
+  margin: 12px 0;
+}
+.pc-env {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+}
+.pc-env button {
+  text-align: left;
+  padding: 16px;
+  background: #14141670;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.pc-env button[aria-pressed='true'] {
+  background: #0078ff10;
+  border-color: #298def;
+}
+.pc-env button svg {
+  flex-shrink: 0;
+  color: var(--lime);
+}
+.pc-env button span {
+  flex: 1;
+}
+@media (max-width: 1250px) {
+  .pc-profile {
+    font-size: 14px;
+    padding: 16px;
+    gap: 12px;
+  }
+  .pc-data {
+    gap: 9px;
+  }
+  .pc-top {
+    grid-template-columns: minmax(0, 1fr) 264px;
+  }
+  .pc-cloud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1070px) and (min-width: 946px), (max-width: 820px) {
+  .pc-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pc-profile {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 17px;
+    align-items: center;
+  }
+  .pc-data {
+    grid-column: 1/-1;
+    grid-row: 2;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 26px;
+  }
+  .pc-image {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .pc-saves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .pc-area > .heading:first-child {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .pc-area > .heading:first-child h2 {
+    font-size: 21px;
+  }
+  .pc-profile {
+    gap: 12px;
+  }
+  .pc-profile-head {
+    gap: 10px;
+  }
+  .pc-profile-head h3 {
+    font-size: 16px;
+  }
+  .pc-profile-head span {
+    font-size: 11px;
+  }
+  .pc-profile .primary {
+    font-size: 13px;
+    padding: 0 12px;
+    min-height: 34px;
+  }
+  .pc-winmark {
+    width: 26px;
+    height: 26px;
+  }
+  .pc-data {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    font-size: 13px;
+  }
+  .pc-cloud {
+    grid-template-columns: 1fr;
+  }
+  .pc-next {
+    flex-wrap: wrap;
+  }
+  .pc-next span {
+    flex-basis: 75%;
+  }
+  .pc-version {
+    padding: 15px;
+  }
+  .pc-version .actionrow {
+    flex-wrap: wrap;
+  }
+  .pc-env button {
+    padding: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .pc-profile-head .pc-winmark {
+    display: none;
+  }
+  .pc-area > .heading:first-child h2 {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,353 @@
+/* V9 · Game menu */
+.homeRoute {
+  --vbar: clamp(56px, 7.2vh, 80px);
+  --vheight: clamp(220px, 28vh, 328px);
+  --vgap: clamp(12px, 1.1vw, 19px);
+  --vpad: clamp(14px, 1.5vw, 26px);
+}
+.homeRoute .content:has(.q-compact) {
+  max-width: 1780px;
+}
+.homeRoute .v7-feature .spotInfo h1 {
+  font-size: clamp(33px, min(3.55vw, 5.25vh), 58px);
+  margin: 7px 0;
+}
+.homeRoute .v7-feature .spotActions {
+  margin-top: clamp(14px, 1.65vh, 21px);
+}
+.q9 {
+  margin: clamp(13px, 1.9vh, 24px) 0 clamp(18px, 2.4vh, 32px);
+  --rowspace: clamp(12px, 1.55vh, 22px);
+}
+.q9 .filter9,
+.more9 {
+  display: flex;
+  align-items: center;
+}
+.q9 .filter9 {
+  justify-content: space-between;
+  margin: 0 0 var(--rowspace);
+  gap: 12px;
+}
+.q9 .genres {
+  margin: 0;
+  flex-wrap: nowrap;
+  border: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  padding: 3px 0;
+  gap: 4px;
+}
+.q9 .genres button,
+.more9 {
+  font-size: clamp(13px, 0.85vw, 15px);
+  color: #b7b7c2;
+  padding: 5px clamp(10px, 0.7vw, 15px);
+  border: 0;
+  line-height: 19px;
+}
+.q9 .genres button[aria-pressed='true'],
+.more9.chosen {
+  background: #f2f2f5;
+  color: #18181a;
+  font-weight: 580;
+}
+.more9 {
+  border-radius: 18px;
+  position: relative;
+  gap: 4px;
+  flex: none;
+}
+.more9:hover {
+  background: #ffffff15;
+}
+.more9:focus-within {
+  outline: 1px solid var(--lime);
+}
+.more9 select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.filter9 .q-explain {
+  margin: 0;
+  min-height: 35px;
+}
+.q9 .q-pagination {
+  margin: 0;
+  flex: none;
+  gap: 8px;
+}
+.q9 .q-pagination button {
+  width: 27px;
+  height: 27px;
+  background: #ffffff0e;
+  color: #e2e2eb;
+  border-radius: 50%;
+}
+.q9 .q-pagination button:hover {
+  background: #ffffff24;
+}
+.q9 .q-pagination span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #dddde4;
+  text-align: center;
+}
+.q9 .q-pagination em {
+  font-style: normal;
+  color: #aaaab5;
+}
+.q9 .q-grid {
+  --glyph: clamp(54px, min(4.68vw, 7.3vh), 78px);
+  margin-block: 0;
+  row-gap: 24px;
+}
+.q9 .q-grid.editing {
+  row-gap: 38px;
+}
+.q9 .q-name {
+  font-size: clamp(13px, 0.86vw, 15px);
+}
+.q9 .q-tap {
+  gap: 7px;
+}
+.q9 .q-linked {
+  color: #a5d3ff;
+  background: #204670;
+}
+.q9 .q-status {
+  width: 19px;
+  height: 19px;
+}
+.q9 .q-status svg {
+  width: 12px;
+}
+.q9 .q-selected .q-art:before {
+  inset: -3px;
+  box-shadow: 0 0 0 1.5px var(--lime);
+}
+.q9.q-compact {
+  margin-top: 4px;
+}
+.q9.q-compact .q-grid {
+  --glyph: clamp(52px, 5.2vw, 82px);
+}
+.benefits9 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--vgap);
+}
+@media (min-width: 946px) and (max-height: 800px) {
+  .homeRoute {
+    --vheight: clamp(193px, 27.3vh, 219px);
+    --vbar: 54px;
+  }
+  .homeRoute .v7-feature .spotInfo h1 {
+    font-size: 33px;
+    margin: 4px 0;
+  }
+  .homeRoute .v7-feature .spotActions {
+    margin-top: 12px;
+  }
+  .q9 {
+    --rowspace: 10px;
+    margin: 9px 0 15px;
+  }
+  .q9 .q-tap {
+    gap: 5px;
+  }
+  .q9 .q-grid {
+    --glyph: clamp(50px, 7.2vh, 58px);
+  }
+}
+@media (min-width: 946px) and (max-height: 650px) {
+  .homeRoute {
+    --vbar: 48px;
+    --vheight: 183px;
+  }
+}
+@media (max-width: 1160px) {
+  .benefits9 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .q9 .genres {
+    gap: 1px;
+  }
+  .q9 .genres button,
+  .more9 {
+    padding-inline: 8px;
+  }
+  .q9 .q-grid {
+    --glyph: clamp(52px, 6vw, 65px);
+  }
+}
+@media (max-width: 945px) {
+  .homeRoute {
+    --vheight: 234px;
+  }
+}
+@media (max-width: 747px) {
+  .q9 .q-grid,
+  .q9.q-compact .q-grid {
+    --glyph: 52px;
+  }
+  .q9 .filter9 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .q9 .q-pagination {
+    justify-self: end;
+  }
+  .q9 .q-pagination button {
+    height: 25px;
+    width: 25px;
+  }
+  .q9 .genres {
+    margin-inline: -1px;
+    mask-image: linear-gradient(90deg, black 94%, transparent);
+    padding-right: 20px;
+  }
+  .q9 .q-name {
+    font-size: 12px;
+  }
+}
+@media (max-width: 580px) {
+  .homeRoute {
+    --vheight: 215px;
+  }
+  .homeRoute .v7-feature .spotInfo h1 {
+    font-size: 29px;
+  }
+  .q9 .genres button,
+  .more9 {
+    font-size: 12px;
+  }
+  .q9 .genres {
+    gap: 4px;
+  }
+  .benefits9 {
+    gap: 10px;
+  }
+}
+@media (max-width: 375px) {
+  .benefits9 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.q9 .more9 select {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (min-width: 1101px) {
+  .q9 {
+    margin-bottom: clamp(14px, 1.8vh, 22px);
+  }
+}
+.panorama.detailRoute .top {
+  top: 78px;
+  height: 54px;
+}
+.dockBack9 {
+  background: #ffffff0e;
+  color: #eef0f7;
+  height: 34px;
+  width: 34px;
+  border-radius: 50%;
+  flex: none;
+}
+.dockBack9:hover {
+  background: #ffffff22;
+}
+.detailRoute .dock8 {
+  margin-top: 8px;
+}
+@media (max-width: 1100px) {
+  .panorama.detailRoute .top {
+    top: 132px;
+  }
+}
+@media (max-width: 700px) {
+  .detailRoute .dock8 strong {
+    min-width: 0;
+    max-width: calc(100% - 214px);
+  }
+  .detailRoute .dock8 .whiteCta {
+    padding: 0 12px;
+    height: 36px;
+  }
+}
+@media (max-width: 376px) {
+  .dock8 > .gicon {
+    display: none;
+  }
+  .detailRoute .dock8 strong {
+    max-width: calc(100% - 160px);
+  }
+}
+.extra9 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #c0c1cd;
+}
+.extra9 label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.extra9 input {
+  border: 1px solid #ffffff20;
+  background: #ffffff0a;
+  border-radius: 9px;
+  color: white;
+  padding: 9px 12px;
+  width: 44%;
+}
+.extra9 output {
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.extra9 .chart8 {
+  height: 70px;
+}
+.extra9 video {
+  width: 100%;
+  max-height: 38vh;
+  background: black;
+  border-radius: 12px;
+}
+.extra9 .d9-primary {
+  align-self: flex-start;
+}
+
+.dock8 .tool-small {
+  display: none;
+}
+@media (max-width: 700px) {
+  .detailRoute .dock8 > div {
+    gap: 0;
+    justify-content: space-around;
+    scrollbar-width: none;
+  }
+  .detailRoute .dock8 > div button {
+    padding-inline: 3px;
+    min-width: 31px;
+    font-size: 11px;
+  }
+  .dock8 .tool-wide {
+    display: none;
+  }
+  .dock8 .tool-small {
+    display: inline;
+  }
+}

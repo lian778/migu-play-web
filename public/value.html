@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<title>游戏特权与服务测算 · 咪咕开玩</title>
+<style>
+:root{--ink:#f9f9fa;--muted:#afafb7;--dim:#cccdd2;--line:#ffffff1c;--card:#1c1c1e;--raised:#2b2b2d;--blue:#78baff;--green:#67d790;--red:#ff8b80;--amber:#f8cd7a;--pad:24px}
+*{box-sizing:border-box}
+html{background:#101011;scroll-padding-top:16px}
+body{margin:0 auto;max-width:1340px;padding:0 clamp(18px,4.5vw,58px) 36px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul{margin:0}
+h1{font-size:clamp(27px,2.55vw,37px);line-height:1.28;letter-spacing:-.04em;font-weight:650}
+h2{font-size:19px;letter-spacing:-.02em;font-weight:610}
+p,small{font-size:13px;color:var(--muted);line-height:1.65}
+strong,b{font-weight:590}
+a{color:var(--blue);text-decoration:none}
+button,input{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button,summary,a,input[type=checkbox],input[type=range]{cursor:pointer;touch-action:manipulation}
+button{align-items:center;justify-content:center;display:inline-flex;gap:6px;border:0;background:var(--raised);min-height:37px;font-size:13px;line-height:1.3;padding:0 15px;font-weight:540;border-radius:30px}
+button:disabled{opacity:.43;cursor:default}
+button:not(:disabled):hover{filter:brightness(1.22)}
+a:hover{text-decoration:underline}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+header,.row,.left,.buttons,.brand,.field,.toggle,.unit,.choice,.foot,.metric,.stat,.bar-top,.bar-bottom,.links,.range-top{display:flex;align-items:center;gap:10px}
+header,.row,.field,.toggle,.foot,.stat,.bar-top,.bar-bottom,.range-top{justify-content:space-between}
+header{min-height:72px;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);font-weight:630;font-size:18px;letter-spacing:-.05em}
+.brand img{width:32px;height:32px}
+.left .sep{height:20px;width:1px;background:var(--line);margin:0 6px}
+.left a{color:var(--dim);display:inline-flex;align-items:center;gap:4px;font-size:14px}
+.buttons button:last-child{background:#0875e5;color:#fff}
+.intro{margin:30px 0 23px;align-items:flex-end;flex-wrap:wrap;gap:14px}
+.intro p{margin-top:7px}
+.choice{background:var(--raised);border-radius:12px;gap:3px;padding:4px}
+.choice button{background:transparent;border-radius:9px;color:var(--dim);white-space:nowrap;min-height:33px;padding:0 14px}
+.choice button[aria-pressed=true]{background:#515154;color:#fff;box-shadow:0 1px 6px #0002}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(318px,1fr);align-items:start;gap:20px}
+.column{display:grid;gap:18px;min-width:0}
+section,aside,article{background:var(--card);border-radius:21px;padding:var(--pad);min-width:0}
+.hero{background:linear-gradient(110deg,#1e2e42,#1a202a 67%,#1c1e22);box-shadow:inset 0 0 0 1px #fff1;position:relative}
+.hero .row{align-items:flex-start}
+.hero h2{font-size:16px;letter-spacing:0}
+.hero .row small{color:#c2cbd6;text-align:right}
+.metric{align-items:baseline;gap:8px;line-height:1.22;margin:9px 0 3px;flex-wrap:wrap}
+.metric strong{font-size:clamp(28px,3.03vw,45px);letter-spacing:-.035em;font-weight:615;overflow-wrap:anywhere}
+.metric small{color:#c7d3df}
+.loss{color:var(--red)}.gain{color:var(--green)}
+#verdict{color:#e1e9f2;font-size:14px}
+.range-top{margin:22px 0 0;flex-wrap:wrap;gap:7px 17px}
+.range-top label{display:flex;align-items:center;gap:10px;font-size:13px}
+.range-top small{color:var(--amber)}
+.unit{min-width:0;gap:5px;justify-content:flex-end;background:var(--raised);padding:0 10px;border-radius:9px;border:1px solid #ffffff08}
+.unit input{background:none;display:block;width:100%;min-width:0;line-height:33px;text-align:right;border:0;outline:0;padding:0;font-weight:510}
+.unit small{white-space:nowrap;font-size:12px;flex:none;min-width:14px;text-align:right}
+.range-top .unit{width:96px;background:#ffffff11}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+.unit:focus-within{border-color:var(--blue)}.unit:has([aria-invalid=true]){border-color:var(--red)}
+.gauge{position:relative;margin:9px 0 1px;height:28px;display:flex;align-items:center;isolation:isolate}
+.gauge input{display:block;margin:0;width:100%;height:100%;position:relative;z-index:2;background:transparent;appearance:none;accent-color:var(--blue)}
+.gauge input::-webkit-slider-thumb{appearance:none;height:20px;width:20px;background:#fff;border-radius:50%;box-shadow:0 1px 5px #0006}
+.gauge input::-moz-range-thumb{height:20px;width:20px;background:#fff;border-radius:50%;box-shadow:0 1px 5px #0006;border:none}
+.track{position:absolute;inset:10px 0;background:#ffffff23;border-radius:20px}
+.track div{border-radius:inherit;height:100%;background:linear-gradient(90deg,#2389ff,#62b2ff)}
+#mark{position:absolute;background:var(--amber);width:3px;height:18px;top:-5px;border-radius:5px;transform:translateX(-50%);box-shadow:0 0 2px #111}
+.bar-bottom{flex-wrap:wrap;gap:0 9px}.bar-bottom small{font-size:12px;color:#c1cadd}
+.hero .bar-bottom small:nth-child(2){margin-left:auto;margin-right:auto}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:14px;border-top:1px solid #ffffff1e;margin-top:18px}
+.kpi span{display:block;color:#c0cbd7;font-size:12.5px}
+.kpi b{font-size:19px;font-weight:540;display:block;margin:4px 0 0;overflow-wrap:anywhere}
+.kpi>div:not(:first-child){padding-left:18px;border-left:1px solid #ffffff1e}
+.kpi>div:not(:last-child){padding-right:8px}
+.row small{font-size:12.5px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:#1010116b;padding:5px;border-radius:16px;margin:17px 0 13px}
+.roles button{display:block;background:transparent;border-radius:12px;min-height:81px;text-align:left;padding:12px 13px;min-width:0}
+.roles button:hover{background:#ffffff08}
+.roles button span{color:var(--muted);font-size:13px;font-weight:480}
+.roles button b{display:block;overflow-wrap:anywhere;font-size:clamp(17px,1.42vw,21px);letter-spacing:-.025em;margin:7px 0 0}
+.roles button[aria-pressed=true]{background:#2c3645;box-shadow:inset 0 0 0 1px #71b9f460}
+.roles button[aria-pressed=true] span{color:#c1e0ff}
+.role-info{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 5px;font-size:13px;color:var(--muted)}
+.role-info strong{color:var(--dim);font-weight:550}
+.stat{min-height:38px;gap:2px 12px;border-bottom:1px solid var(--line);padding:6px 0}
+.stat:last-child{border-bottom:none}
+.stat>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex:1;flex-wrap:wrap}
+.stat b{font-size:14px;font-weight:490}
+.stat strong{overflow-wrap:anywhere;max-width:43%;text-align:right}
+.stat small{font-size:12px}
+#roleHint{margin-top:10px}
+aside{padding:20px 21px 17px}
+aside .row{margin-bottom:10px;flex-wrap:wrap}
+details{border-top:1px solid var(--line);padding:5px 0}
+summary{list-style:none;font-size:15px;display:flex;align-items:center;min-height:43px;gap:10px;font-weight:560}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 1.65px 1.65px 0;transform:rotate(45deg);margin:0 4px 2px 1px;flex:none}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:-5px}
+summary small{color:var(--blue);margin-left:auto;line-height:1.3;text-align:right;font-size:12px;font-weight:440;overflow-wrap:anywhere}
+.field,.toggle{margin:0 0 8px;min-height:34px}
+.field{font-size:13px;line-height:1.35}
+.field .unit{width:43%;min-width:116px}
+.toggle{gap:8px;cursor:pointer;font-size:13px}
+.toggle input{appearance:none;background:#56565b;position:relative;width:41px;height:24px;margin:0;border-radius:24px;flex:none}
+.toggle input:checked{background:#2cbd63}
+.toggle input:after{content:"";background:#fff;width:20px;height:20px;position:absolute;top:2px;left:2px;border-radius:50%;box-shadow:0 1px 4px #0003}
+.toggle input:checked:after{left:auto;right:2px}
+aside p{font-size:12px;margin:4px 0 8px}
+aside .choice{margin:1px 0 12px}
+aside .choice button{flex:1;min-height:31px;padding:0 5px}
+aside .reset{border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+aside .reset p{margin:0}
+aside .reset button{color:var(--blue);background:none;padding:0;flex:none}
+.jump{display:none}
+.warnings{color:var(--red);font-size:13px;margin-top:8px}
+#warn{position:sticky;top:8px;z-index:4;border-radius:12px;background:#522a2b;color:#fff2ef;padding:11px 17px;margin:0 0 14px}
+#warn button{background:none;text-decoration:underline;padding:0 5px;color:#ffe4de}
+body.invalid .column{opacity:.55}
+.matrix{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr));margin-top:10px}
+.matrix>div{border-bottom:1px solid var(--line);padding:11px 2px;align-content:center;line-height:1.35;overflow-wrap:anywhere}
+.matrix div:not(:nth-child(3n+1)){text-align:right}
+.matrix small{display:block;font-size:12px}
+.matrix>div:nth-child(-n+3){color:var(--muted);font-size:12.5px}
+.matrix>div:nth-child(-n+3) b{display:block;color:var(--ink);font-size:15px;margin-top:3px}
+.matrix>div:last-child,.matrix>div:nth-last-child(2),.matrix>div:nth-last-child(3){border-bottom:none}
+.matrix strong{font-weight:530}
+.matrix+p{margin-top:8px}
+article details{border:none;padding:0}
+article summary{justify-content:space-between;min-height:22px}
+article p{margin-top:11px}
+article b{color:var(--dim)}
+.foot{margin:21px 0 0;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.links{flex-wrap:wrap;gap:16px}
+.links a{font-size:13px}
+#printParams{display:none}
+@media(max-width:1100px){
+ :root{--pad:20px}body{padding:0 3% 36px}.grid{gap:15px;grid-template-columns:minmax(0,1fr) 317px}
+ .roles button{padding:10px 8px}.roles{gap:3px}.roles button b{font-size:16px}
+}
+@media(max-width:945px){
+ body{max-width:820px;padding:0 4% 36px}.grid{grid-template-columns:minmax(0,1fr)}.jump{display:inline-flex;padding:0 14px;color:var(--blue)}.intro{margin:22px 0 18px}.intro .choice{margin-right:auto}
+ .column{display:contents}.hero{order:1}.results{order:2}aside{order:3}.compare{order:4}article{order:5}
+ .roles button b{font-size:18px}.roles button{padding:12px}
+}
+@media(max-width:630px){
+ :root{--pad:17px}
+ header{min-height:62px}.brand{font-size:16px;gap:7px}.brand img{width:29px;height:29px}.sep,.left .back,.buttons #print{display:none}.buttons button{padding:0 11px;min-height:34px}
+ .intro h1{font-size:26px}.row h2{font-size:17px}.hero h2{font-size:14px}.hero .row small{font-size:12px}
+ .metric strong{font-size:34px}.metric{gap:4px}.metric small{font-size:12px}
+ .intro .choice{width:100%}.intro .choice button{flex:1;padding:0;font-size:12px}
+ .intro>.jump{display:none}
+ .range-top{margin-top:15px}.range-top label{justify-content:space-between;width:100%}.range-top small{font-size:12px}
+ .bar-bottom small:nth-child(2){display:none}
+ .kpi>div:not(:first-child){padding-left:8px}
+ .kpi span{font-size:11px;letter-spacing:-.02em}.kpi b{font-size:15px}
+ .results .row>small,.compare .row small{display:none}
+ .roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:13px 0}
+ .roles button{padding:12px;min-height:67px}.roles button b{font-size:18px;margin-top:4px}
+ .stat{padding:9px 0}.stat>div{flex-direction:column;gap:2px}.stat small{font-size:11px}
+ .matrix,.matrix>div:nth-child(-n+3){font-size:12px}.matrix>div:nth-child(-n+3) b{font-size:13px}.matrix small{font-size:11px}
+ .matrix{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr))}
+ .matrix>div{padding:10px 2px}
+ .foot{gap:11px}
+}
+@media(max-width:390px){
+ .row h2{font-size:16px}.hero .row{flex-direction:column;gap:3px}.hero .row h2{font-size:14px}
+ .hero .row small{font-size:11px}.field .unit{min-width:102px}.kpi span{font-size:10.5px}.kpi b{font-size:14px}
+ .roles button{padding:10px}.roles button b{font-size:16px} .buttons{gap:6px}.buttons button{font-size:12px}
+}
+@page{size:A4;margin:10mm}
+@media print{
+ :root{--ink:#161619;--muted:#4d4d54;--dim:#333;--card:#fff;--line:#d1d1d5;--raised:#f1f1f4;--blue:#1763a5;--green:#146d39;--red:#ab2d22;--amber:#994d00;--pad:13px}
+ *{color-adjust:exact;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ html,body{background:#fff;padding:0;max-width:none;font-size:12px;color-scheme:light}
+ .roles button[aria-pressed=true] span{color:#185588}
+ .range-top .unit{width:126px!important}
+ .range-top .unit input{flex:1}
+ .results .row small{display:none}
+ header,.intro .choice,.jump,aside,.gauge,.bar-bottom,article,.foot{display:none!important}
+ .grid,.column{display:block}
+ .intro{margin:0 0 14px}.intro h1{font-size:24px}
+ section{border:1px solid var(--line);margin-bottom:10px;break-inside:avoid;border-radius:14px}
+ .hero{background:#f2f6fd}.hero .row small,.hero .metric small,.hero .kpi span,#verdict{color:#343740}
+ .kpi{margin-top:10px;padding-top:8px}.kpi b{font-size:15px}.kpi>div:not(:first-child){border-color:var(--line)}
+ .hero .row{flex-direction:row}.metric strong{font-size:27px}.range-top{margin:10px 0 0}.range-top label{width:auto}.range-top .unit{width:70px}
+ .range-top .unit input{line-height:20px}
+ .roles{background:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0;margin:10px 0}
+ .roles button{min-height:56px;background:#f3f3f6;border-radius:10px;padding:7px 9px}
+ .roles button b{font-size:16px}.roles button[aria-pressed=true]{background:#e7f0fe}
+ .stat{min-height:27px;padding:4px 0}.stat b{font-size:12px}.stat small{font-size:11px}
+ .matrix>div{padding:6px 0}.matrix small{font-size:11px}.matrix div:nth-child(-n+3) b{display:inline}
+ #printParams{display:block;font-size:11px;break-before:page}
+ #printParams h3{margin:12px 0 6px}
+ #printParams .stat{padding:3px 0;min-height:20px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="left"><div class="brand"><img src="./mark.svg" alt="">咪咕开玩</div><i class="sep"></i><a class="back" href="/#ops"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>经营演练</a></div>
+<div class="buttons">
+ <button id="reset">重置</button>
+ <button id="print">打印</button>
+ <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>导出 CSV</button>
+</div>
+</header>
+<div class="row intro">
+ <div><h1>游戏特权与服务测算</h1><p>按月估算门店续费与各方收益。预填数字均为假设，未引用厂商报价或真实利润。</p></div>
+ <div class="choice" id="scenario" role="group" aria-label="测算情景"><button data-key="low">保守</button><button data-key="mid">基准</button><button data-key="high">积极</button></div>
+ <button class="jump" data-jump="params">调参数 ↓</button>
+</div>
+<div id="warn" role="alert" hidden><span></span><button id="fix">前往修改</button></div>
+<div class="grid">
+<div class="column">
+<section class="hero" id="overview">
+<div class="row"><h2>门店能否收回特权成本？</h2><small id="scope"></small></div>
+<div class="metric"><strong id="shop"></strong><small>每店每月净贡献</small></div>
+<p id="verdict" aria-live="polite"></p>
+<div class="range-top">
+ <label>每店新增付费上机时长<span class="unit"><input id="hours" type="number" inputmode="numeric" aria-label="每店新增付费上机时长" min="0" max="500000" step="1"><small>小时</small></span></label>
+ <small id="goal"></small>
+</div>
+<div class="gauge">
+ <div class="track"><div id="fill"></div><span id="mark"></span></div>
+ <input type="range" id="slider" min="0" max="400" step="1" aria-label="拖动估算每店新增付费上机时长">
+</div>
+<div class="bar-bottom"><small>0 小时</small><small>只计相对原有客流新增的付费时长</small><small id="scale"></small></div>
+<div class="kpi">
+ <div><span>新增上机贡献</span><b id="hourValue"></b></div>
+ <div><span>渠道分成</span><b id="shop-share"></b></div>
+ <div><span>特权与运维</span><b id="shopCost"></b></div>
+</div>
+</section>
+<section class="results">
+ <div class="row"><h2>四方每月净贡献</h2><small>点击查看各方收支 · 全部门店合计</small><button class="jump" data-jump="params">调参数 ↓</button></div>
+ <div class="roles" id="roles" role="group" aria-label="查看各方收支"></div>
+ <div id="roleInfo" class="role-info"></div>
+ <div id="ledger"></div>
+ <p id="roleHint"></p>
+</section>
+<section class="compare">
+ <div class="row"><h2>哪些条件决定续费？</h2><small>单独替换一项假设，其他条件不变</small></div>
+ <div id="matrix" class="matrix"></div>
+ <p id="ceiling"></p>
+</section>
+<article>
+ <details><summary>归因与测算说明</summary>
+ <p><b>门店增量。</b> 用本月同类机位和相同时段的对照结果估计新增付费机时，排除免费赠时、原有消费和店内换座。边际贡献为每个新增付费小时实际多挣的金额，扣除电费、算力等变动成本。保本时长向上取整，按 30 天均摊。</p>
+ <p><b>权益成本。</b> “平台供给”假设平台获准采购并转售，收取门店订阅费并承担采购成本。“门店直采”由门店直接向权益方采购，平台无特权差价。实际合作要逐店、逐游戏确认云机和区域授权。权益方的采购收入不列作活动厂商利润。</p>
+ <p><b>存量促活。</b> 试验组覆盖活动触达的去重沉默账号，对照组来自同期同类玩家，沉默天数、回流动作及归因窗口需事先约定。用试验组减对照回流率估算增量，差值小于零时结算为零。也可改为按合格核销付费，二者互斥。按活动、玩家和有效窗口去重，剔除无回执、重复、自然或多来源争议记录。试验应另核样本量和置信区间。</p>
+ <p><b>活动预算。</b> 计费数取合格量和预算可承担的整笔数量中较小者。厂商回报只估计已验收且可计费部分的增量贡献，需用真实消费毛利校正。核销模式下应先扣自然转化。预算为零时假设不投放，不计厂商收益或渠道费。</p>
+ <p><b>第三方交易。</b> 到达数、支付数、履约数和退款数逐步四舍五入到整数。加速和陪玩各按每次合格上机至多一单估算，未履约、全额退款不计佣金。两项可以在不同订单发生，不能对同一服务重复收费。计算加速支付率时先从分母剔除已兑券、门店包月和个人已购的会话。履约成本包含已履约后退款的订单。</p>
+ <p><b>财务边界。</b> 按每笔渠道费分给门店，再汇总。单笔金额四舍五入到分，店均从合计推算。只计算菜单新增收入与列明的成本。未纳入税费、资本开支、部分退款及其他未填成本。净贡献不等于公司净利润。不同角色的数值含相互支付，不能当市场规模相加。</p>
+ </details>
+</article>
+</div>
+<aside id="params">
+ <div class="row"><h2>调整假设</h2><small id="scenarioName"></small><button class="jump" data-jump="overview">看结果 ↑</button></div>
+ <div id="fields"></div>
+ <div class="reset"><p>仅在本页计算，刷新后恢复示例。</p><button data-jump="overview">回到结果 ↑</button></div>
+</aside>
+</div>
+<div id="printParams"></div>
+<div class="foot"><div class="links"><a href="/#ops">返回经营演练</a><a href="/business.html">原版订单测算 ↗</a></div><span>咪咕开玩 · 内部月度试算</span></div>
+<script>
+
+'use strict'
+const $=id=>document.getElementById(id)
+const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2})
+const money=n=>(n<0?'−':'')+'¥'+(Math.abs(n)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const signed=n=>(n>0?'+':'')+money(n)
+const tone=n=>n>0?'gain':n<0?'loss':''
+const cents=n=>Math.round(n*100)
+const pct=(n,rate)=>Math.floor((n*cents(rate)+5000)/10000)
+const scenarioNames={low:'保守',mid:'基准',high:'积极'}
+const nameMap={shop:'门店',platform:'咪咕平台',publisher:'活动厂商',supplier:'第三方服务商'}
+const defaults={
+ stores:10,seats:60,sessions:5000,reach:60,
+ mode:'store',direct:true,price:900,cost:720,hours:160,hour:4,staff:120,
+ basis:'return',budget:1600,dormant:10000,returned:19,natural:12,claims:900,accept:90,cpa:2,worth:3,
+ boost:true,covered:25,br:8,bf:95,bx:5,bp:6,bc:20,bw:3,
+ coach:false,eligible:60,cr:1,cf:90,cx:10,cp:30,cc:15,cw:20,
+ share:30,fixed:3000
+}
+const scenarioValues={
+ low:{reach:45,hours:90,returned:14,claims:450,accept:80,br:4,cr:0.6},
+ mid:{},
+ high:{reach:72,hours:240,returned:24,claims:1400,accept:95,br:10.67,cr:1.5}
+}
+function buildScenarios(){
+ return Object.fromEntries(Object.entries(scenarioValues).map(([k,v])=>[k,{...defaults,...v}]))
+}
+let scenarios=buildScenarios(), current='mid', role='platform', invalid=null, result=null
+const state=()=>scenarios[current]
+const fields=[], forms=[]
+const sections={
+ base:'试点规模', rights:'游戏特权', campaign:'厂商促活', boost:'游戏加速', coach:'成人同玩', fees:'分成与成本'
+}
+function makePanel(key,open=false){
+ $('fields').insertAdjacentHTML('beforeend','<details '+(open?'open':'')+'><summary>'+sections[key]+'<small id="tag-'+key+'"></small></summary><div id="panel-'+key+'"></div></details>')
+ return $('panel-'+key)
+}
+function numRow(panel,key,title,unit,min=0,max=100,step=0.01,when=()=>true){
+ const row=document.createElement('label')
+ row.className='field'
+ row.innerHTML='<span>'+title+'</span><span class="unit"><input type="number" id="'+key+'" inputmode="'+(step===1?'numeric':'decimal')+'" min="'+min+'" max="'+max+'" step="'+step+'" aria-label="'+title+'"><small>'+unit+'</small></span>'
+ panel.append(row)
+ const input=$(key)
+ input.addEventListener('input',change)
+ fields.push({key,title,unit,when,row,input})
+}
+function flip(panel,key,title){
+ const row=document.createElement('label')
+ row.className='toggle'
+ row.innerHTML=title+'<input type="checkbox" role="switch" id="'+key+'" aria-label="'+title+'">'
+ panel.append(row)
+ $(key).addEventListener('change',()=>{
+   state()[key]=$(key).checked
+   showFields()
+   change()
+ })
+ forms.push({type:'flip',key,title})
+}
+function options(panel,key,title,values){
+ const row=document.createElement('div')
+ row.className='choice'
+ row.id=key
+ row.role='group'
+ row.setAttribute('aria-label',title)
+ row.innerHTML=Object.entries(values).map(([k,label])=>'<button data-key="'+k+'">'+label+'</button>').join('')
+ panel.append(row)
+ row.addEventListener('click',ev=>{
+   const next=ev.target.dataset.key
+   if(!next||next===state()[key])return
+   if(key==='mode'){
+     if(!change()){focusError();return}
+     const multiplier=next==='seat'?1/state().seats:state().seats
+     for(const k of ['price','cost']){
+       state()[k]=cents(state()[k]*multiplier)/100
+       $(k).value=state()[k]
+     }
+   }
+   state()[key]=next
+   showFields()
+   change()
+ })
+ forms.push({type:'options',key,title,values})
+}
+function note(panel,txt){panel.insertAdjacentHTML('beforeend','<p>'+txt+'</p>')}
+let group=makePanel('base',true)
+numRow(group,'stores','门店数量','家',1,1000,1)
+numRow(group,'seats','每店授权机位','席',1,2000,1)
+numRow(group,'sessions','每店有效上机','次',0,200000,1)
+numRow(group,'reach','菜单到达率','%')
+group=makePanel('rights',true)
+options(group,'mode','权益计费单位',{seat:'按机位',store:'按门店'})
+flip(group,'direct','门店直采，不计平台差价')
+note(group,'<span id="terms"></span>')
+numRow(group,'price','门店订阅单价','元',0,10000,.01,p=>!p.direct)
+numRow(group,'cost','权益采购单价','元',0,10000)
+numRow(group,'hour','每小时边际贡献','元',0,1000)
+numRow(group,'staff','每店新增运维费','元',0,1000000)
+note(group,'订阅与采购均按月。切换单位会按当前机位数折算单价并保留两位小数。')
+group=makePanel('campaign',true)
+options(group,'basis','厂商结算方式',{return:'增量回流',use:'合格核销'})
+numRow(group,'budget','全店活动预算','元',0,1000000000)
+numRow(group,'dormant','全店试验组沉默账号','个',0,100000000,1,p=>p.basis==='return')
+numRow(group,'returned','试验组回流率','%',0,100,.01,p=>p.basis==='return')
+numRow(group,'natural','同期对照回流率','%',0,100,.01,p=>p.basis==='return')
+numRow(group,'claims','全店去重核销量','次',0,100000000,1,p=>p.basis==='use')
+numRow(group,'accept','提交后验收率','%')
+numRow(group,'cpa','每笔活动渠道费','元',.01,10000)
+numRow(group,'worth','每笔增量贡献','元',0,10000)
+note(group,'样本量以菜单到达次数封顶。预算填 0 即停止投放。回流或核销只按一种结算。每笔增量贡献指厂商扣除奖励与变动成本后的收益，尚未扣渠道费。')
+for(const [key,pre] of [['boost','b'],['coach','c']]){
+ group=makePanel(key)
+ const name=sections[key], show=p=>p[key]
+ flip(group,key,'纳入'+name)
+ if(key==='boost')numRow(group,'covered','已含加速及免单占比','%',0,100,.01,show)
+ if(key==='coach')numRow(group,'eligible','成年且符合条件占比','%',0,100,.01,show)
+ numRow(group,pre+'r',name+'支付率','%',0,100,.01,show)
+ numRow(group,pre+'f',name+'履约率','%',0,100,.01,show)
+ numRow(group,pre+'x',name+'退款率','%',0,100,.01,show)
+ numRow(group,pre+'p',name+'单价','元',.01,10000,.01,show)
+ numRow(group,pre+'c',name+'佣金率','%',0,100,.01,show)
+ numRow(group,pre+'w',name+'每单成本','元',0,10000,.01,show)
+ note(group,key==='boost'?'先剔除已有包月、免费券及自带加速的会话，再估计剩余会话的支付率。门店包月费用另计入门店新增运维费。':'仅在完成双方年龄、身份、安全及售后审核后评估，仅支持本人账号同玩。')
+}
+group=makePanel('fees')
+numRow(group,'share','渠道费中门店分成','%')
+numRow(group,'fixed','平台固定成本合计','元',0,1000000000)
+note(group,'活动渠道费与付费服务佣金逐笔分成，订阅收入单独核算。')
+fields.push({key:'hours',title:'每店新增付费上机时长',unit:'小时',when:()=>true,input:$('hours')})
+$('hours').addEventListener('input',change)
+function pressed(row,key){
+ for(const btn of row.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.key===key))
+}
+function showFields(){
+ const p=state()
+ $('terms').innerHTML=p.direct?'《英雄联盟》按时长向中国电信购买，试算请填实际采购费的月度折算值。<a href="https://cafe.qq.com/tpl/lol/notice.html#content" target="_blank" rel="noreferrer">官方指引 ↗</a>':'仅模拟其他已获转售许可的游戏，排除《英雄联盟》。请按授权合同填写两项价格。'
+ for(const item of fields){
+   if(item.row)item.row.hidden=!item.when(p)
+   if(['cost','price'].includes(item.key)){
+     const seat=p.mode==='seat'
+     item.unit=seat?'元/席':'元/店'
+     item.input.max=seat?10000:20000000
+     item.row.querySelector('small').textContent=item.unit
+   }
+ }
+ for(const field of forms){
+   if(field.type==='flip')$(field.key).checked=p[field.key]
+   else pressed($(field.key),p[field.key])
+ }
+}
+function loadScenario(key){
+ current=key
+ pressed($('scenario'),key)
+ for(const item of fields)item.input.value=state()[item.key]
+ showFields()
+ change()
+}
+$('scenario').addEventListener('click',e=>{
+ if(e.target.dataset.key&&e.target.dataset.key!==current)loadScenario(e.target.dataset.key)
+})
+$('reset').onclick=()=>{scenarios=buildScenarios();role='platform';loadScenario('mid')}
+$('slider').oninput=e=>{$('hours').value=e.target.value;change()}
+function focusError(){
+ if(!invalid)return
+ const i=invalid.input
+ if(i.closest('details'))i.closest('details').open=true
+ i.focus()
+ i.scrollIntoView({block:'center'})
+}
+$('fix').onclick=focusError
+for(const b of document.querySelectorAll('[data-jump]'))b.onclick=()=>$(b.dataset.jump).scrollIntoView({block:'start'})
+
+function calculate(p){
+ const stores=p.stores, seats=stores*p.seats
+ const visits=stores*p.sessions
+ const arrivals=pct(visits,p.reach)
+ const quantity=p.mode==='seat'?seats:stores
+ const wholesale=cents(p.cost)*quantity
+ const subscription=p.direct?0:cents(p.price)*quantity
+ const bill=p.direct?wholesale:subscription
+ const platformPurchase=p.direct?0:wholesale
+ const uplift=cents(p.hour)*stores*p.hours
+ const overhead=cents(p.staff)*stores
+ const fixed=cents(p.fixed)
+ const pool=Math.min(arrivals,p.basis==='return'?p.dormant:p.claims)
+ const raw=p.basis==='return'?Math.max(0,pct(pool,p.returned)-pct(pool,p.natural)):pool
+ const qualified=pct(raw,p.accept)
+ const budget=cents(p.budget), cpa=cents(p.cpa)
+ const accepted=Math.min(qualified,Math.floor(budget/cpa))
+ const campaign={units:accepted,fee:accepted*cpa,share:pct(cpa,p.share)*accepted}
+ const addedValue=cents(p.worth)*accepted
+ const publisher=addedValue-campaign.fee
+ function service(pre,on,eligible){
+   const paid=on?pct(eligible,p[pre+'r']):0
+   const served=pct(paid,p[pre+'f'])
+   const refunds=pct(served,p[pre+'x'])
+   const units=served-refunds
+   const price=cents(p[pre+'p'])
+   const commission=pct(price,p[pre+'c'])
+   const fee=commission*units
+   const share=pct(commission,p.share)*units
+   const cost=cents(p[pre+'w'])*served
+   return {eligible,paid,served,refunds,units,price,fee,share,cost,gmv:price*units}
+ }
+ const boost=service('b',p.boost,arrivals-pct(arrivals,p.covered))
+ const coach=service('c',p.coach,pct(arrivals,p.eligible))
+ const storeShare=campaign.share+boost.share+coach.share
+ const totalFee=campaign.fee+boost.fee+coach.fee
+ const shop=uplift+storeShare-bill-overhead
+ const platform=subscription-platformPurchase+totalFee-storeShare-fixed
+ const supplier=boost.gmv+coach.gmv-boost.fee-coach.fee-boost.cost-coach.cost
+ const balance=bill+overhead-storeShare
+ const target=balance<=0?0:p.hour>0?Math.ceil(balance/(stores*cents(p.hour))):null
+ const maxPrice=Math.floor((uplift+storeShare-overhead)/quantity)
+ return {stores,seats,visits,arrivals,quantity,wholesale,subscription,bill,platformPurchase,uplift,overhead,fixed,pool,raw,qualified,budget,cpa,accepted,campaign,addedValue,publisher,boost,coach,storeShare,totalFee,shop,platform,supplier,target,maxPrice}
+}
+
+function change(){
+ const p=state()
+ invalid=null
+ for(const field of fields){
+   const i=field.input
+   const visible=field.when(p)
+   const ok=i.value!==''&&Number.isFinite(i.valueAsNumber)&&i.validity.valid
+   i.setAttribute('aria-invalid',String(visible&&!ok))
+   if(visible&&!ok&&!invalid)invalid=field
+   if((visible||field.key==='price')&&ok)p[field.key]=i.valueAsNumber
+ }
+ $('warn').hidden=!invalid
+ document.body.classList.toggle('invalid',!!invalid)
+ $('print').disabled=$('export').disabled=!!invalid
+ if(invalid){
+   const i=invalid.input
+   $('warn').querySelector('span').textContent=invalid.title+'需为 '+i.min+' 至 '+fmt(+i.max)+(i.step==='1'?' 的整数':'，最多两位小数')+'。仍显示上次有效结果。'
+   return false
+ }
+ result=calculate(p)
+ render(result,p)
+ return true
+}
+
+for(const [key,label] of Object.entries(nameMap)){
+ const b=document.createElement('button')
+ b.dataset.key=key
+ b.innerHTML='<span>'+label+'</span><b id="total-'+key+'"></b>'
+ b.onclick=()=>{if(result&&!invalid){role=key;renderRoles(result,state())}}
+ $('roles').append(b)
+}
+function amount(id,n){
+ const el=$(id)
+ el.className=tone(n)
+ el.textContent=signed(n)
+}
+function perStore(n,r){return Math.sign(n)*Math.round(Math.abs(n)/r.stores)}
+function describe(p){return p.basis==='return'?'增量回流':'合格核销'}
+function roleRows(r,p){
+ const unit=p.mode==='seat'?'席':'店'
+ const quantity=fmt(r.quantity)+unit
+ const services=r.boost.units+r.coach.units
+ const deliveryCost=r.boost.cost+r.coach.cost
+ const fees=r.boost.fee+r.coach.fee
+ const count=r.boost.served+r.coach.served
+ const boostFee=pct(cents(p.bp),p.bc)
+ const keep=boostFee-pct(boostFee,p.share)
+ let next='活动与交易通过验收后再按笔分成。'
+ if(r.platform>0&&r.shop<0)next='当前平台有结余，门店仍未回本。'
+ else if(r.platform<0&&p.boost&&keep>0){
+   const missing=Math.ceil(-r.platform/keep)
+   next='每笔加速净留 '+money(keep)+'，'+(missing+r.boost.units<=calculate({...p,br:100}).boost.units?'其他不变还需 '+fmt(missing)+' 笔合格加速订单才可保本。':'当前履约和退款条件下，即使支付率达到 100% 也无法保本。')
+ }
+ const costLabel=p.direct?'门店直采':'权益订阅'
+ const campName=describe(p)
+ return {
+  shop:{
+   title:'门店合计',
+   subtitle:fmt(r.stores)+' 家店 · '+fmt(r.seats)+' 个授权机位',
+   lines:[
+    ['新增上机贡献',fmt(p.hours*r.stores)+' 小时 × '+money(cents(p.hour)),r.uplift],
+    ['活动与服务分成','每笔渠道费的 '+fmt(p.share)+'%',r.storeShare],
+    [costLabel,quantity+' × '+money(cents(p.direct?p.cost:p.price)),-r.bill],
+    ['新增运维费',fmt(r.stores)+' 家店 × '+money(cents(p.staff)),-r.overhead]
+   ],
+   hint:'每店每月平均分成 '+money(perStore(r.storeShare,r))+'。店均结果只用于试算，正式分成需按本店实际核销和已履约订单计算。'
+  },
+  platform:{
+   title:'咪咕平台',
+   subtitle:p.direct?'门店直采 · 不计特权差价':'其他获权游戏 · 假设平台供给',
+   lines:[
+    ['特权订阅差额',p.direct?'平台不经手订阅':'收 '+money(r.subscription)+'，付 '+money(r.platformPurchase),r.subscription-r.platformPurchase],
+    ['活动渠道费',fmt(r.accepted)+' 笔'+campName+' × '+money(r.cpa),r.campaign.fee],
+    ['第三方佣金',fmt(services)+' 笔净实付服务',fees],
+    ['支付门店分成','每笔渠道费的 '+fmt(p.share)+'%',-r.storeShare],
+    ['平台运营成本','全店合计',-r.fixed]
+   ],
+   hint:'第三方净流水 '+money(r.boost.gmv+r.coach.gmv)+'，平台只计佣金。'+next
+  },
+  publisher:{
+   title:'活动厂商',
+   subtitle:campName+' · 预算 '+money(r.budget),
+   lines:[
+    ['计费前数量',p.basis==='return'?fmt(r.pool)+' ×（'+fmt(p.returned)+'% − '+fmt(p.natural)+'%）':'剔除重复与自然核销后',fmt(r.raw)+' 笔'],
+    ['合格数量','通过 '+fmt(p.accept)+'% 验收',fmt(r.qualified)+' 笔'],
+    ['可计费数量','每笔 '+money(r.cpa)+'，受预算限制',fmt(r.accepted)+' 笔'],
+    ['计费部分增量贡献','每笔 '+money(cents(p.worth)),r.addedValue],
+    ['活动支出','已用预算',-r.campaign.fee]
+   ],
+   hint:!r.budget?'预算为零，活动暂停。即使有潜在合格量，也不计费用和回报。':r.qualified>r.accepted?'预算不足，'+fmt(r.qualified-r.accepted)+' 笔未计费。只估算已购买且验收通过的增量贡献。':r.pool<(p.basis==='return'?p.dormant:p.claims)?'可归因数量已按菜单到达次数封顶。请核对全店样本量。':p.basis==='return'&&p.returned<=p.natural?'试验组回流率没有超过自然基线，不计费。':'剩余预算 '+money(r.budget-r.campaign.fee)+'。只计算活动增量，权益授权收入需另算。'
+  },
+  supplier:{
+   title:'第三方服务商合计',
+   subtitle:fmt(r.arrivals)+' 次菜单到达 · '+fmt(r.boost.eligible)+' 次可售加速 · '+fmt(services)+' 笔净实付',
+   lines:[
+    ['加速净流水',p.boost?fmt(r.boost.units)+' 笔 × '+money(r.boost.price):'未纳入',r.boost.gmv],
+    ['成人同玩净流水',p.coach?fmt(r.coach.units)+' 笔 × '+money(r.coach.price):'未纳入',r.coach.gmv],
+    ['渠道佣金','加速 '+money(r.boost.fee)+'，同玩 '+money(r.coach.fee),-fees],
+    ['履约成本','含退款订单，共 '+fmt(count)+' 笔',-deliveryCost]
+   ],
+   hint:'支付 '+fmt(r.boost.paid+r.coach.paid)+' 笔，履约 '+fmt(count)+' 笔，履约后退款 '+fmt(r.boost.refunds+r.coach.refunds)+' 笔。净流水已剔除未履约和退款金额。'
+  }
+ }
+}
+function renderRoles(r,p){
+ const item=roleRows(r,p)[role]
+ pressed($('roles'),role)
+ for(const k of Object.keys(nameMap))amount('total-'+k,r[k])
+ $('roleInfo').innerHTML='<strong>'+item.title+'</strong> · '+item.subtitle
+ $('ledger').innerHTML=item.lines.map(([title,detail,cash])=>'<div class="stat"><div><b>'+title+'</b><small>'+detail+'</small></div><strong>'+(typeof cash==='number'?signed(cash):cash)+'</strong></div>').join('')
+ $('roleHint').textContent=item.hint
+}
+function comparisons(p){
+ const changeKey=p.direct?'cost':'price'
+ const discount=Math.min(p[changeKey],p.mode==='seat'?1:p.seats)
+ return [
+  ['特权单价下调','每'+(p.mode==='seat'?'席':'店')+' 减 '+money(cents(discount)),{[changeKey]:p[changeKey]-discount}],
+  ['无活动预算','暂停厂商投放',{budget:0}],
+  ['不接第三方服务','移除交易及分成',{boost:false,coach:false}],
+  ['只保留特权','无活动、无交易',{budget:0,boost:false,coach:false}],
+  ['新增机时提高 10%','每店 '+fmt(Math.round(p.hours*1.1))+' 小时',{hours:Math.round(p.hours*1.1)}]
+ ].map(([title,detail,patch])=>[title,detail,calculate({...p,...patch})])
+}
+function render(r,p){
+ $('scope').textContent=fmt(r.stores)+' 家店 · 每店 '+fmt(p.seats)+' 个授权机位'
+ amount('shop',perStore(r.shop,r))
+ const gap=r.target===null?null:r.target-p.hours
+ $('verdict').textContent=r.target===null?'每小时边际贡献为零，仅增加时长无法保本。':
+ gap>0?'每店还需增加 '+fmt(gap)+' 个付费机时，平均每席每天约 '+fmt(gap*2/p.seats)+' 分钟。':
+ r.target===0?'渠道分成已覆盖全部特权和运维费用。':
+ r.shop===0?'按当前新增时长刚好保本。':'新增机时已覆盖成本，超过整小时保本线 '+fmt(-gap)+' 小时。'
+ $('goal').textContent=r.target===null?'当前无法保本':'保本线 '+fmt(r.target)+' 小时 / 店'
+ const full=Number($('slider').max)
+ let max=Math.min(500000,Math.max(400,Math.ceil(Math.max(p.hours,r.target||0)*1.18/100)*100))
+ if(document.activeElement===$('slider')&&p.hours<full)max=full
+ $('slider').max=max
+ $('slider').value=p.hours
+ $('mark').hidden=r.target===null||r.target>max
+ $('mark').style.left='calc('+r.target/max*100+'% + '+(10-r.target/max*20)+'px)'
+ $('fill').style.width='calc('+p.hours/max*100+'% + '+(10-p.hours/max*20)+'px)'
+ $('scale').textContent=fmt(max)+' 小时'
+ $('hourValue').textContent=money(perStore(r.uplift,r))
+ $('shop-share').textContent=money(perStore(r.storeShare,r))
+ $('shopCost').textContent=money(perStore(r.bill+r.overhead,r))
+ $('tag-base').textContent=fmt(r.visits)+' 次上机'
+ $('tag-rights').textContent=p.direct?'门店直采':'其他获权产品'
+ $('tag-campaign').textContent=r.budget?fmt(r.accepted)+' 笔计费':'无预算'
+ $('tag-boost').textContent=p.boost?fmt(r.boost.units)+' 笔净实付':'关闭'
+ $('tag-coach').textContent=p.coach?fmt(r.coach.units)+' 笔净实付':'关闭'
+ $('tag-fees').textContent='门店 '+fmt(p.share)+'%'
+ const base={...defaults,...scenarioValues[current]}
+ $('scenarioName').textContent=scenarioNames[current]+(Object.entries(p).some(([k,v])=>v!==base[k])?' · 已调整':' · 示例')
+ renderRoles(r,p)
+ $('matrix').innerHTML='<div>当前条件</div><div>每店月贡献<b>'+signed(perStore(r.shop,r))+'</b></div><div>平台月贡献<b>'+signed(r.platform)+'</b></div>'+
+ comparisons(p).map(([title,detail,v])=>{
+   const a=perStore(v.shop,v),b=perStore(r.shop,r)
+   const value=(n,delta)=>'<div><strong>'+signed(n)+'</strong><small class="'+tone(delta)+'">'+(delta?'变化 '+signed(delta):'无变化')+'</small></div>'
+   return '<div>'+title+'<small>'+detail+'</small></div>'+value(a,a-b)+value(v.platform,v.platform-r.platform)
+ }).join('')
+ $('ceiling').textContent=r.maxPrice<0?'即使免除特权费用，当前上机贡献和分成仍无法覆盖门店新增运维费。':'按当前机时与渠道分成，门店要保本，每'+(p.mode==='seat'?'个机位':'家店')+'每月可承担的特权费用上限为 '+money(r.maxPrice)+'。'
+}
+function assumptions(){
+ const p=state()
+ return [
+  ...forms.map(f=>[f.title,f.type==='flip'?(p[f.key]?'是':'否'):f.values[p[f.key]]]),
+  ...fields.filter(f=>f.when(p)).map(f=>[f.title,p[f.key],f.unit])
+ ]
+}
+function printValues(){
+ if(!result||invalid)return
+ $('printParams').innerHTML='<h2>本月试算假设 · '+$('scenarioName').textContent+'</h2><p>金额均按人民币元计。未含税项，不能作为真实报价、签约结果或利润预测。</p>'+assumptions().map(([k,v,u])=>'<div class="stat">'+k+'<b>'+v+(u?' '+u:'')+'</b></div>').join('')
+}
+window.addEventListener('beforeprint',printValues)
+$('print').onclick=()=>window.print()
+$('export').onclick=()=>{
+ if(!result||invalid)return
+ const p=state(),r=result
+ const rows=[['游戏特权与服务测算（月度示例）',$('scenarioName').textContent],['以下为试算结果，金额单位为人民币元，并非真实报价或利润'],['每店净贡献',(perStore(r.shop,r)/100).toFixed(2)],['每店保本小时',r.target??'当前无法保本'],['每计费单位特权成本上限',r.maxPrice>=0?(r.maxPrice/100).toFixed(2):'零费用也未回本'],[],['角色','合计贡献']]
+ for(const [k,v] of Object.entries(nameMap))rows.push([v,(r[k]/100).toFixed(2)])
+ rows.push([],['角色','项目','依据','结果'])
+ for(const [k,v] of Object.entries(roleRows(r,p))){
+   for(const [title,detail,cash] of v.lines)rows.push([nameMap[k],title,detail,typeof cash==='number'?(cash/100).toFixed(2):cash])
+ }
+ rows.push([],['替代条件','说明','每店净贡献','平台月贡献'])
+ for(const [k,d,x] of comparisons(p))rows.push([k,d,(perStore(x.shop,x)/100).toFixed(2),(x.platform/100).toFixed(2)])
+ rows.push([],['输入','数值','单位'],...assumptions())
+ const csv=rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
+ const link=document.createElement('a')
+ link.href=url
+ link.download='游戏特权与服务月度测算_'+scenarioNames[current]+'.csv'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+loadScenario('mid')
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+.acctHeading svg {
+  color: var(--mute);
+}
+.acctHeading:hover svg {
+  color: var(--bright);
+}
+.modal.accountModal {
+  width: min(548px, 94vw);
+}
+.accountModal .inside > h2 {
+  margin-bottom: 16px;
+}
+.acctChoices {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+button.acctChoice,
+button.acctTry {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 13px;
+  width: 100%;
+  padding: 16px;
+  background: #ffffff0c;
+  border-radius: 15px;
+}
+button.acctChoice:hover,
+button.acctTry:hover {
+  background: #ffffff16;
+}
+.acctBadge,
+.acctPlay {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+.acctBadge.acct-steam {
+  background: #245683;
+  color: #e0f4ff;
+}
+.acctBadge.acct-wegame {
+  background: #ffba38;
+  color: #2e2513;
+}
+.acctName,
+.acctTry > span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+}
+.acctName b {
+  font-size: 16px;
+}
+.acctAction,
+.acctTry > svg {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--lime);
+}
+.acctAction {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  font-size: 14px;
+}
+.acctScope {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mute);
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 14px;
+}
+.acctScope svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.acctPanel .acctBack {
+  color: var(--lime);
+  margin: -5px 0 11px;
+}
+.acctProvider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 16px;
+}
+.acctProvider h3 {
+  font-size: 20px;
+}
+.acctProvider small {
+  display: block;
+}
+.acctIntro,
+.acctHelp p,
+.acctError {
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.acctImport {
+  display: flex;
+  gap: 10px 18px;
+  align-items: center;
+  margin-top: 19px;
+  flex-wrap: wrap;
+}
+.acctImport a.text {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lime);
+}
+.acctError {
+  color: #ff9b9b;
+}
+.acctHelp {
+  margin: 14px 0 18px;
+}
+.acctHelp summary {
+  font-size: 13px;
+  color: var(--soft);
+  cursor: pointer;
+  padding-block: 5px;
+}
+.acctHelp summary:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.acctHelp p {
+  font-size: 13px;
+}
+.acctHelp pre {
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  border-radius: 9px;
+  margin: 7px 0 0;
+  background: #161618;
+  color: var(--soft);
+}
+.acctPlay {
+  width: 33px;
+  height: 33px;
+  color: var(--lime);
+  background: #62adff19;
+  border-radius: 50%;
+}
+.acctPlay svg {
+  margin-left: 2px;
+}
+.acctStats {
+  display: flex;
+  gap: 2px 13px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.acctList {
+  margin: 12px 0;
+  border-radius: 14px;
+  max-height: clamp(154px, 36dvh, 254px);
+  overflow-y: auto;
+  background: #ffffff09;
+}
+.acctList .acctLine {
+  display: flex;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  width: 100%;
+  font-size: 14px;
+}
+.acctLine + .acctLine {
+  border-top: 1px solid #ffffff0b;
+}
+.acctList button:hover {
+  background: #ffffff0b;
+}
+.acctList button:focus-visible {
+  outline-offset: -2px;
+}
+.acctLine span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-right: auto;
+}
+.acctLine small {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.acctLine svg,
+.acctLine img {
+  color: var(--mute);
+  flex-shrink: 0;
+}
+.acctToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  gap: 8px;
+  padding-block: 4px;
+}
+@media (max-width: 460px) {
+  button.acctChoice,
+  button.acctTry {
+    padding: 12px;
+    gap: 10px;
+  }
+  .acctName small,
+  .acctTry small {
+    font-size: 12px;
+  }
+  .acctBadge {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .acctImport {
+    gap: 8px;
+  }
+  .acctImport .primary {
+    width: 100%;
+  }
+  .acctImport a.text {
+    margin: auto;
+  }
+  .acctList .acctLine {
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .acctLine small {
+    font-size: 12px;
+  }
+  .acctPanel .actions {
+    gap: 8px;
+  }
+}

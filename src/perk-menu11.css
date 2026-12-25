@@ -1,0 +1,237 @@
+.homeRoute .top:has(.perk-anchor11) {
+  z-index: 8;
+}
+.perk-menu11 {
+  position: relative;
+  pointer-events: auto;
+  flex: none;
+}
+.perk-trigger11 {
+  display: flex;
+  height: 35px;
+  padding: 0 14px;
+  gap: 7px;
+  border-radius: 100px;
+  box-shadow: inset 0 0 0 1px #ffd38c24;
+  background-color: #edbf6a12;
+  color: #f7d99d;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 520;
+}
+.perk-trigger11:is(:hover, [aria-expanded='true']) {
+  background-color: #f4c98024;
+  color: #ffe6b4;
+}
+.perk-anchor11 {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(392px, calc(100vw - 28px));
+  padding-top: 9px;
+  pointer-events: auto;
+}
+.perk-panel11 {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #fafafa;
+  background: linear-gradient(160deg, #ffe4b20b, transparent 29%), #242427ef;
+  border: 1px solid #ffffff22;
+  border-radius: 21px;
+  padding: 8px;
+  box-shadow:
+    0 12px 52px #0008,
+    0 2px 12px #0002;
+  backdrop-filter: blur(36px) saturate(150%);
+  -webkit-backdrop-filter: blur(36px) saturate(150%);
+  max-height: calc(100vh - 84px);
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.perk-panel11 button {
+  font-weight: 500;
+  border-radius: 12px;
+  text-align: left;
+}
+.perk-panel11 button:hover {
+  background-color: #ffffff0e;
+}
+.perk-panel11 button:focus-visible {
+  outline-offset: -2px;
+}
+.perk-heading11 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 3px 6px 10px;
+}
+.perk-heading11 strong {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  font-weight: 610;
+}
+.perk-heading11 small {
+  font-size: 11px;
+  color: #b8b8bf;
+}
+.perk-heading11 button {
+  margin-left: auto;
+  color: #f4d69e;
+  padding: 6px 5px 6px 9px;
+  font-size: 12px;
+  gap: 1px;
+}
+.perk-row11 {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px;
+  gap: 12px;
+}
+.perk-row11 img {
+  flex: none;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.perk-row11 span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.perk-row11 b {
+  font-weight: 575;
+  font-size: 14px;
+}
+.perk-row11 em {
+  font-size: 11px;
+  color: #fad795;
+  font-style: normal;
+  margin-left: 8px;
+}
+.perk-row11 small {
+  color: #c2c2ca;
+  font-size: 12.5px;
+  font-weight: 420;
+  text-wrap: pretty;
+}
+.perk-row11 > svg,
+.perk-skins11 > svg {
+  margin-left: auto;
+  color: #a2a2ac;
+  flex: none;
+}
+button.perk-skins11 {
+  display: flex;
+  width: 100%;
+  padding: 7px 10px;
+  gap: 10px;
+  font-size: 13px;
+  color: #f3d399;
+}
+.perk-skins11 span {
+  display: inline-flex;
+}
+.perk-skins11 img {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #313134;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 9px;
+}
+.perk-skins11 img + img {
+  margin-left: -8px;
+}
+.perk-lines11 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff16;
+  margin: 8px 8px 0;
+  padding: 11px 0 4px;
+  font-size: 12.5px;
+}
+.perk-lines11 span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: #c5c5ce;
+  white-space: nowrap;
+}
+.perk-lines11 span svg {
+  color: #92cfff;
+}
+.perk-lines11 > div {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.perk-lines11 button {
+  background-color: #ffffff0a;
+  min-height: 31px;
+  padding: 4px 5px 4px 7px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.perk-lines11 button img {
+  border-radius: 5px;
+}
+.perk-lines11 button svg {
+  color: #bcbcc6;
+}
+@media (max-width: 640px) {
+  .perk-menu11 {
+    position: static;
+  }
+  .perk-anchor11 {
+    width: min(392px, 100%);
+    padding-top: 2px;
+  }
+  .perk-trigger11 {
+    padding: 0 11px;
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 388px) {
+  .perk-row11 {
+    gap: 9px;
+    padding: 8px 7px;
+  }
+  .perk-row11 img {
+    width: 34px;
+    height: 34px;
+  }
+  .perk-heading11 {
+    gap: 6px;
+    margin-left: 7px;
+  }
+  .perk-heading11 strong {
+    font-size: 15px;
+  }
+  .perk-heading11 small {
+    font-size: 10px;
+  }
+  .perk-panel11 {
+    padding: 6px;
+  }
+  .perk-lines11 {
+    margin-inline: 6px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .perk-panel11 {
+    transform-origin: 80% top;
+    animation: perk-reveal11 0.15s ease-out;
+  }
+  @keyframes perk-reveal11 {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+    }
+  }
+}

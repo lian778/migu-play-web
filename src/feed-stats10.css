@@ -1,0 +1,82 @@
+.feedStats10 .mk-split button {
+  min-height: 32px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.feedStats10 .fs-clear {
+  display: flex;
+  gap: 16px;
+}
+.feedStats10 .fs-clear button:last-child {
+  color: #ff968a;
+}
+.feedStats10 table {
+  width: 100%;
+  border-spacing: 0;
+  background: var(--bar);
+  text-align: right;
+  border-radius: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.feedStats10 :is(th, td) {
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--line);
+  width: 18%;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.feedStats10 th:first-child {
+  width: 46%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.feedStats10 thead {
+  font-size: 13px;
+  color: var(--mute);
+}
+.feedStats10 tbody button {
+  min-height: 26px;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+.feedStats10 button:hover,
+.feedStats10 button[aria-expanded='true'] {
+  color: var(--lime);
+}
+.feedStats10 button[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.feedStats10 .fs-item {
+  background: #0002;
+  font-size: 13px;
+  color: var(--soft);
+}
+.feedStats10 .fs-item th {
+  padding-left: 39px;
+}
+.feedStats10 tfoot > tr > * {
+  border: none;
+  font-weight: 620;
+}
+@media (max-width: 650px) {
+  .feedStats10 :is(th, td) {
+    font-size: 12px;
+    padding: 9px 5px;
+    width: auto;
+  }
+  .feedStats10 th:first-child {
+    width: auto;
+    padding-left: 10px;
+  }
+  .feedStats10 .fs-item th {
+    padding-left: 18px;
+  }
+  .feedStats10 tr > :last-child {
+    padding-right: 10px;
+  }
+  .feedStats10 tbody button {
+    gap: 3px;
+  }
+}

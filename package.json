@@ -1,0 +1,24 @@
+{
+  "name": "migu-play-web",
+  "version": "19.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node server.mjs",
+    "test": "node --test *.test.mjs"
+  },
+  "dependencies": {
+    "@dicebear/adventurer": "^9.4.3",
+    "@dicebear/core": "^9.4.3",
+    "@fontsource-variable/bricolage-grotesque": "5.3.1",
+    "hls.js": "1.7.5",
+    "lucide-react": "0.562.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1",
+    "vite": "7.3.0"
+  }
+}
