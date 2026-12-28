@@ -205,10 +205,18 @@
   }
 }
 /* Absolutely positioned in the existing hero. No extra space above the game hub. */
+.gameDetails .theater.detail::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--gutter)) auto;
+  height: 140px;
+  pointer-events: none;
+  background: linear-gradient(#090a1199, #090a1140 55%, transparent);
+}
 .gameDetails .reviewHint20 {
   display: block;
   position: absolute;
-  right: var(--gutter, 3.6%);
+  right: 0;
   bottom: 67px;
   max-width: min(37%, 315px);
   z-index: 2;
@@ -252,7 +260,6 @@
 @media (max-width: 1100px) {
   .gameDetails .reviewHint20 {
     bottom: 65px;
-    right: 3%;
     max-width: 36%;
     padding: 9px 12px;
   }
@@ -262,7 +269,6 @@
 }
 @media (max-width: 700px) {
   .gameDetails .reviewHint20 {
-    right: 4%;
     bottom: 80px;
     border-radius: 20px;
     padding: 7px 10px;
@@ -275,21 +281,53 @@
   }
 }
 @media (max-width: 590px) {
+  /* Keep both controls in the existing eyebrow row, above even a full-width game title. */
+  .gameDetails .theater.detail .mediaControls {
+    top: 55px;
+    bottom: auto;
+    z-index: 2;
+  }
+  .gameDetails .theater.detail .mediaControls .sq {
+    height: 30px;
+    width: 32px;
+  }
+  .gameDetails .theater.detail .mediaControls small[role='status'] {
+    position: absolute;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
   .gameDetails .reviewHint20 {
     bottom: auto;
-    top: 66px;
-    right: 103px;
-    padding: 6px 9px;
+    top: 55px;
+    right: 78px;
+    height: 30px;
+    padding: 0 10px;
+  }
+  .gameDetails .detail:has(.mediaControls button:only-of-type) .reviewHint20 {
+    right: 40px;
   }
   .gameDetails .reviewHint20 span {
     font-size: 11px;
   }
   .gameDetails .detail:has(.reviewHint20) .spotInfo .english {
     display: block;
-    max-width: calc(100vw - 230px);
+    max-width: calc(100cqw - 194px);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .gameDetails .detail:has(.reviewHint20):has(.mediaControls button:only-of-type) .spotInfo .english {
+    max-width: calc(100cqw - 156px);
+  }
+}
+@media (max-width: 365px) {
+  .gameDetails .detail:has(.reviewHint20) .spotInfo .english {
+    visibility: hidden;
+  }
+  .gameDetails .detail .reviewHint20 {
+    left: 0;
+    right: auto;
   }
 }
 @media (max-height: 855px) and (min-width: 980px) {
@@ -531,6 +569,7 @@ dialog.modal.milaPanel20 {
   background: currentColor;
 }
 .speak20 svg {
+  width: 16px;
   margin-right: 2px;
 }
 .milaPanel20 button:hover,
@@ -595,6 +634,11 @@ dialog.modal.milaPanel20 {
   font-weight: 720;
   text-wrap: pretty;
 }
+.milaReply20 .phrase201 {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+}
 .fact20 {
   display: grid;
   gap: 3px;
@@ -630,6 +674,7 @@ dialog.modal.milaPanel20 {
   border-radius: 9px;
   padding: 5px 8px;
 }
+.milaLoot20 b { width: 100%; font-weight: 600; color: #fff2f3; }
 .milaLoot20 small {
   width: 100%;
   font-size: 11.5px;
@@ -794,7 +839,7 @@ dialog.modal.milaPanel20 {
     animation: milaPose20 0.38s cubic-bezier(0.2, 0.8, 0.38, 1.1);
   }
   .speak20.on i {
-    animation: milaWave20 0.5s ease-in-out infinite alternate;
+    transition: height 55ms linear;
   }
   .heroMila20 .fx20 b {
     animation: milaSpark20 2.4s ease-in-out infinite;
@@ -832,11 +877,6 @@ dialog.modal.milaPanel20 {
   }
   85% {
     translate: 0 -1%;
-  }
-}
-@keyframes milaWave20 {
-  to {
-    scale: 1 0.3;
   }
 }
 @keyframes milaSpark20 {
@@ -1013,25 +1053,6 @@ dialog.modal.milaPanel20 {
   }
   .roastBtn20 .persona20 {
     width: 25px;
-  }
-}
-@media (max-width: 590px) {
-  .gameDetails .reviewHint20 {
-    top: 60px;
-    right: calc(4% + 84px);
-    padding: 4px 8px;
-  }
-  .reviewHint20 span {
-    line-height: 15px;
-  }
-}
-@media (max-width: 365px) {
-  .gameDetails .detail:has(.reviewHint20) .spotInfo .english {
-    visibility: hidden;
-  }
-  .gameDetails .reviewHint20 {
-    left: 4%;
-    right: auto;
   }
 }
 .rc-page .rc-routing {

@@ -43,7 +43,7 @@ export function challenge18(event, match) {
       ? 'K/D ' + value.toFixed(2)
       : match.kills + ' / ' + target + ' 击杀'
   const reward = event.earned
-    ? '网费已到账'
+    ? '本期奖励已领取'
     : event.remaining
       ? '达标送 ¥' + event.cents / 100 + ' 网费'
       : '奖励已发完'

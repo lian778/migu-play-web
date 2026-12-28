@@ -10,10 +10,12 @@ import {
   Wallet,
   Cloud,
   Gamepad,
+  Gift,
   LogOut,
 } from 'lucide-react'
 import { Identity16 } from './Identity16'
 import { MyEvents17 } from './Events17'
+import { useWallet20, useRewards20 } from './Gifts20'
 import { SyncStatus17 } from './Billing17'
 import { GameSettings17 } from './GameSettings17'
 import { ownedGames } from './accountData'
@@ -76,6 +78,9 @@ export function MyHub17({ children }) {
 }
 function Overview17() {
   const { data, pref, open, nav, events17: s, billing17: b } = useApp()
+  const viewWallet = useWallet20()
+  const { states } = useRewards20()
+  const ready = Object.values(states).filter((stage) => stage === 'ready').length
   const linked = ownedGames(pref).filter((g) => !g.demo)
   const saved = new Set([...Object.keys(pref.games17 || {}), ...Object.keys(pref.display8 || {})])
   const balance = s.offline || s.loading ? '—' : '¥ ' + (s.balance / 100).toFixed(2)
@@ -108,6 +113,13 @@ function Overview17() {
               tone="green"
               value={balance}
               onClick={() => nav('space/rewards')}
+            />
+            <Row17
+              glyph={Gift}
+              label="我的礼包"
+              tone="gold"
+              value={ready ? ready + ' 份待兑换' : ''}
+              onClick={viewWallet}
             />
             <Row17 glyph={Gamepad} label="游戏数据与成就" tone="blue" onClick={() => nav('records')} />
             <Row17 glyph={ChartNoAxesColumn} label="游戏报告" tone="purple" onClick={() => nav('reports')} />

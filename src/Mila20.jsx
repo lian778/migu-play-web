@@ -10,6 +10,7 @@ import {
   VolumeX,
   Volume2,
   AudioLines,
+  Square,
   Headphones,
   Check,
   Crosshair,
@@ -21,9 +22,11 @@ import { games, catalog } from './data'
 import { played, minutesOf } from './recordSeed'
 import { previousMatches19, records19, supported19 } from './records19'
 import { reviews20 } from './steamReviews20'
-import { giftItems20, useGift20, GiftDialog20, useRewards20 } from './Gifts20'
+import { giftItems20, useGift20, GiftDialog20, useRewards20, useWallet20 } from './Gifts20'
 import { lines20 } from './lines20'
 import { roast20, resolve20 } from './milaLogic20'
+import { useActions201 } from './MilaActions201'
+import { levels201 } from './voiceEnvelope201'
 import './mila20.css'
 
 const Voice = createContext(null)
@@ -32,9 +35,9 @@ const reviewed = catalog.filter((g) => reviews20(g.id))
 function here(page, slide, plays, hoverId) {
   const route = page.split('/')
   const game =
-    route[0] === 'game' || route[0] === 'records'
+    ['game', 'records', 'performance'].includes(route[0])
       ? route[1]
-      : route[1] === 'stats'
+      : route[1] === 'stats' || route[0] === 'mall'
         ? route[2]
         : route[0] === 'reports'
           ? plays.find((p) => p.uid === route[1])?.game
@@ -63,6 +66,7 @@ export function MilaProvider20({ children, reveal }) {
     [request, setRequest] = useState(null)
   function stop() {
     if (audio.current) {
+      audio.current.onplaying = audio.current.onended = audio.current.onerror = null
       audio.current.pause()
       audio.current = null
     }
@@ -71,7 +75,8 @@ export function MilaProvider20({ children, reveal }) {
   function play(key) {
     stop()
     if (!lines20[key] || document.hidden) return
-    const track = new Audio('/art/mila20/voice/' + key + '.mp3')
+    const track = new Audio('/art/mila20/voice/' + key + '.mp3?v=201')
+    track.dataset.line = key
     audio.current = track
     track.volume = 0.8
     track.onplaying = () => {
@@ -80,12 +85,13 @@ export function MilaProvider20({ children, reveal }) {
     track.onended = () => {
       if (audio.current === track) stop()
     }
-    track.play().catch(() => {
-      if (audio.current === track) {
-        stop()
-        toast('本次语音未能播放，点击喇叭重试')
-      }
-    })
+    const fail = () => {
+      if (audio.current !== track) return
+      stop()
+      toast('本次语音未能播放，点声波重试')
+    }
+    track.onerror = fail
+    track.play().catch(fail)
   }
   function toggle(key) {
     try {
@@ -93,12 +99,15 @@ export function MilaProvider20({ children, reveal }) {
     } catch {}
     enable(!sound)
     if (sound) stop()
-    else play(key)
+    else if (audio.current?.dataset.line !== key) play(key)
   }
   function chat(id = game, kind = 'hi', stat = null) {
     reveal(false)
-    stop()
-    setRequest({ id, kind, stat, page })
+    // Expanding the same recap must not interrupt the punchline or start it over.
+    const resume = stat?.title === '本局' && kind === 'roast' &&
+      audio.current?.dataset.line === roast20(id, stat.active, stat.rows)?.key
+    if (!resume) stop()
+    setRequest({ id, kind, stat, page, resume })
   }
   function dismiss() {
     stop()
@@ -112,13 +121,15 @@ export function MilaProvider20({ children, reveal }) {
       if (document.hidden) stop()
     }
     document.addEventListener('visibilitychange', pause)
+    window.addEventListener('pagehide', stop)
     return () => {
+      window.removeEventListener('pagehide', stop)
       document.removeEventListener('visibilitychange', pause)
-      audio.current?.pause()
+      stop()
     }
   }, [])
   return (
-    <Voice.Provider value={{ chat, game, sound, toggle, playing, play, stop }}>
+    <Voice.Provider value={{ chat, game, sound, toggle, playing, play, stop, audio }}>
       {children}
       {request && request.page === page && <MilaPanel key={request.page} start={request} dismiss={dismiss} />}
     </Voice.Provider>
@@ -266,7 +277,7 @@ function AudioToggle({ line }) {
       className="audioToggle20"
       aria-pressed={sound}
       aria-label={text}
-      title={text}
+      title={sound ? '关闭后续自动播放' : '开启后自动播放米辣的回复'}
       onClick={() => toggle(line)}
     >
       {sound ? <Volume2 size={16} /> : <VolumeX size={16} />}
@@ -275,19 +286,40 @@ function AudioToggle({ line }) {
   )
 }
 function Speak({ line }) {
-  const { sound, playing, play, stop, toggle } = useMila()
+  const { playing, play, stop, audio } = useMila()
+  const bars = useRef(null)
   const on = playing === line
+  const heights = [7, 14, 9, 16, 6, 10, 13, 8]
+  useEffect(() => {
+    const track = audio.current
+    const data = levels201[line]
+    if (!on || !data || !track || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Follow actual playback, including natural silences and variable-length lines.
+    const elements = bars.current.querySelectorAll('i')
+    const paint = () => {
+      const t = Math.floor(track.currentTime * 20)
+      elements.forEach((bar, i) => {
+        const volume = parseInt(data[t + i - 4] || '0', 16)
+        bar.style.height = 3 + volume + 'px'
+      })
+    }
+    paint()
+    const timer = setInterval(paint, 50)
+    return () => {
+      clearInterval(timer)
+      elements.forEach((bar, i) => { bar.style.height = heights[i] + 'px' })
+    }
+  }, [on, line])
   return (
     <button
+      ref={bars}
       className={'speak20' + (on ? ' on' : '')}
-      onClick={() => (!sound ? toggle(line) : on ? stop() : play(line))}
-      aria-label={on ? '停止播放' : sound ? '重播语音' : '开启语音并播放'}
-      title={sound ? '重播或暂停' : '开启语音，后续点评自动播放'}
+      onClick={() => (on ? stop() : play(line))}
+      aria-label={on ? '停止播放' : '只听这一句'}
+      title={on ? '停止播放' : '只听这一句，不改变语音设置'}
     >
-      <AudioLines size={16} />
-      {[7, 14, 9, 16, 6, 10, 13, 8].map((h, n) => (
-        <i key={n} style={{ height: h, animationDelay: -n * 0.13 + 's' }} />
-      ))}
+      {on ? <Square size={12} fill="currentColor" /> : <AudioLines size={16} />}
+      {heights.map((h, n) => <i key={n} style={{ height: h }} />)}
     </button>
   )
 }
@@ -331,9 +363,12 @@ const modes = [
 function MilaPanel({ start, dismiss }) {
   const { journal, nav, open } = useApp()
   const { states } = useRewards20()
-  const { sound, play, playing, stop } = useMila()
+  const { sound, play, playing, stop, toggle } = useMila()
+  const viewWallet = useWallet20()
+  const stage = useRef(null)
   const [ask, update] = useState(start)
   const { id, kind } = ask
+  const contextual = useActions201(id, kind, dismiss)
   const gift = useGift20(id)
   const review = reviews20(id)
   const g = games[id]
@@ -354,7 +389,7 @@ function MilaPanel({ start, dismiss }) {
     if (kind === 'library') return start.stat.key
     if (isData && !info) return 'noData'
     if (kind === 'roast') return info.key
-    if (kind === 'coach') return 'tip'
+    if (kind === 'coach') return info.tipKey
     if (kind === 'gift' && !canGift) return !remaining.length ? 'done' : gift.item ? 'again' : 'noGift'
     if (isReview && !review) return 'noReview'
     return kind
@@ -371,14 +406,21 @@ function MilaPanel({ start, dismiss }) {
           : 'idle'
   function send(next, game = id) {
     type('')
-    update({ kind: next === 'library' ? 'hi' : next, id: game })
+    if (next === 'mute') {
+      if (sound) toggle(line)
+      else stop()
+      return
+    }
+    update({ kind: next === 'library' ? 'time' : next, id: game })
   }
   function go(path) {
     dismiss()
     nav(path)
   }
   useEffect(() => {
-    if (sound) play(line)
+    const dialog = stage.current?.closest('dialog')
+    if (dialog) dialog.scrollTop = 0
+    if (sound && !ask.resume) play(line)
     return stop
   }, [ask])
   function take() {
@@ -390,7 +432,21 @@ function MilaPanel({ start, dismiss }) {
     detail,
     cta,
     action
-  if (kind === 'library') {
+  if (contextual) {
+    intro = contextual.intro
+    detail = contextual.detail
+    cta = contextual.cta
+    action = contextual.action
+  } else if (kind === 'wallet') {
+    intro = '我的礼包'
+    const pending = Object.values(states).filter((x) => x === 'ready').length
+    detail = pending ? '有 ' + pending + ' 份奖励待兑换。' : '目前没有待兑换的奖励。'
+    cta = '打开我的礼包'
+    action = () => {
+      dismiss()
+      viewWallet()
+    }
+  } else if (kind === 'library') {
     intro = start.stat.fact
     detail = start.stat.summary
     cta = info ? '锐评战绩' : review ? '听听差评' : '去游戏页'
@@ -400,7 +456,7 @@ function MilaPanel({ start, dismiss }) {
     if (gift.item) {
       const pack = gift.item
       caption = canGift
-        ? '开局前，先把这份' + pack.title.split(' · ').at(-1) + '收下。'
+        ? lines20.gift
         : kind === 'sent'
           ? lines20.sent
           : gift.stage === 'ready'
@@ -408,6 +464,7 @@ function MilaPanel({ start, dismiss }) {
             : '这一份已经用掉啦。'
       detail = (
         <div className="milaLoot20">
+          <b>{pack.title.split(' · ').at(-1)}</b>
           {pack.items.map(([Glyph, name, n]) => (
             <span key={name}>
               <Glyph size={15} />
@@ -429,7 +486,7 @@ function MilaPanel({ start, dismiss }) {
     } else caption = lines20[line]
   } else if (isReview) {
     intro = 'Steam 差评集锦'
-    caption = review?.summary || '这款还没收录高赞差评，不能硬黑。'
+    caption = review?.summary || lines20.noReview
     if (!review) detail = '换一款，看看有人为什么按下「不推荐」。'
   } else if (isData) {
     intro =
@@ -454,11 +511,10 @@ function MilaPanel({ start, dismiss }) {
             : '查看战绩分析'
         action = cta === '返回战绩' ? dismiss : () => go('services/stats/' + id)
       }
-    } else caption = '这款暂时没有对局记录，我不拿别人的数据逗你。'
+    } else caption = lines20.noData
   } else if (kind === 'squad' || kind === 'services') {
     intro = kind === 'squad' ? '找个搭子' : '游戏服务'
     if (kind === 'services') {
-      caption = '想找陪练、租号，还是给游戏加速？我带你去服务中心。'
       cta = '打开服务中心'
       action = () => go('services')
     } else {
@@ -488,7 +544,7 @@ function MilaPanel({ start, dismiss }) {
           : []
   return (
     <Modal wide={'milaPanel20' + (full ? ' long20' : '')} onClose={dismiss}>
-      <div className="milaStage20">
+      <div className="milaStage20" ref={stage}>
         <div className="milaBar20">
           <strong>
             米辣 <i>AI</i>
@@ -533,7 +589,13 @@ function MilaPanel({ start, dismiss }) {
             <em>{intro}</em>
             <Speak line={line} />
           </div>
-          <h2>{caption}</h2>
+          <h2>
+            {caption === lines20[line] && caption
+              ? caption.split(/(?<=[。？！，])/u).filter(Boolean).map((phrase, i) => (
+                  <span className="phrase201" key={i}>{phrase}</span>
+                ))
+              : caption}
+          </h2>
           {detail && <div className="fact20">{detail}</div>}
           {cta && (
             <button className="milaCta20" onClick={action}>
@@ -569,7 +631,7 @@ function MilaPanel({ start, dismiss }) {
           onSubmit={(e) => {
             e.preventDefault()
             if (!text.trim()) return
-            const result = resolve20(text, catalog, id)
+            const result = resolve20(text, catalog, id, kind)
             send(result.kind, result.id)
           }}
         >

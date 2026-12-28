@@ -236,6 +236,7 @@ function Art10({ item }) {
 
 function FeedCard({ item, stage, onShow, dismiss, personal, claim, height }) {
   const card = useRef(null)
+  const { covered } = useApp()
   const { id, title, category, game, ratio, sub } = item
   const Type = types[category]
   const playable = category === pick && !!films[game]
@@ -261,10 +262,14 @@ function FeedCard({ item, stage, onShow, dismiss, personal, claim, height }) {
                   ? '领礼包'
                   : '查看详情'
   useEffect(() => {
-    if (personal) return
+    if (personal || covered) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.5 && !document.hidden) {
+        if (
+          entry.intersectionRatio >= 0.5 &&
+          !document.hidden &&
+          !document.querySelector('dialog[open]')
+        ) {
           trackFeed10('view', item)
           stop()
         }
@@ -282,11 +287,22 @@ function FeedCard({ item, stage, onShow, dismiss, personal, claim, height }) {
     document.addEventListener('visibilitychange', observe)
     observe()
     return stop
-  }, [id, personal])
-  const details = { onClick: () => onShow(item), 'aria-label': title + ' ' + action }
+  }, [id, personal, covered])
+  const details = {
+    onClick: (event) => {
+      // The first click can switch this very button from claim to details.
+      if (item.items && event.detail > 1) return
+      onShow(item)
+    },
+    'aria-label': title + ' ' + action,
+  }
+  const status = personal && { joined: '已报名', ready: '待兑换', used: '已兑换' }[stage]
   return (
     <article
       ref={card}
+      onKeyDown={(e) => {
+        if (item.items && e.repeat && e.key === 'Enter') e.preventDefault()
+      }}
       style={{ '--height19': height + 'px' }}
       className={'tile10 type-' + categories[category]}
       data-feed={id}
@@ -302,6 +318,7 @@ function FeedCard({ item, stage, onShow, dismiss, personal, claim, height }) {
             <span className="type10">
               <Type size={14} />
               {category}
+              {status && ' · ' + status}
             </span>
             {item.ad && !personal && <small className="ad10">广告</small>}
           </Poster>
@@ -385,7 +402,11 @@ export function Feed10() {
   const filter = (t, scroll = false) => {
     setTab(t)
     setCount(16)
-    history.replaceState({ ...history.state, feedFilter: t, feedLength: 16 }, '')
+    history.replaceState(
+      { ...history.state, feedFilter: t, feedLength: 16, scroll: 0 },
+      '',
+      '#discover',
+    )
     if (scroll)
       requestAnimationFrame(() =>
         feed.current?.scrollIntoView({
@@ -463,6 +484,13 @@ export function Feed10() {
     if (item.category === pick) return nav('game/' + item.game)
     choose(item)
   }
+  const backToGames = () => {
+    if (location.hash !== '#discover') return window.scrollTo(0, 0)
+    nav('home')
+    // #discover and #home share one React route. Collapse this temporary
+    // wallet immediately when leaving it in icons-only mode.
+    if (pref.quickOnly) setTab(null)
+  }
   const expand = () => {
     const size = count + 12
     history.replaceState({ ...history.state, feedLength: size }, '')
@@ -479,6 +507,7 @@ export function Feed10() {
     io.observe(more.current)
     return () => io.disconnect()
   }, [tab, items.length, count])
+  if (pref.quickOnly && tab === null) return null
   return (
     <section ref={feed} className="feed10" id="discover" aria-label="发现游戏和活动">
       <header>
@@ -504,7 +533,7 @@ export function Feed10() {
           </button>
         )}
         <small>活动及权益为演示</small>
-        <button className="back10" aria-label="返回顶部" onClick={() => window.scrollTo(0, 0)}>
+        <button className="back10" aria-label="返回顶部" onClick={backToGames}>
           <ArrowUp size={16} />
         </button>
       </header>
@@ -564,7 +593,7 @@ export function Feed10() {
           加载更多
         </button>
       )}
-      <button className="uptop10" onClick={() => window.scrollTo(0, 0)}>
+      <button className="uptop10" onClick={backToGames}>
         <ArrowUp size={16} />
         返回游戏菜单
       </button>

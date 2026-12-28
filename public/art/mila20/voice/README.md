@@ -1,7 +1,11 @@
-# 米辣的中文配音
+# 米辣的中文配音 · V20.1
 
-本目录存放 28 条本地合成的普通话短句。台词以 `src/lines20.js` 中的 `lines20` 为准，每个键对应一个同名 MP3 文件。界面按需播放，旁白无需实时联网合成。
+开场、拆礼、战绩点评、下一局建议等 43 条语音选用 [Qwen3-TTS 1.7B CustomVoice](https://github.com/QwenLM/Qwen3-TTS) 的普通话预置音色 Serena。角色和对白是为演示编写的，未采集主播或玩家的声音。
 
-- 使用 [Kokoro-82M-v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) 的预置中文女声 `zf_044`，在 [sherpa-onnx 的音色表](https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html) 中对应 `sid=28`。未使用主播录音或声纹克隆。
-- 模型和词典来自 [sherpa-onnx 的 GitHub 发布包](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_1.tar.bz2)。模型包内许可证为 Apache 2.0。仓库只包含渲染结果。
-- 使用 sherpa-onnx 2.0.4 的 OfflineTts 在 CPU 上分句合成，按语气调整停顿、语速与音高，修正“你打的哪是急停”中的“的”读音。使用 FFmpeg 做响度归一，导出 24 kHz 单声道、112 kbps 的 MP3。
+制作使用 [MLX 8-bit 版本](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit) 和本机 mlx-audio 0.6.13。通过自然语言分别指导惊喜、打趣、鼓励和战术建议的语气。每次生成整句，保留自然停顿。出片仅做高通、响度整理和首尾留白，导出 24 kHz 单声道、112 kbps MP3。模型权重和生成环境不随项目分发。
+
+- [试听打招呼](hi.mp3) · [二十杀](val.mp3) · [失利后](lose.mp3) · [赢下首轮对枪后](tip.mp3)
+- [台词表](../../../../src/lines20.js) 里的键与文件名一一对应。页面按游戏、对局和提问选句，明细单独显示。
+- 调整 MP3 后，安装 FFmpeg 并运行 `node tools/voice-envelope.mjs`。声波按每 50 毫秒的音量计算。运行 `npm run build`、`npm test` 和 `node qa-voice201.mjs` 核对台词、时长、解码和静音行为。
+
+浏览器仅按需播放本机资源。音频请求不携带玩家输入和战绩，不需要麦克风或云端语音服务。

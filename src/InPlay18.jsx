@@ -231,13 +231,12 @@ function Reticle18({ sight, select }) {
           aria-label="手动复制准星代码"
         />
       )}
-      <p className="notePlay18">点击样式可在画面中心试用。保存到个人配置后，正式游戏内仍需手动导入。</p>
+      <p className="notePlay18">点击样式可试用。保存后，下次模拟启动会恢复准星。正式游戏内仍需手动导入。</p>
     </>
   )
 }
 
-function Countdown18({ timer, change, remain, elapsed }) {
-  const [mins, set] = useState(3)
+function Countdown18({ timer, change, remain, elapsed, mins, setMinutes }) {
   const start = (seconds) => change({ end: elapsed + seconds, duration: seconds })
   return (
     <>
@@ -248,7 +247,7 @@ function Countdown18({ timer, change, remain, elapsed }) {
       </div>
       <div className="sights18">
         {[1, 3, 5, 10].map((n) => (
-          <button key={n} onClick={() => set(n)} aria-pressed={mins === n}>
+          <button key={n} onClick={() => setMinutes(n)} aria-pressed={mins === n}>
             {n} 分钟
           </button>
         ))}
@@ -464,7 +463,7 @@ export function InPlay18({ g, sample, elapsed, still, hold, record, accelerated,
   const id = g.id,
     val = id === 'val',
     rank = rank18(id)
-  const { events17: state, billing17 } = useApp()
+  const { events17: state, billing17, pref } = useApp()
   const event =
     startEvent && state.events.find((e) => e.id === startEvent.id && e.version === startEvent.version)
   const eventStatus = state.offline
@@ -478,7 +477,13 @@ export function InPlay18({ g, sample, elapsed, still, hold, record, accelerated,
   const [tracked, track] = useState(null)
   const [panel, show] = useState(null)
   const [at, move] = useState(0)
-  const [sight, select] = useState(null)
+  const [sight, select] = useState(() => {
+    if (!val) return null
+    const code = defaults17(pref, id).crosshair
+    const index = sights.findIndex((item) => item.code === code)
+    return index < 0 ? null : index
+  })
+  const [mins, setMinutes] = useState(3)
   const [timer, change] = useState(null)
   const [later, remember] = useState([])
   const [pinned, pin] = useState(false)
@@ -734,7 +739,7 @@ export function InPlay18({ g, sample, elapsed, still, hold, record, accelerated,
                 (val ? (
                   <Reticle18 {...{ sight, select }} />
                 ) : (
-                  <Countdown18 {...{ timer, change, remain, elapsed }} />
+                  <Countdown18 {...{ timer, change, remain, elapsed, mins, setMinutes }} />
                 ))}
               {panel === 'services' && <ServicesPlay18 {...{ id, later, remember }} />}
               {panel === 'voice' && <Voice18 {...{ id, go }} />}
@@ -773,7 +778,13 @@ export function PlayRecap18({ r }) {
   const receipt = saved.challenge
   const event = receipt && events17.events.find((e) => e.id === receipt.id)
   const progress = challenge18(event, receipt)
-  const valid = event && event.version === receipt.version
+  const valid = event && event.game === r.game && event.version === receipt.version
+  // A player can have many reports in one event. Only the credited match earned this award.
+  const award = receipt && events17.awards.find(
+    (a) => a.event === receipt.id && a.game === r.game && a.id === r.uid,
+  )
+  const credited = award && '本局 ¥' + award.cents / 100 + ' 模拟网费已到账'
+  const result = progress?.met ? '本局达标' : '本局未达标'
   const picked = saved.later.map((k) => products[k]).filter(Boolean)
   return (
     <div className="playRecap18">
@@ -785,18 +796,21 @@ export function PlayRecap18({ r }) {
               {progress.name} · {progress.status}
             </b>
             <small>
-              {event.earned
-                ? '本期网费已到账'
-                : !event.remaining
-                  ? '活动名额已满'
-                  : progress.met
-                    ? '确认后可领 ¥' + event.cents / 100 + ' 模拟网费'
-                    : '本局未达标 · 查看活动'}
+              {credited ||
+                (event.earned
+                  ? result + ' · 本期已领取，不重复发放'
+                  : !event.remaining
+                    ? result + ' · 活动名额已满'
+                    : progress.met
+                      ? '确认后可领 ¥' + event.cents / 100 + ' 模拟网费'
+                      : '本局未达标 · 查看活动')}
             </small>
           </span>
           <b>{event.earned && event.rule === 'penta' ? '查看活动' : '核对战绩'}</b>
           <ChevronRight size={16} />
         </button>
+      ) : credited ? (
+        <p className="notePlay18">{credited}</p>
       ) : receipt ? (
         <p className="notePlay18">
           {events17.loading

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 const temp = fs.mkdtempSync(join(tmpdir(), 'stats19-'))
-const server = createMiguServer({ dataDir: temp })
+const server = createMiguServer({ dataDir: temp, distDir: process.env.MIGU_TEST_DIST })
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const url = 'http://127.0.0.1:' + server.address().port + '/#'
 const b = await chromium.launch({ channel: 'chrome' })
@@ -210,6 +210,7 @@ try {
   throw e
 } finally {
   await b.close()
+  server.closeAllConnections()
   server.close()
   fs.rmSync(temp, { recursive: true, force: true })
 }

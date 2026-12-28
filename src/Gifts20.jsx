@@ -131,27 +131,36 @@ export function GiftButton20({ id }) {
   )
 }
 
+// A gift can be opened over a post-game recap. Close the previous route's
+// dialog too, then select the wallet on both mounted and newly mounted feeds.
+export function useWallet20() {
+  const { nav } = useApp()
+  return function viewWallet() {
+    nav('home')
+    history.replaceState(
+      { ...history.state, scroll: 0, feedFilter: '我的礼包', feedLength: 16 },
+      '',
+      '#discover',
+    )
+    window.dispatchEvent(new CustomEvent('migu-feed', { detail: '我的礼包' }))
+  }
+}
+
 export function GiftDialog20({ id, onClose }) {
-  const { nav, page } = useApp()
+  const viewWallet = useWallet20()
   const { states, advance } = useRewards20()
   const item = byGame.get(id)
   if (!item) return null
-  function viewWallet() {
-    onClose()
-    if (page === 'home' && document.getElementById('discover')) {
-      window.dispatchEvent(new CustomEvent('migu-feed', { detail: '我的礼包' }))
-    } else {
-      nav('home')
-      history.replaceState({ ...history.state, feedFilter: '我的礼包', feedLength: 16 }, '', '#discover')
-    }
-  }
   return createPortal(
     <Reward10
       item={item}
       stage={states[item.id]}
       advance={advance}
       onClose={onClose}
-      viewWallet={viewWallet}
+      viewWallet={() => {
+        onClose()
+        viewWallet()
+      }}
     />,
     document.body,
   )
@@ -208,7 +217,7 @@ export function Reward10({ item, stage, advance, onClose, viewWallet }) {
         </div>
       )}
       <footer>
-        {item.items && stage && viewWallet ? (
+        {(stage === 'ready' || stage === 'used') && viewWallet ? (
           <button className="secondary" onClick={viewWallet}>
             <Gift size={15} />
             我的礼包

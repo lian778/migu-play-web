@@ -307,7 +307,7 @@ function LiveOverlay16({ sample, game, still }) {
   const kind = profile13(game)
   const detail = kind === 'moba' ? 'ping' : kind === 'story' ? 'gpu' : kind === 'party' ? 'ms' : 'fps'
   const [key, pick] = useState(detail)
-  const [at, move] = useState(23)
+  const [at, move] = useState(0)
   const [expanded, toggle] = useState(false)
   const points = sample.points,
     p = points[at]
@@ -319,15 +319,13 @@ function LiveOverlay16({ sample, game, still }) {
     return () => clearInterval(timer)
   }, [still, points])
   const color = charts13[key][2]
-  const tail = Array.from(
-    { length: 24 },
-    (_, k) => points[(at - 23 + k + points.length) % points.length][key],
-  )
+  const tail = points.slice(Math.max(0, at - 23), at + 1).map((row) => row[key])
+  const left = (24 - tail.length) * 10
   const lo = Math.min(...tail),
     hi = Math.max(...tail)
   const span = Math.max(hi - lo, hi * 0.12, 1)
   const y = (v) => 23 - ((v - (lo + hi) / 2) / span) * 35
-  const path = tail.map((v, i) => (i ? ' L' : 'M') + 10 * i + ' ' + y(v)).join('')
+  const path = tail.map((v, i) => (i ? ' L' : 'M') + (left + 10 * i) + ' ' + y(v)).join('')
   const extra = kind === 'story' ? 'gpu' : 'ping'
   return (
     <section className="osd13 perf16" style={{ '--chart16': color }} aria-label="游戏中性能演示">
@@ -356,7 +354,7 @@ function LiveOverlay16({ sample, game, still }) {
       </div>
       <svg className="osdGraph16" viewBox="-3 0 236 47" aria-label={charts13[key][0] + '走势'}>
         <path d="M0 11 H230 M0 23 H230 M0 35 H230" stroke="#ffffff1c" strokeWidth=".8" />
-        <path d={path + ' V47 H0 Z'} fill={color} opacity=".11" />
+        <path d={path + ' V47 H' + left + ' Z'} fill={color} opacity=".11" />
         <path d={path} stroke={color} strokeWidth="1.7" strokeLinejoin="round" fill="none" />
         <circle cx="230" cy={y(p[key])} r="2.9" fill={color} />
       </svg>

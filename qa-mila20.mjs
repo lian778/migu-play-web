@@ -144,6 +144,7 @@ try {
   await L('.recapMila20>button').first().click()
   assert.match(await sheet.innerText(), /278 ACS/)
   await shot('10_post')
+  assert.equal(await p.evaluate(() => window.heard20.filter((x) => x === 'val').length), 1)
   await button('关闭米辣语音', sheet).click()
   await close()
   await p.locator('dialog.recap13').getByRole('button', { name: '查看完整报告' }).click()
