@@ -66,6 +66,7 @@ import './v15.css'
 import { RunPlan16 } from './Flow16'
 import './v16.css'
 import './discover203.css'
+import './afterMatch21.css'
 const staffEntry = location.hash.match(/^#ops\/([a-f0-9]{36})$/)
 if (staffEntry) {
   sessionStorage.setItem('migu.op15', staffEntry[1])
@@ -468,6 +469,11 @@ function App({ account }) {
     preview13: () => (
       <PoolGuard15 key={arg} id={arg}>
         <Session13 id={arg} />
+      </PoolGuard15>
+    ),
+    again21: () => (
+      <PoolGuard15 key={arg.id} id={arg.id}>
+        <Session13 id={arg.id} from={arg.from} />
       </PoolGuard15>
     ),
     recap13: () => <Recap13 session={arg} />,

@@ -1,3 +1,4 @@
+import { MatchStory21 } from './MatchStory21'
 import { MilaRecap20 } from './Mila20'
 import { Leave19 } from './Leave19'
 import React, { useId, useRef, useEffect, useState, useMemo } from 'react'
@@ -380,7 +381,7 @@ function LiveOverlay16({ sample, game, still }) {
     </section>
   )
 }
-export function Session13({ id }) {
+export function Session13({ id, from }) {
   const { open, pilot, journal, activePlan16, events17 } = useApp(),
     g = games[id]
   const [phase, change] = useState('poster')
@@ -415,6 +416,7 @@ export function Session13({ id }) {
       seconds: Math.max(1, Math.floor((endedAt - start) / 1000)),
       record,
       accelerated,
+      ...(from && template18(id) ? { from21: from } : {}),
       inPlay: template18(id) ? inPlay : null,
     }
     play.match19 = finished19(
@@ -435,7 +437,9 @@ export function Session13({ id }) {
     open('recap13', { ...play, saved })
   }
   if (template18(id))
-    return <InPlay18 {...{ g, sample, elapsed, still, hold, record, accelerated, finish, startEvent }} />
+    return (
+      <InPlay18 {...{ g, sample, elapsed, still, hold, record, accelerated, finish, startEvent, from }} />
+    )
   return (
     <Modal wide="inGame13 sim16" onClose={finish}>
       <Leave19 end={finish} />
@@ -544,6 +548,46 @@ function Review16({ r, g }) {
 export function Recap13({ session: r }) {
   const { nav, open, close } = useApp(),
     g = games[r.game]
+  if (template18(r.game) && r.match19)
+    return (
+      <Modal wide="recap13 recap16 result21">
+        <div className="recapBody13">
+          <MatchStory21 r={r} autoplay />
+          {g.id === 'lol' && <RewardRow15 recap />}
+          <PlayRecap18 r={r} servicesOnly />
+          <details className="perf21">
+            <summary>
+              性能报告{' '}
+              <span>
+                平均 {r.fps} FPS　·　1% Low {r.low1} FPS
+              </span>
+              <ChevronRight size={16} />
+            </summary>
+            <p>
+              示例回放 · {clock13(r.replaySeconds)}　{r.resolution} {r.quality}　·　非本机实测
+            </p>
+            <Review16 r={r} g={g} />
+            <button onClick={() => open('file13', g.id)}>导入实测</button>
+          </details>
+          {(r.record || r.accelerated) && (
+            <p className="flowResult16">
+              {[r.record && '录屏演示已结束，未生成视频', r.accelerated && '加速演示已结束']
+                .filter(Boolean)
+                .join('　·　')}
+            </p>
+          )}
+          {r.saved === false && <p role="alert">存储空间不足，未能保存本次记录。</p>}
+          <footer className="foot21">
+            <button onClick={close}>返回菜单</button>
+            {r.saved !== false && <button onClick={() => nav('reports/' + r.uid)}>查看完整报告</button>}
+            <button className="whiteCta again21" onClick={() => open('again21', { id: r.game, from: r.uid })}>
+              <Play size={14} fill="currentColor" />
+              再来一局
+            </button>
+          </footer>
+        </div>
+      </Modal>
+    )
   return (
     <Modal wide="recap13 recap16">
       <header className="reportHead13" style={{ '--cover': 'url(' + g.hero + ')' }}>
@@ -864,7 +908,8 @@ function Trends13({ r }) {
   )
 }
 function Full13({ r }) {
-  const { nav, open, pref } = useApp()
+  const { nav, open, pref, journal } = useApp()
+  const latest = template18(r.game) && r.inPlay && r.uid === journal.plays.find((x) => x.game === r.game)?.uid
   const g = games[r.game],
     kind = profile13(g)
   const [target, choose] = useState(() => reportTarget13(r, pref.display8?.[r.game], kind))
@@ -905,9 +950,18 @@ function Full13({ r }) {
       </div>
       {tab === 0 && (
         <>
-          <MilaRecap20 r={r} />
-          <PostStats19 r={r} />
-          {r.inPlay && <PlayRecap18 r={r} />}
+          {template18(r.game) && r.match19 && r.inPlay ? (
+            <>
+              <MatchStory21 r={r} />
+              <PlayRecap18 r={r} servicesOnly />
+            </>
+          ) : (
+            <>
+              <MilaRecap20 r={r} />
+              <PostStats19 r={r} />
+              {r.inPlay && <PlayRecap18 r={r} />}
+            </>
+          )}
           <Stats13 r={r} g={g} />
           {kind === 'party' ? (
             <div className="party13">
@@ -965,9 +1019,12 @@ function Full13({ r }) {
       <div className="foot13">
         <button onClick={() => nav('monitor')}>本机监控</button>
         <button onClick={() => nav('performance/' + r.game)}>配置与性能</button>
-        <button className="whiteCta" onClick={() => open('run', g.id)}>
+        <button
+          className="whiteCta"
+          onClick={() => (latest ? open('again21', { id: r.game, from: r.uid }) : open('run', g.id))}
+        >
           <Play size={14} fill="currentColor" />
-          再玩一局
+          {latest ? '再来一局' : '再玩一局'}
         </button>
       </div>
     </div>

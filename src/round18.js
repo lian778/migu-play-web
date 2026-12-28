@@ -10,7 +10,27 @@ export const shortcut18 = (ev) =>
   (ev.code === 'KeyG' || ev.key?.toLowerCase() === 'g')
 export const shortcutName18 = () => (/Mac/.test(navigator.platform) ? '⌥ G' : 'Alt + G')
 
+// The preset changes the entire demo outcome. It never increments kills across rounds.
+const valorantResults = [
+  { step: 0, kills: 17, deaths: 10, penta: false },
+  { step: 'near', kills: 19, deaths: 10, penta: false },
+  { step: 3, kills: 20, deaths: 10, penta: false },
+  { step: 'record', kills: 23, deaths: 10, penta: false },
+]
+const leagueResults = [
+  { step: 0, kills: 7, deaths: 3, penta: false },
+  { step: 'near', kills: 11, deaths: 3, penta: false },
+  { step: 3, kills: 12, deaths: 3, penta: true },
+]
+export function resultChoices21(id, event) {
+  if (id === 'val' && event?.rule === 'kills' && event.target === 20) return valorantResults
+  if (id === 'lol' && event?.rule === 'penta' && event.target === 1) return leagueResults
+  return []
+}
+
 export function round18(id, step, event) {
+  const sample = resultChoices21(id, event).find((row) => row.step === step)
+  if (sample) return { kills: sample.kills, deaths: sample.deaths, penta: sample.penta }
   const goal = event || (id === 'val' ? { rule: 'kills', target: 20 } : { rule: 'penta', target: 1 })
   const met = step === 3
   if (goal.rule === 'penta') return { kills: met ? 12 : 7, deaths: 3, penta: met }
@@ -49,7 +69,9 @@ export function challenge18(event, match) {
       : '奖励已发完'
   const hint =
     multi && event.earned
-      ? '已领奖 · 保留首次名次'
+      ? event.board === false
+        ? '本期不重复发奖'
+        : '已领奖 · 保留首次名次'
       : value >= target
         ? event.earned
           ? '已达标 · 可更新成绩'

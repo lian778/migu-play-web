@@ -214,7 +214,7 @@ function Progress18({ e }) {
   const shift = useRankShift18(e)
   const width = Math.min(100, ((e.best || 0) * 100) / e.target)
   const status = e.best === null ? '暂无战绩' : display(e, e.best)
-  const ahead = me && me > 1 ? e.rows.find((r) => r.rank === me - 1) : null
+  const ahead = me && me > 1 ? e.ahead21 || e.rows.find((r) => r.rank === me - 1) : null
   const behind = me === 1 ? e.rows.find((r) => r.rank === 2) : null
   const rival = ahead || behind
   const gap = rival ? Math.round(Math.abs(rival.score - e.best) * 100) / 100 : 0
@@ -302,7 +302,7 @@ function Rules18({ e }) {
   )
 }
 
-export function Challenge18({ id, close, initialMatch }) {
+export function Challenge18({ id, close, initialMatch, readOnly = false }) {
   const { events17: state } = useApp()
   const e = state.events.find((v) => v.id === id)
   const [match, set] = useState(() =>
@@ -359,7 +359,8 @@ export function Challenge18({ id, close, initialMatch }) {
           : +match.kills
       : null
   const canImprove = e?.board && (!penta || !e.best)
-  const canTry = state.signedIn && !initialMatch && (canImprove || (!e?.earned && e?.remaining > 0))
+  const canTry =
+    !readOnly && state.signedIn && !initialMatch && (canImprove || (!e?.earned && e?.remaining > 0))
   return (
     <Modal title="本店活动" wide={blocked ? 'ev17-sheet' : 'ev17-sheet evt18-challenge'} onClose={close}>
       {blocked ? (
@@ -720,7 +721,6 @@ export function EventTeaser17({ events, lead, selected, onSelect, pending }) {
     </>
   )
 }
-
 
 function Settings({ before, close }) {
   const { events17: s } = useApp()

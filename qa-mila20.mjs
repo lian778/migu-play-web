@@ -48,7 +48,12 @@ try {
   await p.route('https://**/*', (r) => r.abort())
   let recapRequests = 0
   p.on('request', (req) => {
-    if (req.url().endsWith('/api/mila-voice') && req.postDataJSON()?.active?.kills === 20) recapRequests++
+    if (
+      req.url().endsWith('/api/mila-voice') &&
+      req.postDataJSON()?.kind === 'recap21' &&
+      req.postDataJSON()?.kills === 20
+    )
+      recapRequests++
   })
   await p.addInitScript(() => {
     window.heard20 = []

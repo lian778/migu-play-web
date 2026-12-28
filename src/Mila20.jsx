@@ -117,12 +117,12 @@ export function MilaProvider20({ children, reveal }) {
     if (sound) stop()
     else {
       if (!line?.packet) warm202(token)
-      if (audio.current?.dataset.line !== voiceKey(line)) play(line)
+      if (line && audio.current?.dataset.line !== voiceKey(line)) play(line)
     }
   }
   function chat(id = game, kind = 'hi', stat = null) {
     reveal(false)
-    const next = kind === 'roast' && stat?.post && line202(packet202(id, stat, kind))
+    const next = kind === 'roast' && stat?.post && line202(stat.recap21 || packet202(id, stat, kind))
     const resume = !!next && audio.current?.dataset.line === next.key
     if (!resume) stop()
     setRequest({ id, kind, stat, page, resume })
@@ -391,25 +391,43 @@ function commentary(id, journal, r) {
     post: true,
   }
 }
-export function MilaRecap20({ r, autoplay = false }) {
+export function MilaAuto21() {
+  const { sound, toggle } = useMila()
+  return (
+    <button className="auto21" role="switch" aria-checked={sound} onClick={() => toggle()}>
+      {sound ? <Volume2 size={16} /> : <VolumeX size={16} />} 米辣语音 · 赛后自动点评
+      <span>{sound ? '已开启' : '已关闭'}</span>
+      <i />
+    </button>
+  )
+}
+export function MilaRecap20({ r, autoplay = false, packet, settled = false }) {
   const { chat, sound, play, playing, stop } = useMila()
   const { journal } = useApp()
-  const context = r.match19 && r.demo ? commentary(r.game, journal, r) : null
+  const base = r.match19 && r.demo ? commentary(r.game, journal, r) : null
+  const context = base && packet ? { ...base, recap21: packet } : base
   useMilaMatch20(context)
   const info = context && roast20(r.game, context.active, context.rows)
-  const line = info && line202(packet202(r.game, context, 'roast'))
+  const line = info && line202(packet || packet202(r.game, context, 'roast'))
+  // Only the exit and this round's first receipt can trigger automatic speech.
+  // Polling another player's position must not interrupt or replay a line.
+  const spoken = useRef(null)
   useEffect(() => {
     if (!line) return
-    if (autoplay && sound) play(line)
-    return stop
-  }, [r.uid])
+    const first = spoken.current?.uid !== r.uid
+    if (!first && (!settled || spoken.current.settled)) return
+    const changed = spoken.current?.text !== line.text
+    spoken.current = { uid: r.uid, settled, text: line.text }
+    if (autoplay && sound && (first || changed)) play(line)
+  }, [r.uid, line?.key, settled])
+  useEffect(() => () => stop(), [r.uid])
   if (!line) return null
   return (
     <div className="recapMila20">
       <button onClick={() => chat(r.game, 'roast', context)}>
         <Persona pose={info.pose} talking={playing === line.key} />
         <span>
-          <small>米辣点评　·　{info.fact}</small>
+          <small>米辣点评　·　{packet ? r.match19.kills + ' 杀' : info.fact}</small>
           <b>{line.text}</b>
         </span>
         <ChevronRight size={15} />
@@ -452,6 +470,7 @@ function MilaPanel({ start, dismiss }) {
   const isReview = kind === 'review'
   const full = isReview && review
   function speechKey() {
+    if (kind === 'roast' && context.recap21) return line202(context.recap21)
     if (kind === 'library') return line202(start.stat.hours) || 'library'
     if (isData) return (info && line202(packet202(id, context, kind, ask.scope))) || 'noData'
     if (contextual?.voice) return line202(contextual.voice) || kind
@@ -572,7 +591,7 @@ function MilaPanel({ start, dismiss }) {
       ) : (
         <>
           <b>{info.fact}</b>
-          {(!line.packet.rows.length || kind === 'coach') && info.contrast}
+          {(!line.packet.rows?.length || kind === 'coach') && info.contrast}
         </>
       )
       if (query) {

@@ -32,6 +32,51 @@ function seed(now) {
 const inPeriod = (e, now) => e.start <= now && now < e.end
 const open = (e, now) => inPeriod(e, now) && e.active
 
+// Resolve exact ties the same way as the original stable sort (first participant first).
+const compare = (a, b) => b.score - a.score || a.at - b.at || a.alias - b.alias
+const qualifies = (e, r) => !!r && (e.rule !== 'penta' || r.score > 0)
+const label = (r) => '玩家 ' + String(r.alias).padStart(2, '0')
+
+// Every change commits a new event object. Reuse its index across player polls.
+// Never infer a historical rank from today's leaderboard. Reconstruct missing
+// fields on legacy receipts in submission order, then retain them on next write.
+const indices = new WeakMap()
+function standings(e) {
+  if (indices.has(e)) return indices.get(e)
+  const best = new Map(),
+    winners = new Map(),
+    byMember = new Map()
+  const atSubmission = (entry) => {
+    if (!e.board || !qualifies(e, entry)) return null
+    let rank = 1
+    for (const other of best.values())
+      if (other.account !== entry.account && qualifies(e, other) && compare(other, entry) < 0) rank++
+    return rank
+  }
+  for (const r of e.attempts) {
+    const before = best.get(r.account)
+    const after = before && before.score >= r.score ? before : r
+    if (!Object.hasOwn(r, 'rankAfter')) {
+      r.bestBefore = before?.score ?? null
+      r.bestAfter = after.score
+      r.rankBefore = atSubmission(before)
+      r.rankAfter = after === before ? r.rankBefore : atSubmission(after)
+    }
+    best.set(r.account, after)
+    if (r.credit) winners.set(r.account, r)
+    if (!byMember.has(r.account)) byMember.set(r.account, [])
+    byMember.get(r.account).push(r)
+  }
+  const ranked = [...best.values()].filter((r) => qualifies(e, r)).sort(compare)
+  const places = new Map(ranked.map((r, i) => [r.account, i]))
+  const result = { best, winners, byMember, ranked, places }
+  indices.set(e, result)
+  return result
+}
+function ownReceipt({ id, score, credit, rankBefore, rankAfter, bestBefore, bestAfter, at }) {
+  return { id, score, credit, rankBefore, rankAfter, bestBefore, bestAfter, at }
+}
+
 // 本店活动独立于包月合同。演示回执和模拟入账在同一个提交里落盘，正式接入必须改成可信战绩和计费系统的入账回执。
 export function createEvents17({ dataDir, clock = Date.now, check }) {
   mkdirSync(dataDir, { recursive: true })
@@ -61,8 +106,8 @@ export function createEvents17({ dataDir, clock = Date.now, check }) {
       const list = []
       for (const e of events) {
         const { attempts, ...fields } = e
-        const paid = attempts.filter((r) => r.credit)
-        const mine = signedIn && paid.find((r) => r.account === account)
+        const { best, winners, byMember, ranked, places } = standings(e)
+        const mine = signedIn && winners.get(account)
         if (mine)
           awards.push({
             event: e.id,
@@ -74,27 +119,27 @@ export function createEvents17({ dataDir, clock = Date.now, check }) {
             id: mine.id,
           })
         if (!ops && !open(e, now)) continue
-        const best = new Map()
-        for (const r of attempts)
-          if (!best.has(r.account) || best.get(r.account).score < r.score) best.set(r.account, r)
-        const ranked = [...best.values()]
-          .filter((r) => e.rule !== 'penta' || r.score > 0)
-          .sort((a, b) => b.score - a.score || a.at - b.at)
-        const index = ranked.findIndex((r) => signedIn && r.account === account)
-        const rows = !e.board
-          ? []
-          : ranked
-              .map((r, i) => ({
-                rank: i + 1,
-                score: r.score,
-                me: i === index,
-                label: i === index ? '我' : '玩家 ' + String(r.alias).padStart(2, '0'),
-              }))
-              .filter((r) => r.rank <= 5 || r.me)
+        const index = signedIn ? (places.get(account) ?? -1) : -1
+        const ahead = e.board && index > 0 ? ranked[index - 1] : null
+        const rows = []
+        const addRow = (i) => {
+          const r = ranked[i]
+          rows.push({ rank: i + 1, score: r.score, me: i === index, label: i === index ? '我' : label(r) })
+        }
+        if (e.board) {
+          for (let i = 0; i < Math.min(5, ranked.length); i++) addRow(i)
+          if (index >= 5) addRow(index)
+        }
         list.push({
           ...fields,
-          remaining: e.limit - paid.length,
-          paid: paid.length,
+          remaining: e.limit - winners.size,
+          paid: winners.size,
+          ...(signedIn
+            ? {
+                myAttempts21: (byMember.get(account) || []).map(ownReceipt),
+                ahead21: ahead ? { rank: index, score: ahead.score, label: label(ahead) } : null,
+              }
+            : {}),
           best: signedIn ? (best.get(account)?.score ?? null) : null,
           earned: !!mine,
           rows,
@@ -109,8 +154,10 @@ export function createEvents17({ dataDir, clock = Date.now, check }) {
     check(!a.store || a.store === 'migu 体验店', 403, '仅支持本店')
     check(admin.includes(a.type) || a.type === 'demoMatch', 400, '未知活动操作')
     check(!!ops === admin.includes(a.type), 403, '仅限对应入口使用')
-    const list = structuredClone(events)
-    const current = list.find((e) => e.id === a.id)
+    // Copy only the changed ledger so unaffected leaderboards stay indexed.
+    const original = events.find((e) => e.id === a.id)
+    const current = original && structuredClone(original)
+    const list = events.map((e) => (e === original ? current : e))
     const available = (game, id) =>
       check(
         !list.some((e) => e.id !== id && e.game === game && open(e, now)),
@@ -189,14 +236,26 @@ export function createEvents17({ dataDir, clock = Date.now, check }) {
         result = { score: seen.score, duplicate: true, credit: 0 }
         return snapshot()
       }
+      check(
+        !events.some(
+          (e) =>
+            e.game === current.game &&
+            e.id !== current.id &&
+            standings(e)
+              .byMember.get(account)
+              ?.some((r) => r.id === a.match),
+        ),
+        409,
+        '这场对局已参加同款游戏的其他活动',
+      )
       const score = replay(current, a)
-      const prior = current.attempts.find((r) => r.account === account)
-      const paid = current.attempts.filter((r) => r.credit)
-      const earned = paid.some((r) => r.account === account)
-      const full = paid.length >= current.limit
+      const { best, winners } = standings(original)
+      const earned = winners.has(account)
+      const full = winners.size >= current.limit
       const credit = score >= current.target && !full && !earned ? current.cents : 0
-      const alias = prior?.alias || new Set(current.attempts.map((r) => r.account)).size + 1
+      const alias = best.get(account)?.alias || best.size + 1
       current.attempts.push({ id: a.match, at: now, account, alias, kills, deaths, penta, score, credit })
+      standings(current) // stamp the new receipt before the atomic ledger write
       result = { score, credit, earned, full }
     }
     commit(list)

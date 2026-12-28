@@ -1,5 +1,6 @@
 // Same deterministic calculation on the page and in the local service. Match IDs,
 // account names, free text, platform IDs and messages never cross the voice API.
+import { recapVoice21 } from './recapVoice21.js'
 import { hasStats19 } from './records19.js'
 import { commentary202, spokenNumber202 } from './commentary202.js'
 import { hours202 } from './hours202.js'
@@ -27,6 +28,7 @@ function safeRow(r) {
 export function voiceScript202(packet) {
   if (!packet || typeof packet.kind !== 'string') return null
   const { id, kind, rows, other } = packet
+  if (kind === 'recap21') return recapVoice21(packet)
   if (kind === 'library') {
     if (!exact(packet, ['kind', 'id', 'min', 'total', 'count', 'days', 'games'])) return null
     const { min, total, count, days, games } = packet

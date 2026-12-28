@@ -1,3 +1,4 @@
+import { retry21 } from './afterMatch21.js'
 import { Leave19 } from './Leave19'
 import React, { useEffect, useRef, useState } from 'react'
 import {
@@ -31,6 +32,7 @@ import { clock13, charts13 } from './reportData13'
 import { coreFilms } from './coreFilms'
 import {
   round18,
+  resultChoices21,
   matchAction18,
   challenge18,
   intent18,
@@ -50,6 +52,7 @@ import { CompactStats19 } from './Stats19.jsx'
 import { usePanelPosition19 } from './panelDrag19.jsx'
 import { Kook19, KookCompact19, useKook19 } from './Kook19.jsx'
 import './play18.css'
+import './round21.css'
 
 // Publisher clips demonstrate the setting only. Scores are a separate local scenario.
 const videoSources = {
@@ -384,6 +387,7 @@ function ChallengeLive18({ id, event, eventStatus, match, step, advance, pinned,
   const c = challenge18(event, match)
   if (!c) return <p className="notePlay18">{eventStatus}</p>
   const pos = event.rows.find((r) => r.me)?.rank
+  const choices = resultChoices21(id, event)
   return (
     <>
       <div
@@ -418,10 +422,22 @@ function ChallengeLive18({ id, event, eventStatus, match, step, advance, pinned,
           <span>
             {match.kills} 击杀 · {match.deaths} 死亡
           </span>
-          <button className="muted18" onClick={() => advance(step === 3 ? 0 : 3)}>
-            {step === 3 ? '还原战绩' : matchAction18(event)}
+          <button className="muted18" onClick={() => advance(c.met ? 0 : 3)}>
+            {c.met ? '还原战绩' : step === 'near' && id === 'val' ? '演示最后一杀' : matchAction18(event)}
           </button>
         </div>
+        {choices.length > 0 && (
+          <div className="resultChoices21" role="group" aria-label="切换本局演示战绩">
+            <span>切换样例</span>
+            <div>
+              {choices.map((row) => (
+                <button key={row.step} aria-pressed={step === row.step} onClick={() => advance(row.step)}>
+                  {row.penta ? '五杀' : row.kills + ' 杀'}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
       {detail && (
         <>
@@ -450,7 +466,7 @@ function ChallengeLive18({ id, event, eventStatus, match, step, advance, pinned,
           )}
           <p className="notePlay18">
             剩余 {event.remaining} / {event.limit} 份。
-            {event.rule === 'penta' ? '按首次达成时间排序。' : '每人仅记单局最佳。'}
+            {event.rule === 'penta' ? '按首次五杀提交时间排序。' : '每人仅记单局最佳。'}
             每个会员限领一次。退游后确认提交演示战绩，网费仅供体验。
           </p>
         </>
@@ -459,13 +475,14 @@ function ChallengeLive18({ id, event, eventStatus, match, step, advance, pinned,
   )
 }
 
-export function InPlay18({ g, sample, elapsed, still, hold, record, accelerated, finish, startEvent }) {
+export function InPlay18({ g, sample, elapsed, still, hold, record, accelerated, finish, startEvent, from }) {
   const id = g.id,
     val = id === 'val',
     rank = rank18(id)
-  const { events17: state, billing17, pref } = useApp()
+  const { events17: state, billing17, pref, journal } = useApp()
   const event =
     startEvent && state.events.find((e) => e.id === startEvent.id && e.version === startEvent.version)
+  const retry = retry21(id, from, journal.plays, event)
   const eventStatus = state.offline
     ? '活动连接中断，正在重试'
     : state.loading
@@ -486,7 +503,7 @@ export function InPlay18({ g, sample, elapsed, still, hold, record, accelerated,
   const [mins, setMinutes] = useState(3)
   const [timer, change] = useState(null)
   const [later, remember] = useState([])
-  const [pinned, pin] = useState(false)
+  const [pinned, pin] = useState(() => !!retry && !event.earned && event.remaining > 0)
   const [step, advance] = useState(0)
   const [tiny, shrink] = useState(false)
   const dock = usePanelPosition19(!!panel)
@@ -704,18 +721,32 @@ export function InPlay18({ g, sample, elapsed, still, hold, record, accelerated,
                     <ChevronRight size={15} />
                   </button>
                   <ChallengeLive18 {...{ id, event, eventStatus, match, step, advance, pinned, pin, go }} />
-                  <button className="standing18" onClick={() => go('rank')}>
-                    <span className="medal18">#{rank.rank}</span>
-                    <span>
-                      <b>
-                        本店竞技榜 <i>近 7 天 · 演示</i>
-                      </b>
-                      <small>
-                        领先第 {rank.follower.rank} 名 {rank.lead.toFixed(1)} {rank.gapUnit} · {rank.metric}
-                      </small>
-                    </span>
-                    <ChevronRight size={15} />
-                  </button>
+                  {retry ? (
+                    <button className="standing18 retry21" onClick={() => go('event')}>
+                      <span className="medal18">{retry.rank ? '#' + retry.rank : <Trophy size={21} />}</span>
+                      <span>
+                        <b>
+                          {retry.previous}
+                          <i>{event.board ? '本店活动榜' : '本店活动'}</i>
+                        </b>
+                        <small>{retry.goal}</small>
+                      </span>
+                      <ChevronRight size={15} />
+                    </button>
+                  ) : (
+                    <button className="standing18" onClick={() => go('rank')}>
+                      <span className="medal18">#{rank.rank}</span>
+                      <span>
+                        <b>
+                          本店竞技榜 <i>近 7 天 · 演示</i>
+                        </b>
+                        <small>
+                          领先第 {rank.follower.rank} 名 {rank.lead.toFixed(1)} {rank.gapUnit} · {rank.metric}
+                        </small>
+                      </span>
+                      <ChevronRight size={15} />
+                    </button>
+                  )}
                 </>
               )}
               {['event', 'rank', 'voice'].includes(panel) && (
@@ -769,23 +800,23 @@ export function InPlay18({ g, sample, elapsed, still, hold, record, accelerated,
   )
 }
 
-export function PlayRecap18({ r }) {
+export function PlayRecap18({ r, servicesOnly = false }) {
   const { events17, pref, nav } = useApp()
   const [visible, toggle] = useState(false)
   const saved = r.inPlay
-  const rank = rank18(r.game)
+  const rank = servicesOnly ? null : rank18(r.game)
   if (!saved) return null
-  const receipt = saved.challenge
+  const receipt = servicesOnly ? null : saved.challenge
   const event = receipt && events17.events.find((e) => e.id === receipt.id)
   const progress = challenge18(event, receipt)
   const valid = event && event.game === r.game && event.version === receipt.version
   // A player can have many reports in one event. Only the credited match earned this award.
-  const award = receipt && events17.awards.find(
-    (a) => a.event === receipt.id && a.game === r.game && a.id === r.uid,
-  )
+  const award =
+    receipt && events17.awards.find((a) => a.event === receipt.id && a.game === r.game && a.id === r.uid)
   const credited = award && '本局 ¥' + award.cents / 100 + ' 模拟网费已到账'
   const result = progress?.met ? '本局达标' : '本局未达标'
-  const picked = saved.later.map((k) => products[k]).filter(Boolean)
+  const picked = (saved.later || []).map((k) => products[k]).filter(Boolean)
+  if (servicesOnly && !picked.length) return null
   return (
     <div className="playRecap18">
       {valid ? (

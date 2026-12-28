@@ -73,6 +73,7 @@ try {
     await btn('退出游戏')
     const report = modal.locator('.recapBody13')
     await report.waitFor()
+    if (id === 'lol') await report.locator('.perf21 summary').click()
     assert.match(await modal.innerText(), /示例数据/)
     assert.match(await report.innerText(), /1% Low/)
     assert.match(await report.innerText(), /平均帧时间/)

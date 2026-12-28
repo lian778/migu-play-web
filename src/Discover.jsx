@@ -1,4 +1,4 @@
-import { ReviewHint20 } from './Mila20'
+import { ReviewHint20, MilaAuto21 } from './Mila20'
 import { hasStats19 } from './records19.js'
 import { shortcutName18, template18 } from './round18'
 import { GuideShortcut16 } from './Guides16'
@@ -558,6 +558,7 @@ export function Launch({ id }) {
             </span>
             <kbd>{shortcutName18()}</kbd>
           </div>
+          <MilaAuto21 />
           <button
             className="whiteCta"
             onClick={() => {

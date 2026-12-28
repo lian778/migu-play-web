@@ -1,0 +1,524 @@
+.startBody18 .auto21 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 12px;
+  color: #eceef4;
+  font-size: 13px;
+}
+.auto21 span {
+  margin-left: auto;
+  color: #b0b2bd;
+  font-size: 12px;
+}
+.auto21 i {
+  background: #55565c;
+  border-radius: 50px;
+  width: 33px;
+  padding: 2px;
+  display: flex;
+}
+.auto21 i:before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.15s;
+}
+.auto21[aria-checked='true'] i {
+  background: #28aa66;
+}
+.auto21[aria-checked='true'] i:before {
+  transform: translateX(13px);
+}
+
+dialog.modal.recap13.result21 {
+  width: min(798px, 95vw);
+  max-height: 94dvh;
+  background: #15161b;
+  border-radius: 22px;
+}
+.result21 .recapBody13 {
+  padding: 0;
+  --gut21: 24px;
+}
+.story21 {
+  --gold21: #ffda98;
+  --quiet21: #afb1bf;
+  color: #f8f8fc;
+  font-variant-numeric: tabular-nums;
+  container: story21 / inline-size;
+}
+.report13 .story21 {
+  --gut21: 0px;
+  margin-block: 20px;
+}
+.hero21 {
+  padding: 24px var(--gut21) 0;
+  background:
+    linear-gradient(0deg, #15161b, transparent 47%),
+    linear-gradient(95deg, #15161bf7, #15161b8a 40%, #15161b24 79%),
+    var(--art21) center 36% / cover;
+}
+.hero21.lol {
+  background-position:
+    center,
+    center,
+    center 28%;
+}
+.report13 .hero21 {
+  background: none;
+  padding-top: 0;
+}
+.story21 .title21,
+.story21 .compare21,
+.story21 .link21,
+.story21 .goal21 strong,
+.story21 .claim21,
+.story21 .receipt21,
+.foot21,
+.perf21 summary,
+.notice21,
+.notice21 button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.story21 .title21 {
+  font-size: 17px;
+  font-weight: 650;
+  gap: 10px;
+  margin: 0 46px 0 3px;
+}
+.title21 small {
+  font-size: 12px;
+  font-weight: 450;
+  color: #d3d6e1;
+}
+.compare21 {
+  margin: 12px 0 -9px 3px;
+  font-size: 13px;
+  color: #dbdeea;
+}
+.compare21 strong {
+  color: var(--gold21);
+}
+.story21 .st-post19 {
+  margin: 24px 0 0;
+}
+.story21 .st-recap19 {
+  background: #12141c75;
+  backdrop-filter: blur(15px);
+  border: 1px solid #ffffff1a;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.88fr auto;
+  padding: 15px 19px;
+}
+.story21 .st-recap19:hover {
+  background: #161924b5;
+}
+.story21 .st-recap19 b {
+  font-size: 20px;
+  font-weight: 620;
+  letter-spacing: -0.4px;
+}
+.story21 .st-recap19 small {
+  color: #c1c3cf;
+}
+.story21 .st-expand19 {
+  grid-column: auto;
+  color: #e9ebf4;
+}
+.story21 .recapMila20 {
+  margin: 20px var(--gut21) 16px;
+  background: linear-gradient(110deg, #562b40, #302029 68%, #291f2b);
+  border-radius: 16px;
+  border: 1px solid #ffb8cc16;
+}
+.story21 .recapMila20 > button:first-child {
+  min-width: 0;
+}
+.story21 .recapMila20 b {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.challenge21 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: linear-gradient(115deg, #28241f, #202126 54%);
+  border: 1px solid #ffffff10;
+  border-radius: 16px;
+  margin: 0 var(--gut21) 14px;
+  padding: 18px 0;
+}
+.goal21:only-child {
+  grid-column: 1/-1;
+}
+.goal21,
+.board21 {
+  padding: 0 20px;
+  min-width: 0;
+}
+.story21 .submit18 {
+  background: none;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border-radius: 5px;
+  color: inherit;
+}
+.story21 .link21 {
+  width: 100%;
+  color: var(--gold21);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 620;
+}
+.story21 .link21 small {
+  margin-left: auto;
+  color: #c5c4cb;
+  font-size: 12px;
+  font-weight: 400;
+}
+.story21 .link21 svg:last-child {
+  color: var(--quiet21);
+}
+.story21 .link21:hover,
+.story21 .submit18:hover .link21 {
+  color: white;
+}
+.goal21 strong {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 13px 0 9px;
+}
+.goal21 strong svg {
+  color: #7be6b0;
+}
+.story21 .bar21 {
+  display: block;
+  height: 5px;
+  border-radius: 7px;
+  background: #ffffff18;
+}
+.bar21 i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #d99754, #ffe2a0);
+  border-radius: inherit;
+}
+.paid21 .bar21 i {
+  background: #77dfb2;
+}
+.story21 .note21 {
+  display: block;
+  margin-top: 9px;
+  font-size: 12px;
+  color: #d9d6d5;
+  line-height: 1.5;
+}
+.paid21 .note21 {
+  color: #91e9c2;
+}
+.claim21,
+.receipt21 {
+  font-size: 13px;
+  font-weight: 590;
+  margin-top: 13px;
+  min-height: 32px;
+}
+.claim21 {
+  color: #35230d;
+  background: #ffdfa5;
+  border-radius: 50px;
+  padding: 0 14px;
+}
+.claim21:hover {
+  background: #fff0d5;
+}
+.claim21:disabled {
+  opacity: 0.69;
+}
+.receipt21 {
+  color: var(--gold21);
+}
+.board21 {
+  border-left: 1px solid #ffffff14;
+  display: flex;
+  flex-direction: column;
+}
+.board21 ol {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.board21 li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.board21 li b {
+  font-size: 12px;
+  color: #b3b5bd;
+}
+.board21 li:first-child b {
+  color: var(--gold21);
+}
+.board21 li strong {
+  margin-left: auto;
+  font-weight: 570;
+}
+.board21 .me21 {
+  background: #ffda9814;
+  color: var(--gold21);
+}
+.board21 > small {
+  margin-top: auto;
+  color: var(--quiet21);
+  font-size: 12px;
+}
+.board21 .empty21 {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #d6d8e2;
+  font-size: 13px;
+  min-height: 74px;
+}
+.board21 .empty21 svg {
+  color: #a09b8f;
+}
+.notice21 {
+  font-size: 13px;
+  justify-content: space-between;
+  margin: 18px var(--gut21);
+}
+.notice21 button {
+  color: var(--gold21);
+}
+.result21 .recapBody13 > :is(.playRecap18, .flowResult16, .rewardRow15, [role='alert']) {
+  margin: 12px var(--gut21);
+  width: auto;
+}
+.perf21 {
+  margin: 0 var(--gut21) 14px;
+  color: #c6c8d1;
+  font-size: 13px;
+}
+.perf21 summary {
+  cursor: pointer;
+  padding: 10px 2px;
+  color: #e6e6eb;
+  font-weight: 540;
+}
+.perf21 summary::-webkit-details-marker {
+  display: none;
+}
+.perf21 summary span {
+  margin-left: auto;
+  color: #b0b3c0;
+  font-weight: 430;
+}
+.perf21[open] summary svg {
+  transform: rotate(90deg);
+}
+.perf21 > p,
+.perf21 > button {
+  margin: 6px 0 12px;
+  font-size: 12px;
+}
+.perf21 > button {
+  color: #8ecbff;
+}
+.foot21 {
+  position: sticky;
+  bottom: 0;
+  background: #191a20f5;
+  backdrop-filter: blur(14px);
+  border-top: 1px solid #ffffff12;
+  padding: 15px var(--gut21);
+  gap: 24px;
+  z-index: 2;
+}
+.foot21 > button:not(.again21) {
+  font-size: 14px;
+  color: #c4c6d1;
+  padding-block: 9px;
+}
+.foot21 > button:hover {
+  filter: brightness(1.16);
+}
+.foot21 .again21 {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 23px;
+  font-size: 15px;
+}
+@container story21 (max-width:635px) {
+  .story21 .st-recap19 {
+    grid-template-columns: 1.1fr 1fr 0.8fr;
+    gap: 9px;
+    padding: 10px;
+  }
+  .story21 .st-expand19 {
+    grid-column: 1/-1;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .story21 .st-recap19 b {
+    font-size: clamp(12px, 3.8cqw, 16px);
+  }
+  .story21 .st-recap19 small {
+    font-size: 10px;
+  }
+  .story21 .st-post19 {
+    margin-top: 17px;
+  }
+  .story21 .title21 {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .title21 small {
+    font-size: 10px;
+  }
+  .story21 .recapMila20 {
+    margin-block: 12px;
+  }
+  .story21 .recapMila20 b {
+    font-size: 14px;
+  }
+  .challenge21 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding: 14px;
+  }
+  .goal21,
+  .board21 {
+    padding: 0;
+  }
+  .board21 {
+    border: 0;
+    border-top: 1px solid #ffffff14;
+    padding-top: 13px;
+  }
+  .board21 .empty21 {
+    min-height: 48px;
+  }
+  .board21 ol {
+    margin: 6px 0;
+  }
+  .goal21 strong {
+    font-size: 19px;
+    margin-top: 8px;
+  }
+  .claim21,
+  .receipt21 {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 660px) {
+  .result21 .recapBody13 {
+    --gut21: 13px;
+  }
+  .result21 .hero21 {
+    padding-top: 16px;
+  }
+  .foot21 {
+    gap: 12px;
+    padding-block: 11px;
+  }
+  .foot21 > button:not(.again21),
+  .perf21 summary {
+    font-size: 12px;
+  }
+  .foot21 .again21 {
+    min-height: 38px;
+    font-size: 13px;
+    padding: 0 13px;
+  }
+  .perf21 summary span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .foot21 {
+    gap: 8px;
+  }
+  .foot21 .again21 {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .story21 .title21 small {
+    max-width: 58px;
+  }
+}
+
+/* The dialog owns scrolling so the replay button stays within reach on short screens. */
+dialog.modal.result21 {
+  scroll-padding-block-end: 82px;
+}
+dialog.modal.result21 > .inside {
+  overflow: clip;
+}
+.retry21 .medal18 svg {
+  color: inherit;
+}
+@media (max-width: 360px) {
+  .result21 .recapBody13 {
+    --gut21: 10px;
+  }
+  .story21 .st-recap19 {
+    grid-template-columns: 1.14fr 1fr 0.9fr;
+    padding: 9px 7px;
+    gap: 5px;
+  }
+  .story21 .st-recap19 b {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .story21 .st-recap19 small {
+    font-size: 9px;
+    letter-spacing: -0.2px;
+  }
+  .story21 .title21 {
+    margin-left: 0;
+  }
+  .story21 .title21 small {
+    max-width: none;
+  }
+  .story21 .recapMila20 {
+    padding-left: 60px;
+  }
+  .story21 .recapMila20 .persona20 {
+    width: 61px;
+  }
+  .story21 .recapMila20 b {
+    font-size: 13px;
+  }
+  .story21 .note21 {
+    font-size: 11px;
+  }
+  .challenge21 {
+    padding: 11px;
+  }
+  .perf21 summary {
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .perf21 summary span {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auto21 i:before {
+    transition: none;
+  }
+}
