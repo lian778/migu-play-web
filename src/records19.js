@@ -306,9 +306,9 @@ export function records19(id, plays = [], player = 0) {
   const here = player ? [] : plays.filter((r) => r.game === id && r.demo && r.match19).map((r) => r.match19)
   return [...here, ...sample].slice(0, 10)
 }
-export function previousMatches19(r, plays) {
+export function previousMatches19(r, plays, limit = 5) {
   const older = plays.filter((x) => x.uid !== r.uid && x.endedAt < r.endedAt)
-  return records19(r.game, older).slice(0, 5)
+  return records19(r.game, older).slice(0, limit)
 }
 export const digits19 = (n) =>
   Number.isInteger(n) ? n.toLocaleString('en-US') : Number(n.toFixed(2)).toString()

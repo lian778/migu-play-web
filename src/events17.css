@@ -294,17 +294,15 @@
   }
 }
 
-/* The same live event poster in the home feed, details and match recap. */
+/* The same live event poster in details and match recap. */
 .evt18-link,
-.evt18-promo,
 .evt18-top {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: #13161b;
 }
-.evt18-link,
-.evt18-promo {
+.evt18-link {
   width: 100%;
   text-align: left;
   border-radius: 16px;
@@ -316,30 +314,6 @@
   padding: 0 20px;
   gap: 12px;
   container-type: inline-size;
-}
-.evt18-promo {
-  margin: 10px 0 16px;
-  padding: 0 14px 0 0;
-}
-.evt18-promo .evt18-feature {
-  align-self: stretch;
-  flex: 1;
-  text-align: left;
-  padding: 14px 20px;
-  justify-content: flex-start;
-}
-.evt18-promo .ev17-feed {
-  font-size: 12.5px;
-  font-weight: 550;
-  gap: 3px;
-  padding: 9px 12px;
-  border-radius: 99px;
-  backdrop-filter: blur(16px);
-  background: #0c101970;
-  box-shadow: inset 0 0 0 1px #ffffff1c;
-}
-.evt18-promo .ev17-feed:hover {
-  background: #363843a6;
 }
 .evt18-image {
   display: block;
@@ -357,8 +331,7 @@
 .evt18-image[data-art='pubg'] {
   background-position: 30% center;
 }
-.evt18-link .evt18-image,
-.evt18-promo .evt18-image {
+.evt18-link .evt18-image {
   background-image:
     linear-gradient(90deg, #11131a 0%, #12141a99 15%, transparent 47%, #12141ac7 83%, #11131a 100%),
     var(--ev-art);
@@ -370,11 +343,7 @@
     transform 0.4s ease,
     opacity 0.2s;
 }
-.evt18-promo .evt18-image {
-  width: min(90%, 880px);
-}
-.evt18-link:hover .evt18-image,
-.evt18-feature:hover .evt18-image {
+.evt18-link:hover .evt18-image {
   transform: scale(1.04);
   opacity: 1;
 }
@@ -431,8 +400,7 @@
   color: #efeff4a1;
 }
 @container (max-width:620px) {
-  .evt18-link .evt18-image,
-  .evt18-promo .evt18-image {
+  .evt18-link .evt18-image {
     width: 100%;
     background-image: linear-gradient(90deg, #11131afc, #12141a94 33%, transparent 78%), var(--ev-art);
   }
@@ -449,17 +417,11 @@
     margin-bottom: 23px;
     gap: 4px;
   }
-  .evt18-link .evt18-copy b,
-  .evt18-promo .evt18-copy b {
+  .evt18-link .evt18-copy b {
     font-size: 16px;
   }
   .evt18-link > svg {
     margin-left: auto;
-  }
-  .evt18-feature .evt18-copy b span {
-    display: block;
-    font-size: 14px;
-    margin: 4px 0 0;
   }
 }
 .ev17-page .evt18-link {
@@ -470,11 +432,7 @@
     min-height: 96px;
     padding: 0 15px;
   }
-  .evt18-promo .evt18-feature {
-    padding: 12px 14px;
-  }
 }
-.evt18-promo::after,
 .evt18-link::after {
   content: '';
   position: absolute;
@@ -784,34 +742,28 @@ dialog.modal.evt18-challenge .inside > .x:hover {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .evt18-link .evt18-image,
-  .evt18-promo .evt18-image {
+  .evt18-link .evt18-image {
     transition: none;
   }
 }
 
-.evt18-link .evt18-image[data-art='val'],
-.evt18-promo .evt18-image[data-art='val'] {
+.evt18-link .evt18-image[data-art='val'] {
   --ev-art: url(/art/val.jpg);
   --ev-position: 68% 33%;
 }
-.evt18-link .evt18-image[data-art='lol'],
-.evt18-promo .evt18-image[data-art='lol'] {
+.evt18-link .evt18-image[data-art='lol'] {
   --ev-art: url(/art/lol.jpg);
   --ev-position: 64% 20%;
 }
-.evt18-link .evt18-image[data-art='delta'],
-.evt18-promo .evt18-image[data-art='delta'] {
+.evt18-link .evt18-image[data-art='delta'] {
   --ev-position: 55% 25%;
 }
-.evt18-link .evt18-image[data-art='val'],
-.evt18-promo .evt18-image[data-art='val'] {
+.evt18-link .evt18-image[data-art='val'] {
   right: 12%;
   mask-image: linear-gradient(to left, transparent, #000 12%, #000 78%, transparent);
 }
 @container (max-width:620px) {
-  .evt18-link .evt18-image[data-art='val'],
-  .evt18-promo .evt18-image[data-art='val'] {
+  .evt18-link .evt18-image[data-art='val'] {
     right: 0;
     mask-image: linear-gradient(to left, transparent, black 7%);
   }

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ChevronRight,
   CheckCircle2,
+  Play,
   Trophy,
   Plus,
   Wallet,
@@ -621,37 +622,95 @@ export function MyEvents17() {
     </div>
   )
 }
-export function EventTeaser17() {
-  const { events17: s } = useApp()
+export function EventTeaser17({ events, lead, selected, onSelect, pending }) {
+  const { events17: s, open } = useApp()
   const [visible, show] = useState(false)
   const [active, select] = useState(null)
-  if (!s.events.length) return null
-  const e = s.events.find((e) => !e.earned && e.remaining > 0) || s.events[0]
+  const e = events.find((row) => row.id === selected) || lead
+  if (!e && !active && !visible) return null
+  const reached = e?.earned
+  const available = e?.remaining > 0
+  const touched = e?.best != null
   return (
     <>
-      <section className="evt18-promo" style={look18(e)} aria-label="本店活动">
-        <button className="evt18-feature" onClick={() => select(e.id)}>
-          <Artwork18 e={e} />
-          <span className="evt18-copy">
-            <small>
-              <Trophy size={13} />
-              本店活动
-              <i />
-              {games[e.game].name}
-            </small>
-            <b>
-              {heading(e)}
-              <span>
-                {rewardLabel(e)} {money(e.cents)} 网费
+      {e && (
+        <section className="stage203" style={look18(e)} aria-label="本店活动">
+          <button className="evt18-feature" onClick={() => select(e.id)}>
+            <span key={e.game} className="art203" data-art={e.game} />
+            <span className="info203">
+              <small>
+                <Trophy size={15} />
+                本店活动
+                <i />
+                {games[e.game].name}
+              </small>
+              <strong>{heading(e)}</strong>
+              <span className="prize203">
+                <b>
+                  {reached ? '已到账' : available ? '赢' : '已发完'} {money(e.cents)} 网费
+                </b>
+                <span>
+                  {reached
+                    ? '本次挑战已完成'
+                    : !available
+                      ? '本期名额已用完'
+                      : touched
+                        ? tip18(e)
+                        : expiry(e)}
+                </span>
               </span>
-            </b>
-          </span>
-        </button>
-        <button className="ev17-feed" onClick={() => show(true)}>
-          全部活动
-          <ChevronRight size={14} />
-        </button>
-      </section>
+              <span className="cta203">
+                {reached ? '查看成绩' : touched ? '查看进度' : '查看挑战'}
+                <ChevronRight size={14} />
+              </span>
+            </span>
+          </button>
+          <button className="ev17-feed" onClick={() => show(true)}>
+            全部活动
+            <ChevronRight size={14} />
+          </button>
+          {!pending && events.length > 1 && (
+            <div className="switch203" role="group" aria-label="切换本店活动">
+              {events.map((row) => (
+                <button
+                  key={row.id}
+                  aria-label={'切换到' + games[row.game].name + '挑战'}
+                  title={games[row.game].name + ' · ' + heading(row)}
+                  aria-pressed={row.id === e.id}
+                  onClick={() => onSelect(row.id)}
+                >
+                  <Icon id={row.game} size={36} />
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+      {pending && e && (
+        <div className="resume203">
+          <Icon id={e.game} size={40} />
+          <div>
+            <strong>{games[e.game].name}</strong>
+            <span>
+              {e.rule === 'penta' ? '本局需拿下五杀' : '个人最佳 ' + display(e, e.best)}
+              {rank18(e) && ' · 活动第 ' + rank18(e) + ' 名'}
+              {e.rule !== 'penta' && ' · 单局成绩不累加'}
+            </span>
+          </div>
+          <button className="whiteCta" onClick={() => open('run', e.game)}>
+            <Play size={14} fill="currentColor" /> 继续挑战
+          </button>
+        </div>
+      )}
+      {pending && events.length > 1 && (
+        <div className="other203">
+          {events
+            .filter((row) => row.id !== e?.id)
+            .map((row) => (
+              <ActivityRow key={row.id} e={row} />
+            ))}
+        </div>
+      )}
       {active && <Challenge18 id={active} close={() => select(null)} />}
       {visible && (
         <Modal title="本店活动" wide="ev17-sheet evt18-directory" onClose={() => show(false)}>
@@ -661,6 +720,7 @@ export function EventTeaser17() {
     </>
   )
 }
+
 
 function Settings({ before, close }) {
   const { events17: s } = useApp()

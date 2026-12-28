@@ -1,19 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Check, Pause, RotateCcw, Send, Trophy, Zap } from 'lucide-react'
+import { warmupBest203, saveWarmup203 } from './warmupScore203'
 import './warmup.css'
 
 const ROUNDS = 3
 const mean = (scores) => Math.round(scores.reduce((sum, time) => sum + time, 0) / scores.length)
-
-function readBest(key) {
-  try {
-    const time = Number(localStorage.getItem(key))
-    return time > 0 && Number.isFinite(time) ? time : null
-  } catch {
-    return null
-  }
-}
 
 function Dial({ phase, score }) {
   return (
@@ -57,8 +49,7 @@ export default function Warmup(props) {
 }
 
 function Challenge({ playerId, onShare, onClose, onRank }) {
-  const key = playerId ? 'migu.warmup.v1.' + playerId : null
-  const [best, setBest] = useState(() => key && readBest(key))
+  const [best, setBest] = useState(() => warmupBest203(playerId))
   const [record, setRecord] = useState(false)
   const [scores, setScores] = useState([])
   const [phase, setPhase] = useState('idle')
@@ -142,17 +133,11 @@ function Challenge({ playerId, onShare, onClose, onRank }) {
       return
     }
     const result = mean(next)
-    const previous = (key && readBest(key)) || best
+    const previous = warmupBest203(playerId) || best
     if (!previous || result < previous) {
       setBest(result)
       setRecord(!!previous)
-      if (key) {
-        try {
-          localStorage.setItem(key, String(result))
-        } catch {
-          /* Private storage may be disabled. */
-        }
-      }
+      saveWarmup203(playerId, result)
     }
     setPhase('done')
   }
@@ -215,7 +200,7 @@ function Challenge({ playerId, onShare, onClose, onRank }) {
         </h2>
         <span className="wu-best">
           <Trophy size={14} />
-          本机最佳均值 {best ? best + ' ms' : '—'}
+          本次上机最佳均值 {best ? best + ' ms' : '—'}
         </span>
       </div>
       <div aria-live="polite" aria-atomic="true">

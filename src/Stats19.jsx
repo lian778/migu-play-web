@@ -1,4 +1,4 @@
-import { RoastButton20 } from './Mila20'
+import { RoastButton20, useMilaMatch20 } from './Mila20'
 import React, { useEffect, useState, useRef, useId } from 'react'
 import {
   ChartNoAxesCombined,
@@ -415,7 +415,9 @@ export function StatsBoard19({ id, compact = false, service = false }) {
   const all = live ? live.rows : records19(id, journal.plays, who)
   const recent = all.slice(0, size)
   const role = recent.some((r) => r.role === requested) ? requested : ''
-  const rows = recent.filter((r) => !role || r.role === role)
+  const sameRole = (r) => !role || r.role === role
+  const rows = recent.filter(sameRole)
+  const queryRows = all.filter(sameRole)
   const active = rows.find((row) => row.key === selected) || rows[0]
   const values = summary19(id, rows)
   const changePlayer = (i, fresh = null) => {
@@ -428,6 +430,10 @@ export function StatsBoard19({ id, compact = false, service = false }) {
   const choose = select
   const title = live ? 'OpenDota · ' + live.accountId : players[who].name
   const otherPlayer = !!(live || who)
+  // The picker temporarily hides the button, not the selected player's context.
+  const match =
+    !compact && active ? { id, active, rows, queryRows, title, other: otherPlayer, live: !!live } : null
+  useMilaMatch20(match)
   return (
     <section className={'st-board19' + (compact ? ' st-small19' : '')} aria-label={titleOf(id) + '战绩分析'}>
       <div className="st-head19">
@@ -453,9 +459,7 @@ export function StatsBoard19({ id, compact = false, service = false }) {
           </button>
         ) : (
           <div className="st-actions19">
-            {!compact && active && (
-              <RoastButton20 {...{ id, active, rows, title }} other={otherPlayer} live={!!live} />
-            )}
+            {match && <RoastButton20 context={match} />}
             {otherPlayer && <button onClick={() => changePlayer(0)}>返回我的</button>}
             {id === 'dota' && !compact && !live && (
               <button className="st-api19" onClick={() => setPicker(true)}>

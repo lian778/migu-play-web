@@ -174,7 +174,14 @@ export function GiftPreview19({ item, stage, details, personal, claim }) {
         <strong>{item.title}</strong>
       </button>
       <div className="claimRow19">
-        <Contents19 item={item} />
+        {personal ? (
+          <div className="rule203">
+            <Contents19 item={item} />
+            <p>{item.rule}</p>
+          </div>
+        ) : (
+          <Contents19 item={item} />
+        )}
         <button className="redeem19" onClick={stage ? details.onClick : () => claim(item)}>
           {stage === 'ready' && !personal && <Check size={14} />}
           {label}

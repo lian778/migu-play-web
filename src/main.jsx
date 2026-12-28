@@ -28,6 +28,7 @@ import { ChartNoAxesColumn, ShoppingBag } from 'lucide-react'
 import Warmup from './Warmup'
 import {
   PanelLeft,
+  Compass,
   Layers,
   Menu,
   House,
@@ -64,6 +65,7 @@ import { PilotOps, usePilot15, Reward15 } from './Pilot15'
 import './v15.css'
 import { RunPlan16 } from './Flow16'
 import './v16.css'
+import './discover203.css'
 const staffEntry = location.hash.match(/^#ops\/([a-f0-9]{36})$/)
 if (staffEntry) {
   sessionStorage.setItem('migu.op15', staffEntry[1])
@@ -184,11 +186,13 @@ function App({ account }) {
     })
   const motion = useAmbient(),
     [hoverId, hover] = useState('')
+  const [inFeed, markFeed] = useState(false)
   const activePage = page.split('/')[0]
   const gameId = page.startsWith('game/') ? page.slice(5) : null
   useEffect(() => {
-    document.title = (gameId ? games[gameId].name : pages[activePage]?.[0] || '首页') + ' · migu'
-  }, [page])
+    const label = page === 'home' && inFeed ? '发现' : pages[activePage]?.[0] || '首页'
+    document.title = (gameId ? games[gameId].name : label) + ' · migu'
+  }, [page, inFeed])
   useEffect(() => {
     if (!pref.alarm) return
     const time = setTimeout(
@@ -230,18 +234,38 @@ function App({ account }) {
       toast('本次会话空间不足，请检查同步状态')
     }
   }, [pref])
+  useEffect(() => {
+    const update = () => {
+      const el = document.getElementById('discover')
+      markFeed(!!el && el.getBoundingClientRect().top <= 40)
+    }
+    if (page !== 'home') return
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [page, pref.quickOnly])
   const nav = (k) => {
     applyPlan16(null)
+    const discover = k === 'discover'
     k = hashPage(k) || 'home'
-    if ((hashPage() || page) !== k) {
-      history.replaceState({ ...history.state, scroll: window.scrollY }, '', '#' + (hashPage() || page))
-      history.pushState({ back: true, from: page }, '', '#' + k)
+    if ((hashPage() || page) !== k || (discover && location.hash !== '#discover')) {
+      const el = document.getElementById('discover')
+      const inDiscover = el && el.getBoundingClientRect().top <= 40
+      const feedOffset = inDiscover && el ? Math.max(0, -el.getBoundingClientRect().top) : 0
+      history.replaceState({ ...history.state, scroll: window.scrollY, feedOffset }, '', inDiscover ? '#discover' : '#' + (hashPage() || page))
+      history.pushState({ back: true, from: page }, '', discover ? '#discover' : '#' + k)
     }
-    if (k === 'home' && location.hash === '#discover') history.replaceState({}, '', '#home')
+    if (discover) {
+      markFeed(true)
+      window.dispatchEvent(new CustomEvent('migu-feed', {detail:'推荐'}))
+    } else if (k === 'home' && location.hash === '#discover') {
+      history.replaceState({}, '', '#home')
+      markFeed(false)
+    }
     setPage(k)
     reveal(false)
     dialog(null)
-    window.scrollTo(0, 0)
+    if (!discover) window.scrollTo(0, 0)
   }
   const back = () => (history.state?.back ? history.back() : nav('library'))
   const close = () => {
@@ -262,7 +286,11 @@ function App({ account }) {
       kind = 'continue16'
       arg = arg.game
     }
-    const routine = kind === 'run' && (pref.games17?.[arg] || (arg === pref.plan?.game ? pref.plan : null))
+    // A manual warm-up has already run or been skipped. Keep boost and recording.
+    const warmed = kind === 'afterWarm203'
+    if (warmed) kind = 'run'
+    const saved = kind === 'run' && (pref.games17?.[arg] || (arg === pref.plan?.game ? pref.plan : null))
+    const routine = warmed && saved ? { ...saved, warm: false } : saved
     if (routine && arg !== 'gta6' && (routine.warm || routine.boost || routine.record))
       return open('flow16', routine)
     if (kind === 'run') applyPlan16(null)
@@ -289,7 +317,7 @@ function App({ account }) {
       reveal(false)
       const y = history.state?.scroll || 0
       requestAnimationFrame(() => {
-        if (location.hash === '#discover' && !y) document.getElementById('discover')?.scrollIntoView()
+        if (location.hash === '#discover') window.dispatchEvent(new Event('migu-feed-align'))
         else window.scrollTo(0, y)
       })
     }
@@ -371,13 +399,17 @@ function App({ account }) {
     },
     [notice, toast],
   )
-  useEffect(() => {
-    act()
-    let t = setInterval(() => act(), 1600)
-    return () => clearInterval(t)
-  }, [act])
   const rooms = data.rooms.filter((r) => pref.showDemo || !r.demo),
     mine = getRoom(data)
+  const browsingFeed = page === 'home' && inFeed && !modal && !dialogDepth
+  // Keep the normal cadence for open teams, matching, and pending requests.
+  const stateInterval =
+    browsingFeed && !mine && !watch && !data.pending.length && !data.requests.length && !error ? 8000 : 1600
+  useEffect(() => {
+    act()
+    const t = setInterval(() => act(), stateInterval)
+    return () => clearInterval(t)
+  }, [act, stateInterval])
   useEffect(() => {
     if (!watch) return
     const match = rooms.find((r) => fits(r, watch))
@@ -409,7 +441,7 @@ function App({ account }) {
   const pool = usePool(
     token,
     activePage === 'space' ||
-      activePage === 'home' ||
+      (activePage === 'home' && !browsingFeed) ||
       activePage === 'library' ||
       page === 'ops' ||
       isExtra(gameId) ||
@@ -483,7 +515,7 @@ function App({ account }) {
       <Modal wide="warmmodal">
         <Warmup
           playerId={token}
-          onClose={() => (arg?.next ? open(arg.flow ? 'continue16' : 'run', arg.next) : close())}
+          onClose={() => (arg?.next ? open(arg.flow ? 'continue16' : 'afterWarm203', arg.next) : close())}
           onShare={
             mine && !arg?.next
               ? async (text) => {
@@ -495,7 +527,7 @@ function App({ account }) {
           }
         />
         {arg?.next && (
-          <button className="text skip" onClick={() => open(arg.flow ? 'continue16' : 'run', arg.next)}>
+          <button className="text skip" onClick={() => open(arg.flow ? 'continue16' : 'afterWarm203', arg.next)}>
             跳过热身，前往{games[arg.next].name}
             <ChevronRight />
           </button>
@@ -626,11 +658,10 @@ function App({ account }) {
             <kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
           </button>
           <nav>
-            {destinations17
-              .filter((k) => k !== 'space')
+            {['home', 'discover', ...destinations17.filter((k) => k !== 'space' && k !== 'home')]
               .map((k) => {
-                const [label, Symbol] = pages[k]
-                const active = parent17(page) === k
+                const [label, Symbol] = k === 'discover' ? ['发现', Compass] : pages[k]
+                const active = (page === 'home' && inFeed ? 'discover' : parent17(page)) === k
                 return (
                   <button
                     key={k}

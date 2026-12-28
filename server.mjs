@@ -1,3 +1,4 @@
+import { createFeedStats203 } from './feedStats203.mjs'
 import { createSpeaker202 } from './voice202.mjs'
 import { readDota19 } from './dota19.mjs'
 import { readMonitor13 } from './monitor13.mjs'
@@ -26,8 +27,8 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url))
 import { homedir } from 'node:os'
 export const localDataDir17 =
   process.env.MIGU_DATA_DIR ||
-  (process.platform === 'darwin' && Number(process.env.PORT || 4198) === 4198
-    ? join(homedir(), 'Library', 'Application Support', 'migu-play-web', 'v20.2', '.data')
+  (process.platform === 'darwin' && Number(process.env.PORT || 4199) === 4199
+    ? join(homedir(), 'Library', 'Application Support', 'migu-play-web', 'v20.3', '.data')
     : join(ROOT, '.data'))
 import { catalog, games, allowedCaps } from './src/data.js'
 const CAPS = new Map(catalog.filter((g) => g.cap > 1).map((g) => [g.id, g.cap]))
@@ -586,10 +587,12 @@ export function createMiguServer({
   const events17 = createEvents17({ dataDir, clock, check })
   const pool = createPool(dataDir)
   const operate = market(dataDir, clock, check)
+  const feed = createFeedStats203(check)
   // This is a one-way session close. The marker cannot authenticate a player.
   const ended = new Map()
   const cleanupSeat = [
     (key) => speaker.clear(key),
+    (key) => feed.clear(key),
     (key) => billing17.leave(key),
     (key) => pool(key, { type: 'release' }),
     (key) => store.end(key),
@@ -646,7 +649,9 @@ export function createMiguServer({
         events = url.pathname === '/api/events17'
       const common = sales || pilotRoute || account || pass || events
       const voice = url.pathname === '/api/mila-voice'
+      const tracking = url.pathname === '/api/feed203'
       const isAction =
+        tracking ||
         voice ||
         sharing ||
         url.pathname === '/api/dota19' ||
@@ -675,6 +680,11 @@ export function createMiguServer({
       const ops = url.searchParams.get('view') === 'ops'
       if (ops || (sharing && action?.type === 'reclaim')) {
         check(!!staffKey && req.headers['x-migu-staff'] === staffKey, 403, '请从本机店员入口进入')
+      }
+      if (tracking) {
+        check(!ops, 403, '仅玩家端记录发现互动')
+        feed.track(keyOf(token), action)
+        return json(res, 200, { ok: true })
       }
       if (url.pathname === '/api/dota19') return json(res, 200, await readDota19(action.accountId))
       if (account) {
@@ -721,7 +731,8 @@ export function createMiguServer({
           409,
           '特权自动生效，活动请从对应游戏参与',
         )
-        return json(res, 200, operate(keyOf(token), action, ops))
+        const report = operate(keyOf(token), action, ops)
+        return json(res, 200, ops ? { ...report, feedStats203: feed.rows() } : report)
       }
       if (action?.type === 'reset') pool(keyOf(token), { type: 'release' })
       json(res, 200, store.run(keyOf(token), action))
@@ -767,7 +778,7 @@ export function createMiguServer({
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.PORT || 4198)
+  const port = Number(process.env.PORT || 4199)
   const server = createMiguServer()
   server.on('error', (e) => {
     console.error(

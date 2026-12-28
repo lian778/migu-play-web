@@ -47,16 +47,28 @@ export function voiceScript202(packet) {
   }
   if (typeof id !== 'string' || !hasStats19(id) || typeof other !== 'boolean') return null
   if (!Array.isArray(rows) || rows.length > 10 || !rows.every(safeRow)) return null
-  if (isStatKind202(kind) && exact(packet, ['kind', 'id', 'rows', 'other'])) {
-    if (!rows.length) return null
-    return (
-      statAnswer202(id, rows, kind, other) || {
+  if (isStatKind202(kind)) {
+    const keys = ['kind', 'id', 'rows', 'other']
+    const { requested } = packet
+    if (Object.hasOwn(packet, 'requested')) {
+      if (!whole(requested, 10) || requested <= rows.length) return null
+      keys.push('requested')
+    }
+    if (!rows.length || !exact(packet, keys)) return null
+    const answer = statAnswer202(id, rows, kind, other)
+    if (!answer)
+      return {
         text: '这组战绩没法算这个指标。',
         speech: '这组战绩没法算这个指标。',
         tone: 'warm',
         unsupported: true,
       }
-    )
+    if (!requested) return answer
+    return {
+      ...answer,
+      text: '没凑够' + requested + '场。' + answer.text,
+      speech: '没凑够' + (requested === 2 ? '两' : spokenNumber202(requested)) + '场。' + answer.speech,
+    }
   }
   if (
     !['roast', 'coach'].includes(kind) ||
@@ -82,9 +94,15 @@ export function packet202(id, context, kind, scope = 'all') {
   const current = active || rows?.[0]
   if (!current || !hasStats19(id)) return null
   if (isStatKind202(kind)) {
-    const history = context.post ? [current, ...rows] : rows
-    const selected = scope === 'current' ? [current] : history.slice(0, scope === 'all' ? 10 : scope)
-    return { id, kind, other, rows: selected.map(pick) }
+    // Only an explicit count expands the visible window. queryRows belongs to the
+    // same player/filter, or the history as of this report, never a second lookup.
+    const explicit = Number.isInteger(scope)
+    const source = explicit ? (context.queryRows ?? rows) : rows
+    const history = context.post ? [current, ...source] : source
+    const selected = scope === 'current' ? [current] : history.slice(0, explicit ? scope : 10)
+    const packet = { id, kind, other, rows: selected.map(pick) }
+    if (explicit && scope > selected.length) packet.requested = scope
+    return packet
   }
   return { id, kind, other, active: pick(current), rows: rows.filter((r) => r.key !== current.key).map(pick) }
 }

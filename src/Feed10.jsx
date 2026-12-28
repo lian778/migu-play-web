@@ -1,7 +1,18 @@
+import {
+  challenges203,
+  formats203,
+  formatMatches203,
+  leadChallenge203,
+  wallet203,
+  recommendations203,
+} from './discovery203'
+import { useFeedAnchor203, GameFilter203 } from './DiscoverTools203'
+import { hasStats19 } from './records19'
 import { EventTeaser17 } from './Events17'
 import React, { useEffect, useState, useLayoutEffect, useRef } from 'react'
 import {
   ArrowUp,
+  ListFilter,
   ChevronRight,
   Crown,
   Gift,
@@ -97,7 +108,15 @@ const selected = [
   'steam1623730',
   'steam2379780',
 ]
-const editorial = [...new Set([...selected, ...catalog.filter((g) => g.steam).map((g) => g.id)])]
+const hooks = {
+  steam2358720: '定住对手，绕到身后再抡一棍。',
+  steam1091500: '潜入还是硬闯？今晚去夜之城试一把。',
+  steam1426210: '双人合作 · 锤子和钉子，你俩谁拿哪个？',
+  steam1245620: '打不过眼前这位？骑上马，换条路。',
+  steam1817070: '从楼顶跃下，荡着蛛丝穿过纽约。',
+  steam413150: '今天下雨，省下浇水的工夫去矿洞。',
+}
+const editorial = [...new Set([...selected, ...catalog.filter((g) => g.id !== 'gta6').map((g) => g.id)])]
   .filter((id) => games[id])
   .map((id, i) => {
     const g = games[id]
@@ -108,9 +127,17 @@ const editorial = [...new Set([...selected, ...catalog.filter((g) => g.steam).ma
       title: g.name,
       partner: g.developer || '游戏推荐',
       art: g.hero,
-      sub: [g.tag, g.cap === 1 ? '单人体验' : g.cap === 2 ? '双人合作' : '多人同玩', g.pad ? '支持手柄' : '']
-        .filter(Boolean)
-        .join('  ·  '),
+      sub:
+        hooks[id] ||
+        [
+          ...new Set([
+            g.modes[0] || g.tag,
+            g.cap === 1 ? '单人体验' : g.cap === 2 ? '双人合作' : '多人同玩',
+            g.pad ? '支持手柄' : g.modes[1],
+          ]),
+        ]
+          .filter(Boolean)
+          .join('  ·  '),
       ratio: [0.91, 0.7, 0.65, 0.84, 0.6][i % 5],
     }
   })
@@ -217,9 +244,7 @@ function specials(c, pref) {
   const first = order.map((k) => (typeof k === 'number' ? editorial[k] : promos[k])).filter(Boolean)
   // A new partner gift should always appear in 服务礼包 and 我的礼包, even without a featured slot.
   first.push(...giftItems20.filter((item) => !order.includes(item.id)))
-  const priority = { 游戏特权: 'pass', 游戏活动: 'event', 包月加速: 'boost' }[c.highlight]
-  const hero = first.find((x) => priority && x.shop === priority)
-  return [...(hero ? [hero, ...first.filter((x) => x !== hero)] : first), ...editorial.slice(6)]
+  return [...first, ...editorial.slice(6)]
 }
 
 function Art10({ item }) {
@@ -243,7 +268,13 @@ function FeedCard({ item, stage, onShow, dismiss, personal, claim, height }) {
   const Body = playable ? 'div' : 'button'
   const Poster = playable ? FeedVideo11 : 'div'
   const Caption = playable ? 'button' : 'div'
-  const progress = { joined: '看进度', earned: '去用券', eligible: '看进度', qualified: '领机时' }
+  const progress = {
+    joined: '看进度',
+    earned: '去用券',
+    pending: '核验中',
+    issuing: '发放中',
+    issued: '查看机时券',
+  }
   const action = item.status
     ? progress[item.status] || '查看记录'
     : item.shop === 'boost'
@@ -263,24 +294,31 @@ function FeedCard({ item, stage, onShow, dismiss, personal, claim, height }) {
                   : '查看详情'
   useEffect(() => {
     if (personal || covered) return
+    // Ignore a short scroll past a tile, including layout shifts on the way to #discover.
+    let timer
+    let done = false
+    const top = card.current.closest('.feed10').querySelector('header').offsetHeight
+    const bottom = document.querySelector('.shell > .mobile')?.offsetHeight || 0
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (
-          entry.intersectionRatio >= 0.5 &&
-          !document.hidden &&
-          !document.querySelector('dialog[open]')
-        ) {
+      (entries) => {
+        clearTimeout(timer)
+        if (done || entries.at(-1).intersectionRatio < 0.5 || document.hidden) return
+        timer = setTimeout(() => {
+          if (done || document.hidden || document.querySelector('dialog[open]')) return
           trackFeed10('view', item)
           stop()
-        }
+        }, 1000)
       },
-      { threshold: 0.5 },
+      { threshold: 0.5, rootMargin: '-' + top + 'px 0px -' + bottom + 'px 0px' },
     )
     const observe = () => {
+      clearTimeout(timer)
       observer.disconnect()
       if (!document.hidden && card.current) observer.observe(card.current)
     }
     function stop() {
+      done = true
+      clearTimeout(timer)
       observer.disconnect()
       document.removeEventListener('visibilitychange', observe)
     }
@@ -323,7 +361,10 @@ function FeedCard({ item, stage, onShow, dismiss, personal, claim, height }) {
             {item.ad && !personal && <small className="ad10">广告</small>}
           </Poster>
           <Caption className="caption10" {...(playable && details)}>
-            <strong>{title}</strong>
+            <strong>
+              {title}
+              {!playable && <ChevronRight size={16} aria-hidden="true" />}
+            </strong>
             <p>{sub}</p>
             <div className="by10">
               <Icon id={game} size={21} />
@@ -362,7 +403,17 @@ function Masonry10({ items, ...props }) {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const n = width >= 1570 ? 5 : width >= 1100 ? 4 : width >= 755 ? 3 : width >= 520 ? 2 : 1
+  const n = props.personal
+    ? 1
+    : width >= 1570
+      ? 5
+      : width >= 1100
+        ? 4
+        : width >= 755
+          ? 3
+          : width >= 520
+            ? 2
+            : 1
   const heaps = Array.from({ length: n }, () => ({ h: 0, items: [] }))
   for (const [index, entry] of items.entries()) {
     const item = index < n && n >= 3 ? { ...entry, ratio: 0.55 } : entry
@@ -371,12 +422,16 @@ function Masonry10({ items, ...props }) {
     const height =
       item.id === 'pass-val'
         ? Math.max(254, cardWidth * 0.78)
-        : Math.max(180, cardWidth * item.ratio, item.items?.length === 2 ? 208 : 0)
+        : Math.max(
+            196,
+            cardWidth * Math.min(item.ratio, n === 1 ? 0.66 : 0.91),
+            item.items?.length === 2 ? 222 : 0,
+          )
     heap.items.push({ item, height })
     heap.h += height + 18
   }
   return (
-    <div ref={ref} className="water10">
+    <div ref={ref} className={props.personal ? 'water10 records203' : 'water10'}>
       {heaps.map((heap, i) => (
         <div key={i}>
           {heap.items.map(({ item, height }) => (
@@ -388,62 +443,78 @@ function Masonry10({ items, ...props }) {
   )
 }
 export function Feed10() {
-  const { commerce: c, pref, open, nav, toast, slide, events17 } = useApp()
+  const { commerce: c, pref, open, nav, toast, events17 } = useApp()
   const { states, hidden, save, advance: updateReward } = useRewards20()
   const [tab, setTab] = useState(() => history.state?.feedFilter || '推荐')
   const [count, setCount] = useState(() => history.state?.feedLength || 16)
   const [current, choose] = useState(null)
+  const [game, setGame] = useState(() => history.state?.feedGame || '')
+  const [format, setFormat] = useState(() => history.state?.feedFormat || '')
+  const [eventId, selectEvent] = useState(() => history.state?.feedEvent || '')
+  const [selecting, setSelecting] = useState(false)
   const feed = useRef(null),
     more = useRef(null)
-  useLayoutEffect(() => {
-    if (location.hash === '#discover' && !history.state?.scroll)
-      feed.current?.scrollIntoView({ block: 'start' })
-  }, [])
-  const filter = (t, scroll = false) => {
+  function restore() {
+    const state = history.state || {}
+    setTab(tabs.includes(state.feedFilter) ? state.feedFilter : '推荐')
+    setGame(state.feedGame || '')
+    setFormat(state.feedFormat || '')
+    setCount(state.feedLength || 16)
+    selectEvent(state.feedEvent || '')
+    choose(null)
+    setSelecting(false)
+  }
+  useFeedAnchor203(feed, restore)
+  const filter = (t, nextGame = game, nextFormat = '') => {
+    if (t === mine || t === ongoing) nextGame = ''
     setTab(t)
+    setGame(nextGame)
+    setFormat(nextFormat)
+    selectEvent('')
     setCount(16)
+    setSelecting(false)
     history.replaceState(
-      { ...history.state, feedFilter: t, feedLength: 16, scroll: 0 },
+      {
+        ...history.state,
+        feedFilter: t,
+        feedGame: nextGame,
+        feedFormat: nextFormat,
+        feedEvent: '',
+        feedOffset: 0,
+        feedLength: 16,
+        scroll: 0,
+      },
       '',
       '#discover',
     )
-    if (scroll)
-      requestAnimationFrame(() =>
-        feed.current?.scrollIntoView({
-          block: 'start',
-          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-        }),
-      )
+    requestAnimationFrame(() => window.dispatchEvent(new Event('migu-feed-align')))
   }
   useEffect(() => {
     const handler = (e) => {
-      if (tabs.includes(e.detail)) filter(e.detail, true)
+      if (tabs.includes(e.detail)) {
+        choose(null)
+        filter(e.detail, '')
+      }
     }
     window.addEventListener('migu-feed', handler)
     return () => window.removeEventListener('migu-feed', handler)
   }, [])
   function advance(item) {
-    // Keep the Discover conversion report scoped to claims made from this feed.
     if (updateReward(item) && !states[item.id]) trackFeed10('claim', item)
   }
   const list = specials(c, pref)
-  const wallet = list.filter(
-    (x) =>
-      states[x.id] ||
-      (x.shop === 'revive' && c.pilot.order) ||
-      (x.shop === 'event' && c.orders.some((o) => o.kind === 'event')),
-  )
-  const pending = wallet.filter((x) =>
-    x.shop === 'revive'
-      ? ['joined', 'pending', 'issuing'].includes(x.status) ||
-        c.pilot.order?.review ||
-        c.pilot.order?.redeemPending
-      : x.shop === 'event'
-        ? ['joined', 'eligible', 'earned'].includes(x.status)
-        : states[x.id] === 'joined',
-  )
+  const { wallet, pending, ready } = wallet203(list, states, c.pilot)
   const personal = tab === mine || tab === ongoing
-  const items =
+  const canShowEvents = tab === '推荐' || tab === contest || tab === ongoing
+  const activeEvents = challenges203(events17.events, '', true)
+  const events = canShowEvents ? challenges203(events17.events, game, tab === ongoing) : []
+  const lead = leadChallenge203(events, pref.recent)
+  const choices = new Map()
+  function add(id, label) {
+    if (!choices.has(id)) choices.set(id, new Set())
+    choices.get(id).add(label)
+  }
+  const scope =
     tab === mine
       ? wallet
       : tab === ongoing
@@ -454,8 +525,19 @@ export function Feed10() {
               (tab === '推荐' || tab === item.category) &&
               !hidden.includes(item.id),
           )
-  if ([contest, pass, gift].includes(tab))
-    items.sort((a, b) => Number(b.game === slide) - Number(a.game === slide))
+  if (!personal) {
+    if (canShowEvents) events17.events.forEach((e) => add(e.game, '本店活动'))
+    scope.forEach((x) => add(x.game, x.category))
+  }
+  const entries = [...choices].sort(
+    ([a, la], [b, lb]) => lb.size - la.size || Number(pref.fav.includes(b)) - Number(pref.fav.includes(a)),
+  )
+  const inScope = scope.filter((x) => (!game || x.game === game) && formatMatches203(games[x.game], format))
+  const items = tab === '推荐' ? recommendations203(inScope, pref.recent, lead?.game, c.highlight) : inScope
+  function switchEvent(id) {
+    selectEvent(id)
+    history.replaceState({ ...history.state, feedEvent: id }, '')
+  }
   const show = async (item) => {
     const origin = location.href
     const promotion = !personal
@@ -511,46 +593,138 @@ export function Feed10() {
   return (
     <section ref={feed} className="feed10" id="discover" aria-label="发现游戏和活动">
       <header>
-        <h2>发现</h2>
-        <div className="filters10">
-          {tabs.map((t) => (
+        <h2>
+          发现<span title="活动和权益均为演示">演示</span>
+        </h2>
+        <div className="filters10" role="group" aria-label="发现分类">
+          {tabs.map((t) => {
+            const number =
+              t === ongoing ? pending.length + activeEvents.length : t === mine ? ready.length : 0
+            return (
+              <button
+                key={t}
+                className={t === mine ? 'wallet11' : t === ongoing ? 'progressTab15' : undefined}
+                aria-pressed={tab === t}
+                aria-label={t}
+                onClick={() => filter(t)}
+              >
+                {t === mine && <Gift size={15} />}
+                {t}
+                {number > 0 && <em title={t === mine ? '可兑换' : '进行中'}>{number}</em>}
+              </button>
+            )
+          })}
+        </div>
+        <div className="tools203">
+          {hidden.length > 0 && !personal && (
             <button
-              key={t}
-              className={t === mine ? 'wallet11' : t === ongoing ? 'progressTab15' : undefined}
-              aria-pressed={tab === t}
-              onClick={() => filter(t, true)}
+              className="restore10"
+              aria-label="恢复隐藏"
+              title="恢复隐藏"
+              onClick={() => save({ hidden: [] })}
             >
-              {t === mine && <Gift size={15} />}
-              {t}
-              {t === mine && wallet.length > 0 ? ' ' + wallet.length : ''}
+              <RotateCcw size={14} />
+              <span>恢复隐藏</span>
+            </button>
+          )}
+          {!personal && (
+            <button
+              className="choose203"
+              aria-haspopup="dialog"
+              aria-label="按游戏筛选"
+              title="按游戏筛选"
+              onClick={() => setSelecting(true)}
+            >
+              <ListFilter size={16} />
+              <span>筛选游戏</span>
+            </button>
+          )}
+          <button className="back10" aria-label="返回顶部" onClick={backToGames}>
+            <ArrowUp size={16} />
+          </button>
+        </div>
+      </header>
+      {selecting && (
+        <GameFilter203
+          entries={entries}
+          active={game}
+          close={() => setSelecting(false)}
+          choose={(id) => filter(tab, id)}
+        />
+      )}
+      {game && games[game] && (
+        <div className="focus203">
+          <button className="chip203" aria-label="清除游戏筛选" onClick={() => filter(tab, '')}>
+            <Icon id={game} size={23} />
+            {games[game].name}
+            <X size={15} />
+          </button>
+          <div>
+            {hasStats19(game) && <button onClick={() => nav('services/stats/' + game)}>查战绩</button>}
+            <button onClick={() => nav('game/' + game)}>
+              游戏详情
+              <ChevronRight size={14} />
+            </button>
+          </div>
+        </div>
+      )}
+      {tab === pick && !game && (
+        <div className="formats203" role="group" aria-label="玩法">
+          {formats203.map((v, i) => (
+            <button
+              key={v}
+              aria-pressed={i === 0 ? !format : v === format}
+              onClick={() => filter(pick, '', i === 0 ? '' : v)}
+            >
+              {v}
             </button>
           ))}
         </div>
-        {hidden.length > 0 && (
-          <button className="restore10" onClick={() => save({ hidden: [] })}>
-            <RotateCcw size={14} />
-            恢复隐藏
-          </button>
-        )}
-        <small>活动及权益为演示</small>
-        <button className="back10" aria-label="返回顶部" onClick={backToGames}>
-          <ArrowUp size={16} />
-        </button>
-      </header>
-      {(tab === '推荐' || tab === contest) && <EventTeaser17 />}
-      {personal && !c.pilot.identity && (
-        <button className="recover15" onClick={() => open('reward15', { source: '找回活动' })}>
-          <TicketCheck size={18} /> 用原演练身份查找回归礼与机时券 <ChevronRight size={16} />
+      )}
+      {canShowEvents && (
+        <EventTeaser17
+          events={events}
+          lead={lead}
+          selected={eventId}
+          onSelect={switchEvent}
+          pending={tab === ongoing}
+        />
+      )}
+      {canShowEvents && events17.offline && (
+        <button className="recover15" onClick={events17.refresh}>
+          <RotateCcw size={15} /> 本店活动暂不可用，重新加载
         </button>
       )}
-      {!items.length && !(tab === contest && events17?.events.length) && (
+      {personal && (
+        <div className="wallet203">
+          <span>
+            {tab === mine
+              ? ready.length
+                ? ready.length + ' 份可兑换'
+                : '领取与兑换记录'
+              : '本次上机的挑战和报名'}
+          </span>
+          <button onClick={() => nav('space/rewards')}>
+            网费记录
+            <ChevronRight size={14} />
+          </button>
+        </div>
+      )}
+      {!items.length && !events.length && !(canShowEvents && events17.loading) && (
         <div className="empty10">
-          {personal ? (
+          {game ? (
+            <>
+              <b>{games[game]?.name} 暂无此类内容</b>
+              <button className="secondary" onClick={() => filter(tab, '')}>
+                显示全部游戏
+              </button>
+            </>
+          ) : personal ? (
             <>
               <Gift />
               <b>{tab === ongoing ? '还没有进行中的任务' : '还没有领取礼包或报名活动'}</b>
-              <button className="secondary" onClick={() => filter(gift)}>
-                去领礼包
+              <button className="secondary" onClick={() => filter(tab === ongoing ? contest : gift)}>
+                {tab === ongoing ? '看看游戏活动' : '去领礼包'}
               </button>
             </>
           ) : (
@@ -566,7 +740,7 @@ export function Feed10() {
                         : '本店暂未开通包月特权'
                   : '本栏暂无内容'}
               </b>
-              <button className="secondary" onClick={() => filter('推荐')}>
+              <button className="secondary" onClick={() => filter('推荐', '')}>
                 看看推荐
               </button>
             </>
@@ -593,6 +767,12 @@ export function Feed10() {
           加载更多
         </button>
       )}
+      {personal && !c.pilot.order && (
+        <button className="recover15" onClick={() => open('reward15', { source: '找回活动' })}>
+          <TicketCheck size={16} /> {c.pilot.identity ? '查看回归礼资格或切换演练身份' : '找回回归礼与机时券'}{' '}
+          <ChevronRight size={14} />
+        </button>
+      )}
       <button className="uptop10" onClick={backToGames}>
         <ArrowUp size={16} />
         返回游戏菜单
@@ -604,7 +784,7 @@ export function Feed10() {
               ? null
               : () => {
                   choose(null)
-                  filter(mine, true)
+                  filter(mine)
                 }
           }
           item={current}

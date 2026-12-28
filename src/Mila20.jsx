@@ -293,7 +293,7 @@ export function LibraryMila20({ rows, days, platform }) {
     </button>
   )
 }
-function useCurrentMatch(context) {
+export function useMilaMatch20(context) {
   const { selected, setBoard } = useMila()
   const id = context?.id
   useEffect(() => {
@@ -302,18 +302,17 @@ function useCurrentMatch(context) {
     return () => setBoard(null)
   }, [id])
   useEffect(() => {
+    if (!context) return
     selected.current = context
     return () => {
       if (selected.current === context) selected.current = null
     }
   }, [context])
 }
-export function RoastButton20({ id, active, rows, live, title, other }) {
+export function RoastButton20({ context }) {
   const { chat } = useMila()
-  const context = { id, active, rows, live, title, other }
-  useCurrentMatch(context)
   return (
-    <button className="roastBtn20" onClick={() => chat(id, 'roast', context)} aria-haspopup="dialog">
+    <button className="roastBtn20" onClick={() => chat(context.id, 'roast', context)} aria-haspopup="dialog">
       <Persona pose="laugh" />
       米辣点评
     </button>
@@ -381,14 +380,22 @@ function Speak({ line }) {
 }
 function commentary(id, journal, r) {
   const current = r.match19
-  const rows = previousMatches19(r, journal.plays)
-  return { id, active: current, rows, title: '本局', live: false, post: true }
+  const queryRows = previousMatches19(r, journal.plays, 9)
+  return {
+    id,
+    active: current,
+    rows: queryRows.slice(0, 5),
+    queryRows,
+    title: '本局',
+    live: false,
+    post: true,
+  }
 }
 export function MilaRecap20({ r, autoplay = false }) {
   const { chat, sound, play, playing, stop } = useMila()
   const { journal } = useApp()
   const context = r.match19 && r.demo ? commentary(r.game, journal, r) : null
-  useCurrentMatch(context)
+  useMilaMatch20(context)
   const info = context && roast20(r.game, context.active, context.rows)
   const line = info && line202(packet202(r.game, context, 'roast'))
   useEffect(() => {
@@ -430,10 +437,9 @@ function MilaPanel({ start, dismiss }) {
   const gift = useGift20(id)
   const review = reviews20(id)
   const g = games[id]
-  const context =
-    id === start.id && start.stat && !start.stat.library
-      ? start.stat
-      : { rows: records19(id, journal.plays).slice(0, 5), title: '我的战绩' }
+  const initial = id === start.id && start.stat && !start.stat.library
+  const queryRows = initial ? start.stat.queryRows : records19(id, journal.plays)
+  const context = initial ? start.stat : { rows: queryRows.slice(0, 5), queryRows, title: '我的战绩' }
   const { rows, active, live, title } = context
   const info = roast20(id, active, rows)
   const query = isStatKind202(kind)
@@ -558,9 +564,11 @@ function MilaPanel({ start, dismiss }) {
       action = () => send('roast')
     } else if (info && dynamic) {
       detail = query ? (
-        '按' +
-        (ask.scope === 'current' ? '选中的这局' : '当前记录中的 ' + line.packet.rows.length + ' 场') +
-        '统计'
+        ask.scope === 'current' ? (
+          '按选中的这局统计'
+        ) : (
+          '按符合条件的 ' + line.packet.rows.length + ' 场统计'
+        )
       ) : (
         <>
           <b>{info.fact}</b>

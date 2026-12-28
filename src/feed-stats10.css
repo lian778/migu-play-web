@@ -1,14 +1,9 @@
-.feedStats10 .mk-split button {
-  min-height: 32px;
-  color: var(--soft);
-  font-size: 13px;
+.feedStats10 .mk-split {
+  flex-wrap: wrap;
+  gap: 6px 12px;
 }
-.feedStats10 .fs-clear {
-  display: flex;
-  gap: 16px;
-}
-.feedStats10 .fs-clear button:last-child {
-  color: #ff968a;
+.feedStats10 .mk-split small {
+  color: var(--mute);
 }
 .feedStats10 table {
   width: 100%;
@@ -19,14 +14,14 @@
   font-variant-numeric: tabular-nums;
 }
 .feedStats10 :is(th, td) {
-  padding: 9px 18px;
+  padding: 9px clamp(6px, 1vw, 18px);
   border-bottom: 1px solid var(--line);
-  width: 18%;
+  width: 16%;
   white-space: nowrap;
   font-weight: 500;
 }
 .feedStats10 th:first-child {
-  width: 46%;
+  width: 36%;
   text-align: left;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -63,18 +58,18 @@
 @media (max-width: 650px) {
   .feedStats10 :is(th, td) {
     font-size: 12px;
-    padding: 9px 5px;
+    padding: 9px 4px;
     width: auto;
   }
   .feedStats10 th:first-child {
     width: auto;
-    padding-left: 10px;
+    padding-left: 7px;
   }
   .feedStats10 .fs-item th {
     padding-left: 18px;
   }
   .feedStats10 tr > :last-child {
-    padding-right: 10px;
+    padding-right: 7px;
   }
   .feedStats10 tbody button {
     gap: 3px;

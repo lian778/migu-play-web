@@ -1,13 +1,13 @@
 import { findShortcuts, useShortcuts } from './Special14'
 import { isExtra } from './Pool'
 import { Mark } from './Desk9'
-import { showReturnGift } from './Perks'
+import { passGames, perksFor, showReturnGift } from './Perks'
 import { listings } from './providerData'
 import { historyRows } from './recordSeed'
 import React, { useState } from 'react'
 
 import { useApp, Tag, Icon, Modal, SearchBox } from './base.jsx'
-import { catalog, games, voiceOf, matchGame, scoreGame, parse, fits } from './data.js'
+import { catalog, games, voiceOf, matchGame, scoreGame, parse, fits, norm } from './data.js'
 import { ArrowRight, ArrowUp, ChevronRight, Search as Lens, Bell, SlidersHorizontal } from 'lucide-react'
 
 export function AskBar({ initial = '', onAsk, inModal = false }) {
@@ -45,6 +45,26 @@ export function AskBar({ initial = '', onAsk, inModal = false }) {
       </button>
     </form>
   )
+}
+function searchPerks(text, commerce) {
+  const query = norm(text).replace(/^(?:帮我|请)?(?:看一下|看看|打开|查看)/, '').replace('免费皮肤', '皮肤')
+  if (!query) return []
+  return passGames.flatMap((id) => {
+    const p = perksFor(commerce, id)
+    if (!p.available) return []
+    const game = games[id]
+    const benefits =
+      id === 'lol'
+        ? p.tier + '档 · ' + (p.skins ? '全英雄与轮换皮肤' : p.details[0])
+        : p.details.slice(0, 2).join(' · ')
+    const label = game.name + ' · ' + benefits
+    const keywords = [label, '网吧特权', ...p.details]
+    if (id !== 'naraka') keywords.push('腾讯游戏人生')
+    const prefix = [game.name, game.en, id, ...game.alias].map(norm).find((name) => query.startsWith(name))
+    const term = prefix ? query.slice(prefix.length).replace(/^的/, '') : query
+    const match = keywords.some((word) => norm(word).includes(query) || norm(word).includes(term))
+    return match ? [[label, 'pass17', id]] : []
+  })
 }
 function guideIntent16(text, game, open) {
   const hit = (label, game, index) => [label, () => open('guide16', { game, index })]
@@ -124,7 +144,7 @@ function jumpToInstall(g, nav) {
   setTimeout(() => observer.disconnect(), 3000)
 }
 export function Assistant({ initial }) {
-  const { pref, open, nav, mine, rooms, toast, setWatch, close, update } = useApp()
+  const { pref, open, nav, mine, rooms, toast, setWatch, close, update, commerce } = useApp()
   const [q, set] = useState(initial || ''),
     s = parse(q, pref.voice),
     g = games[s.name],
@@ -162,14 +182,25 @@ export function Assistant({ initial }) {
       update({ squad15: squad })
       nav('lobby')
     })
-  else if (/免费皮肤|轮换皮肤|网吧特权/.test(q)) {
-    const skins = (!g || g.id === 'lol') && q.includes('皮肤')
-    result = (
+  else if (/免费皮肤|轮换皮肤|特权|全英雄|游戏人生/.test(q)) {
+    const offers = searchPerks(q, commerce)
+    result = offers.length ? (
       <>
-        <h3>{skins ? '英雄联盟 · 本期轮换皮肤' : '网吧特权'}</h3>
-        <p className="desc">门店按游戏包月，上机自动享受。具体权益以本店开通清单为准。</p>
-        {action(skins ? '查看皮肤' : '查看网吧特权', () => (skins ? open('skins') : nav('perks')))}
+        <h3>本店网吧特权</h3>
+        {offers.map(([label, kind, id]) => (
+          <button className="result" key={id} onClick={() => open(kind, id)}>
+            <Icon id={id} />
+            {label}
+            <ChevronRight className="push" />
+          </button>
+        ))}
       </>
+    ) : (
+      <p className="desc">
+        {commerce.pass17?.offline || commerce.pass17?.revision == null
+          ? '暂时无法核实本店特权'
+          : '本店暂无匹配的特权'}
+      </p>
     )
   } else if (/存档|上次玩|玩到哪|进度/.test(q)) {
     const item = historyRows.find((x) => x.id === g?.id)
@@ -431,9 +462,7 @@ export function Search() {
   const services = [
     ['关联 Steam 游戏库', 'accounts', 'steam'],
     ['关联 WeGame 游戏库', 'accounts', 'wegame'],
-    ['英雄联盟 · 全英雄与轮换皮肤', 'skins'],
     ['峡谷回归礼 · 老玩家活动', 'shop', { kind: 'revive' }],
-    ['腾讯游戏人生 · 网吧特权', 'shop', { kind: 'pass' }],
     ['游戏活动 · GTA VI 存档体验', 'shop', { kind: 'event' }],
     ['游戏加速器', 'shop', { kind: 'boost' }],
     ['开黑陪玩与陪练', 'navigate', 'mall/play'],
@@ -455,7 +484,7 @@ export function Search() {
       text &&
       (!v.includes('回归礼') || showReturnGift(pref, commerce)) &&
       v.toLowerCase().includes(text.toLowerCase()),
-  )
+  ).concat(searchPerks(text, commerce))
   const shortcuts = findShortcuts(text).filter(
     ({ item }) =>
       !services.some(

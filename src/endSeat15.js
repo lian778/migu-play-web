@@ -1,3 +1,5 @@
+import { migrateWarmup203 } from './warmupScore203.js'
+
 // Keep only the one-way close marker while disconnected. Never enqueue the player credential.
 const prefix = 'migu.ended15.'
 const key = 'migu.key'
@@ -16,10 +18,15 @@ export function seatToken({ newPlayer, staff }) {
     return null
   }
   sessionStorage.removeItem(signedOut)
+  if (!current) sessionStorage.removeItem('migu.warmup.v2')
   const token = current || crypto.randomUUID()
   sessionStorage.setItem(key, token)
   if (newPlayer || location.hash === '#signed-out')
-    history.replaceState({}, '', location.pathname + (location.hash === '#signed-out' ? '#home' : location.hash))
+    history.replaceState(
+      {},
+      '',
+      location.pathname + (location.hash === '#signed-out' ? '#home' : location.hash),
+    )
   return token
 }
 async function deliver(marker, immediateToken) {
@@ -71,6 +78,7 @@ export async function enterSeat(token, render) {
     render()
     return
   }
+  migrateWarmup203(token)
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token.toLowerCase()))
   const marker = Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('')
   const stamp = prefix + marker
@@ -81,7 +89,11 @@ export async function enterSeat(token, render) {
     if (exiting || sessionStorage.getItem(key) !== token) return
     exiting = true
     unmount?.()
-    localStorage.removeItem('migu.warmup.v1.' + token)
+    try {
+      localStorage.removeItem('migu.warmup.v1.' + token)
+    } catch {
+      // A blocked legacy store must not interrupt session cleanup.
+    }
     clearSeatStorage()
     if (!sibling) {
       try {

@@ -5,6 +5,7 @@ import { Modal, useApp } from './base'
 import { games } from './data'
 import { Contents19, gifts19 } from './FeedOffers19'
 import './gifts20.css'
+import { trackFeed10 } from './FeedStats10'
 
 export const giftItems20 = gifts19.map((item) => ({
   ...item,
@@ -70,6 +71,7 @@ export function useRewards20() {
             ? 'joined'
             : 'ready'
     if (!save({ states: { ...states, [item.id]: state } })) return false
+    if (state === 'used') trackFeed10('redeem', item)
     toast(
       {
         used: '已模拟兑换，记录保存在我的礼包',
@@ -136,9 +138,9 @@ export function GiftButton20({ id }) {
 export function useWallet20() {
   const { nav } = useApp()
   return function viewWallet() {
-    nav('home')
+    nav('discover')
     history.replaceState(
-      { ...history.state, scroll: 0, feedFilter: '我的礼包', feedLength: 16 },
+      { ...history.state, scroll: 0, feedOffset: 0, feedFilter: '我的礼包', feedLength: 16, feedGame: '', feedFormat: '' },
       '',
       '#discover',
     )
