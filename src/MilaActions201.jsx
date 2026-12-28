@@ -13,7 +13,8 @@ export function useActions201(id, kind, dismiss) {
   const { pref, commerce, journal, nav, open } = useApp()
   const game = games[id]
   if (!game) return null
-  const reply = (intro, detail, cta, run) => ({
+  const reply = (intro, detail, cta, run, voice) => ({
+    voice,
     intro,
     detail,
     cta,
@@ -122,7 +123,12 @@ export function useActions201(id, kind, dismiss) {
             ? '未提供时长'
             : (item.hours > 0 && item.hours < 0.01 ? '< 0.01' : Number(item.hours.toFixed(2))) + ' 小时'),
       )
-      return reply('累计时长', '已导入 · ' + hours.join('、'), '查看游戏数据', path)
+      const value = imported.length === 1 && imported[0].hours
+      const voice =
+        Number.isFinite(value) && value > 0
+          ? { kind: 'time', source: 'imported', minutes: Math.floor(value * 60) }
+          : null
+      return reply('累计时长', '已导入 · ' + hours.join('、'), '查看游戏数据', path, voice)
     }
     const rounds = journal.plays.filter((row) => row.game === id)
     if (rounds.length) {
@@ -132,14 +138,21 @@ export function useActions201(id, kind, dismiss) {
         '模拟体验 ' + rounds.length + ' 次 · 共 ' + clock13(total),
         '查看游戏报告',
         'reports',
+        { kind: 'time', source: 'session', minutes: Math.floor(total / 60) },
       )
     }
     const demo = historyRows.find((row) => row.id === id)
     if (!demo) return reply('游玩时长', '暂未记录这款游戏的时长。', '关联游戏库', () => open('accounts'))
-    return reply('累计时长', demo.platform + ' · ' + demo.hours + ' 小时（模拟数据）', '查看模拟数据', () => {
-      nav(path)
-      history.replaceState({ ...history.state, demo16: id }, '')
-    })
+    return reply(
+      '累计时长',
+      demo.platform + ' · ' + demo.hours + ' 小时（模拟数据）',
+      '查看模拟数据',
+      () => {
+        nav(path)
+        history.replaceState({ ...history.state, demo16: id }, '')
+      },
+      demo.hours > 0 ? { kind: 'time', source: 'sample', minutes: Math.round(demo.hours * 60) } : null,
+    )
   }
   return null
 }

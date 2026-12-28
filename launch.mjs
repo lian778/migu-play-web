@@ -4,13 +4,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 const project = fileURLToPath(new URL('.', import.meta.url))
-const port = Number(process.env.PORT || 4197)
+const port = Number(process.env.PORT || 4198)
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('无效端口')
 const url = 'http://127.0.0.1:' + port + '/'
 const check = async () => {
   try {
     const resp = await fetch(url, { signal: AbortSignal.timeout(1500) })
-    return resp.ok && (await resp.text()).includes('<title>migu V20.1')
+    return resp.ok && (await resp.text()).includes('<title>migu V20.2')
   } catch {
     return false
   }
@@ -19,7 +19,7 @@ function show() {
   const staff = process.argv.includes('--staff')
   const entry = join(localDataDir17, '店员入口.html')
   if (staff && !existsSync(entry)) {
-    console.error('当前端口已由另一份 V20.1 占用。请从正在运行的那份目录打开店员入口，或换一个 PORT。')
+    console.error('当前端口已由另一份 V20.2 占用。请从正在运行的那份目录打开店员入口，或换一个 PORT。')
     process.exitCode = 1
     return
   }

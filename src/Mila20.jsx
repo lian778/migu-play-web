@@ -27,6 +27,9 @@ import { lines20 } from './lines20'
 import { roast20, resolve20 } from './milaLogic20'
 import { useActions201 } from './MilaActions201'
 import { levels201 } from './voiceEnvelope201'
+import { voiceKey, createLive202, warm202 } from './liveVoice202'
+import { line202, packet202 } from './voiceScript202'
+import { followStat202, isStatKind202, statKind202, statScope202 } from './statQuery202'
 import './mila20.css'
 
 const Voice = createContext(null)
@@ -34,14 +37,15 @@ const useMila = () => useContext(Voice)
 const reviewed = catalog.filter((g) => reviews20(g.id))
 function here(page, slide, plays, hoverId) {
   const route = page.split('/')
-  const game =
-    ['game', 'records', 'performance'].includes(route[0])
-      ? route[1]
-      : route[1] === 'stats' || route[0] === 'mall'
-        ? route[2]
-        : route[0] === 'reports'
-          ? plays.find((p) => p.uid === route[1])?.game
-          : null
+  const game = ['game', 'records', 'performance'].includes(route[0])
+    ? route[1]
+    : route[1] === 'stats' || route[0] === 'mall'
+      ? route[2]
+      : route[0] === 'reports'
+        ? route[1]?.startsWith('demo-')
+          ? route[1].slice(5)
+          : plays.find((p) => p.uid === route[1])?.game
+        : null
   return game && games[game]
     ? game
     : page === 'home'
@@ -62,6 +66,10 @@ export function MilaProvider20({ children, reveal }) {
     }
   })
   const audio = useRef(null)
+  const selected = useRef(null)
+  const [board, setBoard] = useState(null)
+  const cache = useRef(new Map())
+  const [waiting, setWaiting] = useState('')
   const [playing, signal] = useState(''),
     [request, setRequest] = useState(null)
   function stop() {
@@ -70,17 +78,25 @@ export function MilaProvider20({ children, reveal }) {
       audio.current.pause()
       audio.current = null
     }
+    setWaiting('')
     signal('')
   }
-  function play(key) {
+  function play(line) {
     stop()
-    if (!lines20[key] || document.hidden) return
-    const track = new Audio('/art/mila20/voice/' + key + '.mp3?v=201')
+    const key = voiceKey(line)
+    const dynamic = !!line?.packet
+    if (!key || (!dynamic && !lines20[key]) || document.hidden) return
+    const track = dynamic
+      ? createLive202(token, line, cache.current, () => toast('当前使用设备自带的普通话语音'))
+      : new Audio('/art/mila20/voice/' + key + '.mp3?v=201')
+    if (dynamic) setWaiting(key)
     track.dataset.line = key
     audio.current = track
     track.volume = 0.8
     track.onplaying = () => {
-      if (audio.current === track) signal(key)
+      if (audio.current !== track) return
+      setWaiting('')
+      signal(key)
     }
     track.onended = () => {
       if (audio.current === track) stop()
@@ -88,24 +104,26 @@ export function MilaProvider20({ children, reveal }) {
     const fail = () => {
       if (audio.current !== track) return
       stop()
-      toast('本次语音未能播放，点声波重试')
+      toast(dynamic ? '本机实时语音暂不可用，已保留文字点评' : '本次语音未能播放，点声波重试')
     }
     track.onerror = fail
     track.play().catch(fail)
   }
-  function toggle(key) {
+  function toggle(line) {
     try {
       sessionStorage.setItem(store, sound ? 'no' : 'yes')
     } catch {}
     enable(!sound)
     if (sound) stop()
-    else if (audio.current?.dataset.line !== key) play(key)
+    else {
+      if (!line?.packet) warm202(token)
+      if (audio.current?.dataset.line !== voiceKey(line)) play(line)
+    }
   }
   function chat(id = game, kind = 'hi', stat = null) {
     reveal(false)
-    // Expanding the same recap must not interrupt the punchline or start it over.
-    const resume = stat?.title === '本局' && kind === 'roast' &&
-      audio.current?.dataset.line === roast20(id, stat.active, stat.rows)?.key
+    const next = kind === 'roast' && stat?.post && line202(packet202(id, stat, kind))
+    const resume = !!next && audio.current?.dataset.line === next.key
     if (!resume) stop()
     setRequest({ id, kind, stat, page, resume })
   }
@@ -123,13 +141,16 @@ export function MilaProvider20({ children, reveal }) {
     document.addEventListener('visibilitychange', pause)
     window.addEventListener('pagehide', stop)
     return () => {
+      cache.current.clear()
       window.removeEventListener('pagehide', stop)
       document.removeEventListener('visibilitychange', pause)
       stop()
     }
   }, [])
   return (
-    <Voice.Provider value={{ chat, game, sound, toggle, playing, play, stop, audio }}>
+    <Voice.Provider
+      value={{ chat, game, sound, toggle, playing, play, stop, audio, waiting, selected, board, setBoard }}
+    >
       {children}
       {request && request.page === page && <MilaPanel key={request.page} start={request} dismiss={dismiss} />}
     </Voice.Provider>
@@ -149,13 +170,20 @@ function Persona({ pose = 'idle', talking = false }) {
 }
 
 export function MilaEntry20({ small = false }) {
-  const { chat, game } = useMila()
+  const { chat, game, selected, board } = useMila()
   const { journal, page } = useApp()
   const gift = useGift20(game)
   const match = journal.plays.find((p) => p.match19 && p.game === game)
-  const mode = match ? 'roast' : gift.available ? 'gift' : reviews20(game) ? 'review' : 'hi'
+  const mode =
+    match || board === game || page.startsWith('services/stats/')
+      ? 'roast'
+      : gift.available
+        ? 'gift'
+        : reviews20(game)
+          ? 'review'
+          : 'hi'
   const hello = {
-    roast: '上一把，敢听吗？',
+    roast: '这把，敢听吗？',
     gift: '给你留了个礼包',
     review: '听听玩家吐槽？',
     hi: '战绩拿来瞧瞧',
@@ -165,7 +193,11 @@ export function MilaEntry20({ small = false }) {
       className={small ? 'miniMila20' : 'callMila20'}
       aria-label="找米辣聊聊"
       aria-haspopup="dialog"
-      onClick={() => chat(game, page === 'home' && !match ? 'hi' : mode)}
+      onClick={() => {
+        const context = selected.current
+        if (context?.id === game) chat(game, 'roast', context)
+        else chat(game, page === 'home' && !match ? 'hi' : mode)
+      }}
     >
       {!small && <span className="peekLabel20">{hello[mode]}</span>}
       <Persona pose={mode === 'gift' ? 'gift' : mode === 'review' ? 'laugh' : 'idle'} />
@@ -245,7 +277,12 @@ export function LibraryMila20({ rows, days, platform }) {
     <button
       className="libraryMila20"
       onClick={() =>
-        chat(id, 'library', { library: true, fact, summary, key: min / total >= 0.5 ? 'loyal' : 'library' })
+        chat(id, 'library', {
+          library: true,
+          fact,
+          summary,
+          hours: { kind: 'library', id, min, total, count, days, games: rank.length },
+        })
       }
     >
       <Persona pose="laugh" />
@@ -256,14 +293,27 @@ export function LibraryMila20({ rows, days, platform }) {
     </button>
   )
 }
-export function RoastButton20({ id, active, rows, live, title }) {
+function useCurrentMatch(context) {
+  const { selected, setBoard } = useMila()
+  const id = context?.id
+  useEffect(() => {
+    if (!id) return
+    setBoard(id)
+    return () => setBoard(null)
+  }, [id])
+  useEffect(() => {
+    selected.current = context
+    return () => {
+      if (selected.current === context) selected.current = null
+    }
+  }, [context])
+}
+export function RoastButton20({ id, active, rows, live, title, other }) {
   const { chat } = useMila()
+  const context = { id, active, rows, live, title, other }
+  useCurrentMatch(context)
   return (
-    <button
-      className="roastBtn20"
-      onClick={() => chat(id, 'roast', { active, rows, live, title })}
-      aria-haspopup="dialog"
-    >
+    <button className="roastBtn20" onClick={() => chat(id, 'roast', context)} aria-haspopup="dialog">
       <Persona pose="laugh" />
       米辣点评
     </button>
@@ -286,17 +336,20 @@ function AudioToggle({ line }) {
   )
 }
 function Speak({ line }) {
-  const { playing, play, stop, audio } = useMila()
+  const { playing, play, stop, audio, waiting } = useMila()
   const bars = useRef(null)
-  const on = playing === line
+  const key = voiceKey(line)
+  const on = !!key && playing === key
+  const pending = !!key && waiting === key
+  const busy = on || pending
   const heights = [7, 14, 9, 16, 6, 10, 13, 8]
   useEffect(() => {
     const track = audio.current
-    const data = levels201[line]
-    if (!on || !data || !track || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!on || !track || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     // Follow actual playback, including natural silences and variable-length lines.
     const elements = bars.current.querySelectorAll('i')
     const paint = () => {
+      const data = track.levels ?? levels201[key] ?? ''
       const t = Math.floor(track.currentTime * 20)
       elements.forEach((bar, i) => {
         const volume = parseInt(data[t + i - 4] || '0', 16)
@@ -307,50 +360,55 @@ function Speak({ line }) {
     const timer = setInterval(paint, 50)
     return () => {
       clearInterval(timer)
-      elements.forEach((bar, i) => { bar.style.height = heights[i] + 'px' })
+      elements.forEach((bar, i) => {
+        bar.style.height = heights[i] + 'px'
+      })
     }
-  }, [on, line])
+  }, [on, key])
   return (
     <button
       ref={bars}
-      className={'speak20' + (on ? ' on' : '')}
-      onClick={() => (on ? stop() : play(line))}
-      aria-label={on ? '停止播放' : '只听这一句'}
-      title={on ? '停止播放' : '只听这一句，不改变语音设置'}
+      className={'speak20' + (on ? ' on' : pending ? ' wait202' : '')}
+      onClick={() => (busy ? stop() : play(line))}
+      aria-label={busy ? '停止播放' : '只听这一句'}
+      aria-busy={pending}
+      title={busy ? '停止播放' : '只听这一句，不改变语音设置'}
     >
-      {on ? <Square size={12} fill="currentColor" /> : <AudioLines size={16} />}
-      {heights.map((h, n) => <i key={n} style={{ height: h }} />)}
+      {busy ? <Square size={12} fill="currentColor" /> : <AudioLines size={16} />}
+      {pending ? <span>准备中</span> : heights.map((h, n) => <i key={n} style={{ height: h }} />)}
     </button>
   )
 }
 function commentary(id, journal, r) {
   const current = r.match19
   const rows = previousMatches19(r, journal.plays)
-  return { active: current, rows, title: '本局', live: false }
+  return { id, active: current, rows, title: '本局', live: false, post: true }
 }
 export function MilaRecap20({ r, autoplay = false }) {
   const { chat, sound, play, playing, stop } = useMila()
   const { journal } = useApp()
   const context = r.match19 && r.demo ? commentary(r.game, journal, r) : null
+  useCurrentMatch(context)
   const info = context && roast20(r.game, context.active, context.rows)
+  const line = info && line202(packet202(r.game, context, 'roast'))
   useEffect(() => {
-    if (!info) return
-    if (autoplay && sound) play(info.key)
+    if (!line) return
+    if (autoplay && sound) play(line)
     return stop
   }, [r.uid])
-  if (!info) return null
+  if (!line) return null
   return (
     <div className="recapMila20">
       <button onClick={() => chat(r.game, 'roast', context)}>
-        <Persona pose={info.pose} talking={playing === info.key} />
+        <Persona pose={info.pose} talking={playing === line.key} />
         <span>
           <small>米辣点评　·　{info.fact}</small>
-          <b>{lines20[info.key]}</b>
+          <b>{line.text}</b>
         </span>
         <ChevronRight size={15} />
       </button>
-      <Speak line={info.key} />
-      <AudioToggle line={info.key} />
+      <Speak line={line} />
+      <AudioToggle line={line} />
     </div>
   )
 }
@@ -372,29 +430,31 @@ function MilaPanel({ start, dismiss }) {
   const gift = useGift20(id)
   const review = reviews20(id)
   const g = games[id]
-  const { rows, active, live, title } =
+  const context =
     id === start.id && start.stat && !start.stat.library
       ? start.stat
       : { rows: records19(id, journal.plays).slice(0, 5), title: '我的战绩' }
+  const { rows, active, live, title } = context
   const info = roast20(id, active, rows)
+  const query = isStatKind202(kind)
   const [text, type] = useState(''),
     [showGift, show] = useState(false)
   const remaining = giftItems20.filter((x) => !states[x.id])
   const canGift = gift.available
   const isGift = ['gift', 'sent'].includes(kind)
-  const isData = ['roast', 'coach'].includes(kind)
+  const isData = query || ['roast', 'coach'].includes(kind)
   const isReview = kind === 'review'
   const full = isReview && review
   function speechKey() {
-    if (kind === 'library') return start.stat.key
-    if (isData && !info) return 'noData'
-    if (kind === 'roast') return info.key
-    if (kind === 'coach') return info.tipKey
+    if (kind === 'library') return line202(start.stat.hours) || 'library'
+    if (isData) return (info && line202(packet202(id, context, kind, ask.scope))) || 'noData'
+    if (contextual?.voice) return line202(contextual.voice) || kind
     if (kind === 'gift' && !canGift) return !remaining.length ? 'done' : gift.item ? 'again' : 'noGift'
     if (isReview && !review) return 'noReview'
     return kind
   }
   const line = speechKey()
+  const dynamic = !!line?.packet
   const pose = isGift
     ? 'gift'
     : kind === 'roast' && info
@@ -404,14 +464,14 @@ function MilaPanel({ start, dismiss }) {
         : kind === 'thanks' || kind === 'squad'
           ? 'win'
           : 'idle'
-  function send(next, game = id) {
+  function send(next, game = id, scope = 'all') {
     type('')
     if (next === 'mute') {
       if (sound) toggle(line)
       else stop()
       return
     }
-    update({ kind: next === 'library' ? 'time' : next, id: game })
+    update({ kind: next === 'library' ? 'time' : next, id: game, scope })
   }
   function go(path) {
     dismiss()
@@ -428,7 +488,7 @@ function MilaPanel({ start, dismiss }) {
     send('sent')
   }
   let intro = '米辣上线',
-    caption = lines20[line],
+    caption = dynamic ? line.text : lines20[line],
     detail,
     cta,
     action
@@ -489,19 +549,28 @@ function MilaPanel({ start, dismiss }) {
     caption = review?.summary || lines20.noReview
     if (!review) detail = '换一款，看看有人为什么按下「不推荐」。'
   } else if (isData) {
-    intro =
-      kind === 'coach'
-        ? '下局试试这个'
-        : (title || '本局') + ' · ' + (live ? 'OpenDota 公开战绩' : '演示战绩')
-    if (info) {
-      caption = kind === 'coach' ? info.tip : lines20[line]
-      detail = (
+    const source = live ? 'OpenDota 公开战绩' : '演示战绩'
+    intro = (kind === 'coach' ? '下局建议' : title || '本局') + ' · ' + source
+    if (query && line.unsupported && info) {
+      caption = '这组战绩没法算这个指标。'
+      detail = '换个问题试试，或者直接看看这局的表现。'
+      cta = '锐评这局'
+      action = () => send('roast')
+    } else if (info && dynamic) {
+      detail = query ? (
+        '按' +
+        (ask.scope === 'current' ? '选中的这局' : '当前记录中的 ' + line.packet.rows.length + ' 场') +
+        '统计'
+      ) : (
         <>
           <b>{info.fact}</b>
-          {info.contrast}
+          {(!line.packet.rows.length || kind === 'coach') && info.contrast}
         </>
       )
-      if (kind === 'roast') {
+      if (query) {
+        cta = '锐评这局'
+        action = () => send('roast')
+      } else if (kind === 'roast') {
         cta = '那我怎么打？'
         action = () => send('coach')
       } else {
@@ -556,7 +625,7 @@ function MilaPanel({ start, dismiss }) {
             <select
               aria-label="切换米辣关注的游戏"
               value={id}
-              onChange={(e) => send(kind === 'sent' ? 'gift' : kind, e.target.value)}
+              onChange={(e) => send(kind === 'sent' ? 'gift' : kind, e.target.value, ask.scope)}
             >
               {catalog.map((g) => (
                 <option key={g.id} value={g.id}>
@@ -572,7 +641,7 @@ function MilaPanel({ start, dismiss }) {
           onClick={() => send(kind === 'mood' ? 'roast' : 'mood')}
           aria-label="戳一下米辣"
         >
-          <Persona key={id + kind} pose={pose} talking={playing === line} />
+          <Persona key={id + kind} pose={pose} talking={playing === voiceKey(line)} />
         </button>
         {kind === 'sent' && (
           <div aria-hidden className="party20">
@@ -589,14 +658,47 @@ function MilaPanel({ start, dismiss }) {
             <em>{intro}</em>
             <Speak line={line} />
           </div>
-          <h2>
-            {caption === lines20[line] && caption
-              ? caption.split(/(?<=[。？！，])/u).filter(Boolean).map((phrase, i) => (
-                  <span className="phrase201" key={i}>{phrase}</span>
-                ))
-              : caption}
+          <h2 className={dynamic ? 'liveText202' : undefined}>
+            {dynamic
+              ? caption
+                  .split(/(\d+(?:\.\d+)?(?:个百分点|%|万|杀|小时|分钟|局|场|次|分)?)/g)
+                  .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+              : caption === lines20[line] && caption
+                ? caption
+                    .split(/(?<=[。？！，])/u)
+                    .filter(Boolean)
+                    .map((phrase, i) => (
+                      <span className="phrase201" key={i}>
+                        {phrase}
+                      </span>
+                    ))
+                : caption}
           </h2>
           {detail && <div className="fact20">{detail}</div>}
+          {isData && info && !line.unsupported && (
+            <div className="askStats202">
+              <button
+                onClick={() =>
+                  send(
+                    id === 'delta'
+                      ? 'statExtract'
+                      : ['apex', 'pubg', 'naraka'].includes(id)
+                        ? 'statTopTen'
+                        : 'statWins',
+                  )
+                }
+              >
+                {id === 'delta' ? '撤离率' : ['apex', 'pubg', 'naraka'].includes(id) ? '前十率' : '胜率'}呢？
+              </button>
+              <button
+                onClick={() =>
+                  send(id === 'delta' ? 'statProfit' : id === 'rocket' ? 'statGoals' : 'statKills')
+                }
+              >
+                {id === 'delta' ? '一共赚了多少？' : id === 'rocket' ? '一共进了几球？' : '一共几杀？'}
+              </button>
+            </div>
+          )}
           {cta && (
             <button className="milaCta20" onClick={action}>
               {isGift && (canGift ? <Gift size={16} /> : <Check size={16} />)}
@@ -632,12 +734,15 @@ function MilaPanel({ start, dismiss }) {
             e.preventDefault()
             if (!text.trim()) return
             const result = resolve20(text, catalog, id, kind)
-            send(result.kind, result.id)
+            const metric =
+              followStat202(text, kind) ||
+              (['roast', 'help', 'hi'].includes(result.kind) && statKind202(text))
+            send(metric || result.kind, result.id, metric ? statScope202(text) : ask.scope)
           }}
         >
           <Headphones size={18} />
           <input
-            placeholder="问米辣，比如「三角洲有什么礼包」"
+            placeholder={isData ? '问米辣，比如「最近五场赢了几场」' : '问米辣，比如「三角洲有什么礼包」'}
             aria-label="问米辣"
             value={text}
             maxLength={100}
@@ -647,7 +752,7 @@ function MilaPanel({ start, dismiss }) {
             <ArrowUp size={18} />
           </button>
         </form>
-        <small>本地意图识别 · 合成语音 · 对话不上传</small>
+        <small>{dynamic ? '按当前数据生成 · 本机合成语音' : '本地意图识别 · 合成语音'} · 对话不上传</small>
       </div>
       {showGift && <GiftDialog20 id={id} onClose={dismiss} />}
     </Modal>

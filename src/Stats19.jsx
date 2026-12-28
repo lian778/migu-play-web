@@ -453,7 +453,9 @@ export function StatsBoard19({ id, compact = false, service = false }) {
           </button>
         ) : (
           <div className="st-actions19">
-            {!compact && active && <RoastButton20 {...{ id, active, rows, title }} live={!!live} />}
+            {!compact && active && (
+              <RoastButton20 {...{ id, active, rows, title }} other={otherPlayer} live={!!live} />
+            )}
             {otherPlayer && <button onClick={() => changePlayer(0)}>返回我的</button>}
             {id === 'dota' && !compact && !live && (
               <button className="st-api19" onClick={() => setPicker(true)}>

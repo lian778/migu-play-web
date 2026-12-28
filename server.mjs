@@ -1,3 +1,4 @@
+import { createSpeaker202 } from './voice202.mjs'
 import { readDota19 } from './dota19.mjs'
 import { readMonitor13 } from './monitor13.mjs'
 import { createBilling17 } from './billing17.mjs'
@@ -25,8 +26,8 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url))
 import { homedir } from 'node:os'
 export const localDataDir17 =
   process.env.MIGU_DATA_DIR ||
-  (process.platform === 'darwin' && Number(process.env.PORT || 4197) === 4197
-    ? join(homedir(), 'Library', 'Application Support', 'migu-play-web', 'v20.1', '.data')
+  (process.platform === 'darwin' && Number(process.env.PORT || 4198) === 4198
+    ? join(homedir(), 'Library', 'Application Support', 'migu-play-web', 'v20.2', '.data')
     : join(ROOT, '.data'))
 import { catalog, games, allowedCaps } from './src/data.js'
 const CAPS = new Map(catalog.filter((g) => g.cap > 1).map((g) => [g.id, g.cap]))
@@ -573,6 +574,7 @@ async function serveStatic(req, res, pathname, dist) {
 
 export function createMiguServer({
   dataDir = localDataDir17,
+  speaker = createSpeaker202(),
   distDir = join(ROOT, 'dist'),
   clock = Date.now,
   staffKey = randomBytes(18).toString('hex'),
@@ -587,6 +589,7 @@ export function createMiguServer({
   // This is a one-way session close. The marker cannot authenticate a player.
   const ended = new Map()
   const cleanupSeat = [
+    (key) => speaker.clear(key),
     (key) => billing17.leave(key),
     (key) => pool(key, { type: 'release' }),
     (key) => store.end(key),
@@ -642,7 +645,9 @@ export function createMiguServer({
         pass = url.pathname === '/api/pass17',
         events = url.pathname === '/api/events17'
       const common = sales || pilotRoute || account || pass || events
+      const voice = url.pathname === '/api/mila-voice'
       const isAction =
+        voice ||
         sharing ||
         url.pathname === '/api/dota19' ||
         url.pathname === '/api/action' ||
@@ -666,6 +671,7 @@ export function createMiguServer({
       }
       if (account && billing17.resume(keyOf(token), action)) return json(res, 200, { next: action.next })
       check(!ended.has(keyOf(token)) && !billing17.closed(keyOf(token)), 401, '本次上机已结束，请重新进入')
+      if (voice) return speaker.respond(res, keyOf(token), action)
       const ops = url.searchParams.get('view') === 'ops'
       if (ops || (sharing && action?.type === 'reclaim')) {
         check(!!staffKey && req.headers['x-migu-staff'] === staffKey, 403, '请从本机店员入口进入')
@@ -740,7 +746,7 @@ export function createMiguServer({
     }
   }, 60000)
   cleanTimer.unref()
-  server.once('close', () => clearInterval(cleanTimer))
+  server.once('close', () => { clearInterval(cleanTimer); speaker.close() })
   // Only a local operator with filesystem access receives this per-process entry.
   server.writeStaffEntry = () => {
     const file = join(dataDir, '店员入口.html')
@@ -761,7 +767,7 @@ export function createMiguServer({
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.PORT || 4197)
+  const port = Number(process.env.PORT || 4198)
   const server = createMiguServer()
   server.on('error', (e) => {
     console.error(

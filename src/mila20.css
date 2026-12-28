@@ -1111,3 +1111,43 @@ dialog.modal.milaPanel20 {
 .persona20.win {
   --reaction20: 100% 100%;
 }
+
+.speak20.wait202 {
+  gap: 4px;
+  min-width: 72px;
+  color: #ffbbc1;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.askStats202 {
+  display: flex;
+  gap: 7px;
+  margin-top: 13px;
+  flex-wrap: wrap;
+}
+.askStats202 button {
+  font-size: 12px;
+  background: #ffffff0a;
+  color: #ffdbdf;
+  border: 1px solid #ffd4dd26;
+  padding: 7px 10px;
+  border-radius: 16px;
+  line-height: 1.2;
+}
+.askStats202 button:hover { background: #ff8e9c1f; }
+.askStats202 + .milaCta20 { margin-top: 12px; }
+@media (max-width: 520px) {
+  .askStats202 { gap: 5px; margin-top: 8px; }
+  .askStats202 button { padding: 6px; font-size: 11px; }
+}
+.milaReply20 h2.liveText202 {
+  font-size: clamp(17px, 3.1vw, 23px);
+  line-height: 1.48;
+  text-wrap: balance;
+}
+.liveText202 strong {
+  color: #ffb4a4;
+  font-weight: inherit;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,3 +1,4 @@
+import { fixture202 } from './tools/voice-fixture202.mjs'
 import { chromium } from 'playwright'
 import { createMiguServer } from './server.mjs'
 import { mkdtempSync, rmSync, mkdirSync } from 'node:fs'
@@ -5,7 +6,7 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import assert from 'node:assert/strict'
 const dataDir = mkdtempSync(join(tmpdir(), 'migu20-tests-'))
-const s = createMiguServer({ dataDir })
+const s = createMiguServer({ dataDir, speaker: fixture202() })
 await new Promise((r) => s.listen(0, '127.0.0.1', r))
 const base = 'http://127.0.0.1:' + s.address().port + '/#'
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -45,6 +46,10 @@ const shot = async (name) => {
 }
 try {
   await p.route('https://**/*', (r) => r.abort())
+  let recapRequests = 0
+  p.on('request', (req) => {
+    if (req.url().endsWith('/api/mila-voice') && req.postDataJSON()?.active?.kills === 20) recapRequests++
+  })
   await p.addInitScript(() => {
     window.heard20 = []
     const Audio = window.Audio
@@ -106,10 +111,11 @@ try {
   await audioCheck('noReview')
   assert.equal(await L('.reviewList20').count(), 0)
   await say('我这把打得怎么样')
-  await audioCheck('boom')
+  await sheet.locator('.speak20.on').waitFor({ timeout: 30000 })
+  assert.match(await sheet.locator('h2').innerText(), /22杀/)
   await shot('07_sharpshooter')
   await cta()
-  await audioCheck('tip')
+  await sheet.locator('.speak20.on').waitFor({ timeout: 30000 })
   assert.match(await sheet.innerText(), /换个架枪位/)
   await say('找队友')
   await cta()
@@ -138,18 +144,18 @@ try {
   await button('演示三次击杀', L('.panel18')).click()
   await button('退出游戏', L('.panel18')).click()
   await L('.recapMila20').waitFor()
-  await audioCheck('val')
+  await L('.recapMila20 .speak20.on').waitFor({ timeout: 30000 })
   assert.match(await L('.recapMila20').innerText(), /20 杀/)
   await shot('09_result')
   await L('.recapMila20>button').first().click()
   assert.match(await sheet.innerText(), /278 ACS/)
   await shot('10_post')
-  assert.equal(await p.evaluate(() => window.heard20.filter((x) => x === 'val').length), 1)
+  assert.equal(recapRequests, 1)
   await button('关闭米辣语音', sheet).click()
   await close()
   await p.locator('dialog.recap13').getByRole('button', { name: '查看完整报告' }).click()
   await L('.recapMila20').waitFor()
-  assert.match(await L('.recapMila20').innerText(), /二十杀/)
+  assert.match(await L('.recapMila20 small + b').innerText(), /20杀/)
   console.log('PASS 退游触发、20 杀彩蛋、完整报告复看')
   for (const width of [1920, 1248, 980, 766, 590, 390, 320]) {
     await p.setViewportSize({ width, height: width === 980 ? 740 : 858 })

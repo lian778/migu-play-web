@@ -1,3 +1,4 @@
+import { isStatKind202 } from './statQuery202.js'
 import { games19, comparison19, digits19 } from './records19.js'
 import { lines20 } from './lines20.js'
 
@@ -178,7 +179,7 @@ export function resolve20(input, catalog, current, previousKind) {
     /^(?:的)?(?:呢|吧|呗|也来一个|也看看)?$/.test(after)
   ) {
     const topic = previousKind === 'sent' ? 'gift' : previousKind === 'library' ? 'time' : previousKind
-    return { id, kind: topics.has(topic) ? topic : 'hi' }
+    return { id, kind: topics.has(topic) || isStatKind202(topic) ? topic : 'hi' }
   }
   return { id, kind: intent20(before + after, true) }
 }
