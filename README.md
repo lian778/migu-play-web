@@ -72,7 +72,11 @@ npm test
 node launch.mjs
 ```
 
-服务启动后打开 [首页](http://127.0.0.1:4200/#home)、[战绩查询](http://127.0.0.1:4200/#services/stats) 或 [三角洲行动](http://127.0.0.1:4200/#game/delta)。保留终端窗口，需要调整门店活动时另开店员入口。演示完成请在右上角机位菜单中下机。
+**macOS 后台启动（可选）**　使用主分支源码时，构建后可双击 [打开咪咕开玩.command](打开咪咕开玩.command) 代替 `node launch.mjs`。使用已发布的 v21.0.0 体验包时，请另存[启动器原文件](https://raw.githubusercontent.com/lian778/migu-play-web/main/打开咪咕开玩.command)到解压后的 `server.mjs` 同级目录，在该目录执行 `chmod +x 打开咪咕开玩.command` 后双击。
+
+启动器会复用已运行的 V21 服务。由它新建的服务在关闭终端后仍可使用，重启电脑后再次双击即可。要停止后台服务，执行 `launchctl remove local.migu-play-web.v21`。若使用前台启动方式，请保留原终端窗口，按 Ctrl+C 停止。
+
+服务启动后打开 [首页](http://127.0.0.1:4200/#home)、[战绩查询](http://127.0.0.1:4200/#services/stats) 或 [三角洲行动](http://127.0.0.1:4200/#game/delta)。需要调整门店活动时另开店员入口。演示完成请在右上角机位菜单中下机。
 
 ## 阅读路线
 
